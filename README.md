@@ -1,6 +1,6 @@
 # Jornada de Estudo Bíblico: José & Jó
 
-Aplicação web responsiva de estudo bíblico mensal (20 dias, 4 semanas), com visual minimalista em modo escuro padrão, texturas de caderno editorial, checklist interativo diário, links diretos para leitura no Bible.com (ARA), comentários aplicados, caderno de reflexão com salvamento automático em `localStorage` e exportação de backup em `.md` e `.txt`.
+Aplicação web responsiva de estudo bíblico mensal (20 dias, 4 semanas), com suporte a **duas trilhas independentes** (**Homem Cristão** e **Mulher Cristã**), paletas dinâmicas por trilha (`data-theme="homem"` e `data-theme="mulher"`), modo escuro padrão, texturas de caderno editorial, checklist interativo diário, links diretos para leitura no Bible.com (ARA), comentários aplicados, referências de teólogos/hinos/Bíblia King James, ações práticas aprofundadas com foco de caráter, caderno de reflexão com salvamento automático separado em `localStorage` (`progresso_homem` e `progresso_mulher`) e exportação de backup em `.md` e `.txt`.
 
 ## Estrutura do Plano
 

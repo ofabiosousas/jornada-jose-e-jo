@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="homem" data-mode="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,32 +8,40 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-page: #0c0d0f;
-      --bg-surface: #131518;
-      --bg-surface-2: #191c21;
-      --bg-surface-hover: #1e2228;
-      --bg-glass: rgba(25, 28, 33, 0.72);
-      --border-subtle: rgba(255, 255, 255, 0.07);
-      --border-medium: rgba(255, 255, 255, 0.13);
-      --border-accent: rgba(212, 169, 95, 0.35);
+    :root,
+    [data-theme="homem"] {
+      --bg-page: #0F1115;
+      --bg-surface: #161920;
+      --bg-surface-2: #1C2029;
+      --bg-surface-hover: #212631;
+      --bg-glass: rgba(22, 25, 32, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.075);
+      --border-medium: rgba(255, 255, 255, 0.14);
+      --border-accent: rgba(200, 162, 82, 0.42);
 
-      --text-primary: #ece9e2;
-      --text-secondary: #a5a198;
-      --text-muted: #6f6c66;
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
 
-      --accent-gold: #d4a95f;
-      --accent-gold-soft: rgba(212, 169, 95, 0.13);
-      --accent-sage: #5d9a87;
-      --accent-sage-soft: rgba(93, 154, 135, 0.14);
-      --accent-sage-gradient: linear-gradient(135deg, rgba(66, 108, 96, 0.35), rgba(29, 44, 41, 0.65));
+      --accent-main: #C8A252;
+      --accent-gold: #C8A252;
+      --accent-gold-soft: rgba(200, 162, 82, 0.13);
+      --accent-btn-text: #111318;
+      --accent-sage: #C8A252;
+      --accent-sage-soft: rgba(200, 162, 82, 0.11);
+      --accent-sage-gradient: linear-gradient(135deg, rgba(200, 162, 82, 0.2), rgba(22, 25, 32, 0.92));
+      --progress-gradient: linear-gradient(90deg, #9f7d38, #C8A252);
+      --radial-glow-1: rgba(200, 162, 82, 0.075);
+      --radial-glow-2: rgba(120, 134, 165, 0.06);
 
-      --status-done-bg: rgba(93, 154, 135, 0.14);
-      --status-done-text: #7ec2ac;
-      --status-progress-bg: rgba(212, 169, 95, 0.14);
-      --status-progress-text: #e2be7d;
+      --status-done-bg: rgba(200, 162, 82, 0.16);
+      --status-done-text: #DFBF78;
+      --status-progress-bg: rgba(200, 162, 82, 0.1);
+      --status-progress-text: #C8A252;
       --status-pending-bg: rgba(255, 255, 255, 0.05);
-      --status-pending-text: #8b8882;
+      --status-pending-text: #8A919E;
+
+      --ink-filter: brightness(0) invert(0.89) sepia(0.28) saturate(1.18) hue-rotate(3deg);
 
       --font-display: 'Cormorant Garamond', Georgia, serif;
       --font-reading: 'Source Serif 4', Georgia, serif;
@@ -45,38 +53,114 @@
       --radius-lg: 22px;
       --radius-pill: 999px;
 
-      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.32);
-      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36);
+      --transition: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      --theme-transition: 380ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    [data-theme="light"] {
-      --bg-page: #f6f4ef;
-      --bg-surface: #ffffff;
-      --bg-surface-2: #f0ede6;
-      --bg-surface-hover: #ebe7de;
-      --bg-glass: rgba(255, 255, 255, 0.85);
-      --border-subtle: rgba(20, 18, 15, 0.08);
-      --border-medium: rgba(20, 18, 15, 0.15);
-      --border-accent: rgba(154, 113, 45, 0.35);
+    [data-theme="mulher"] {
+      --bg-page: #141113;
+      --bg-surface: #1C181B;
+      --bg-surface-2: #241F23;
+      --bg-surface-hover: #2A2429;
+      --bg-glass: rgba(28, 24, 27, 0.8);
+      --border-subtle: rgba(245, 242, 242, 0.08);
+      --border-medium: rgba(245, 242, 242, 0.14);
+      --border-accent: rgba(212, 163, 155, 0.44);
 
-      --text-primary: #1a1917;
-      --text-secondary: #58554f;
-      --text-muted: #8a867e;
+      --text-primary: #F5F2F2;
+      --text-secondary: #A89F9F;
+      --text-muted: #7C7374;
 
-      --accent-gold: #9d722b;
-      --accent-gold-soft: rgba(157, 114, 43, 0.1);
-      --accent-sage: #3b7464;
-      --accent-sage-soft: rgba(59, 116, 100, 0.12);
-      --accent-sage-gradient: linear-gradient(135deg, rgba(64, 112, 98, 0.18), rgba(235, 243, 240, 0.85));
+      --accent-main: #D4A39B;
+      --accent-gold: #D4A39B;
+      --accent-gold-soft: rgba(212, 163, 155, 0.14);
+      --accent-btn-text: #1A1416;
+      --accent-sage: #D4A39B;
+      --accent-sage-soft: rgba(212, 163, 155, 0.12);
+      --accent-sage-gradient: linear-gradient(135deg, rgba(212, 163, 155, 0.22), rgba(28, 24, 27, 0.92));
+      --progress-gradient: linear-gradient(90deg, #b37d75, #D4A39B);
+      --radial-glow-1: rgba(212, 163, 155, 0.085);
+      --radial-glow-2: rgba(154, 114, 128, 0.065);
 
-      --status-done-bg: rgba(59, 116, 100, 0.12);
-      --status-done-text: #2e6656;
-      --status-progress-bg: rgba(157, 114, 43, 0.12);
-      --status-progress-text: #8c6320;
-      --status-pending-bg: rgba(20, 18, 15, 0.05);
-      --status-pending-text: #736f68;
+      --status-done-bg: rgba(212, 163, 155, 0.17);
+      --status-done-text: #E6C1BB;
+      --status-progress-bg: rgba(212, 163, 155, 0.11);
+      --status-progress-text: #D4A39B;
+      --status-pending-bg: rgba(245, 242, 242, 0.055);
+      --status-pending-text: #948B8C;
 
-      --shadow-card: 0 10px 30px rgba(20, 18, 15, 0.06);
+      --ink-filter: brightness(0) invert(0.88) sepia(0.22) saturate(1.15) hue-rotate(316deg);
+    }
+
+    [data-mode="light"][data-theme="homem"] {
+      --bg-page: #F6F4EF;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F0EDE6;
+      --bg-surface-hover: #E9E5DC;
+      --bg-glass: rgba(255, 255, 255, 0.86);
+      --border-subtle: rgba(15, 17, 21, 0.08);
+      --border-medium: rgba(15, 17, 21, 0.15);
+      --border-accent: rgba(168, 127, 47, 0.38);
+
+      --text-primary: #17191E;
+      --text-secondary: #535862;
+      --text-muted: #828894;
+
+      --accent-main: #A87F2F;
+      --accent-gold: #A87F2F;
+      --accent-gold-soft: rgba(168, 127, 47, 0.11);
+      --accent-btn-text: #FFFFFF;
+      --accent-sage: #A87F2F;
+      --accent-sage-soft: rgba(168, 127, 47, 0.1);
+      --accent-sage-gradient: linear-gradient(135deg, rgba(168, 127, 47, 0.16), rgba(255, 255, 255, 0.92));
+      --progress-gradient: linear-gradient(90deg, #8a651f, #C8A252);
+      --radial-glow-1: rgba(200, 162, 82, 0.08);
+      --radial-glow-2: rgba(15, 17, 21, 0.03);
+
+      --status-done-bg: rgba(168, 127, 47, 0.14);
+      --status-done-text: #86621C;
+      --status-progress-bg: rgba(168, 127, 47, 0.09);
+      --status-progress-text: #946D24;
+      --status-pending-bg: rgba(15, 17, 21, 0.05);
+      --status-pending-text: #6E737D;
+      --shadow-card: 0 10px 30px rgba(15, 17, 21, 0.06);
+      --ink-filter: brightness(0.14) sepia(0.15);
+    }
+
+    [data-mode="light"][data-theme="mulher"] {
+      --bg-page: #F9F5F4;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F3ECEA;
+      --bg-surface-hover: #ECE3E0;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --border-subtle: rgba(28, 24, 27, 0.08);
+      --border-medium: rgba(28, 24, 27, 0.15);
+      --border-accent: rgba(176, 114, 105, 0.4);
+
+      --text-primary: #1F191C;
+      --text-secondary: #625658;
+      --text-muted: #928587;
+
+      --accent-main: #B07269;
+      --accent-gold: #B07269;
+      --accent-gold-soft: rgba(176, 114, 105, 0.12);
+      --accent-btn-text: #FFFFFF;
+      --accent-sage: #B07269;
+      --accent-sage-soft: rgba(176, 114, 105, 0.1);
+      --accent-sage-gradient: linear-gradient(135deg, rgba(212, 163, 155, 0.24), rgba(255, 255, 255, 0.94));
+      --progress-gradient: linear-gradient(90deg, #985d54, #D4A39B);
+      --radial-glow-1: rgba(212, 163, 155, 0.12);
+      --radial-glow-2: rgba(28, 24, 27, 0.025);
+
+      --status-done-bg: rgba(176, 114, 105, 0.14);
+      --status-done-text: #8D544C;
+      --status-progress-bg: rgba(176, 114, 105, 0.09);
+      --status-progress-text: #9E6259;
+      --status-pending-bg: rgba(28, 24, 27, 0.05);
+      --status-pending-text: #7A6E70;
+      --shadow-card: 0 10px 30px rgba(28, 24, 27, 0.06);
+      --ink-filter: brightness(0.18) sepia(0.22) hue-rotate(325deg);
     }
 
     *, *::before, *::after {
@@ -99,9 +183,10 @@
       font-family: var(--font-ui);
       line-height: 1.6;
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(93, 154, 135, 0.08), transparent 38%),
-        radial-gradient(circle at 88% 8%, rgba(212, 169, 95, 0.07), transparent 34%);
+        radial-gradient(circle at 12% 0%, var(--radial-glow-1), transparent 40%),
+        radial-gradient(circle at 88% 8%, var(--radial-glow-2), transparent 36%);
       background-attachment: fixed;
+      transition: background-color var(--theme-transition), color var(--theme-transition);
     }
 
     /* Atmospheric Background Texture Layers */
@@ -117,8 +202,8 @@
       mix-blend-mode: screen;
     }
 
-    [data-theme="light"] .bg-texture-paper {
-      opacity: 0.36;
+    [data-mode="light"] .bg-texture-paper {
+      opacity: 0.34;
       mix-blend-mode: multiply;
     }
 
@@ -137,9 +222,9 @@
       animation: bgDrift 48s ease-in-out infinite alternate;
     }
 
-    [data-theme="light"] .bg-texture-doodles {
+    [data-mode="light"] .bg-texture-doodles {
       background-image: url('./assets/texture-doodles.jpg');
-      opacity: 0.065;
+      opacity: 0.06;
       mix-blend-mode: multiply;
     }
 
@@ -160,12 +245,8 @@
 
     /* Adaptive Ink Filters for Monochrome Line-Art Cutouts */
     .ink-art {
-      filter: brightness(0) invert(0.89) sepia(0.28) saturate(1.18) hue-rotate(3deg);
-      transition: transform var(--transition), filter var(--transition), opacity var(--transition);
-    }
-
-    [data-theme="light"] .ink-art {
-      filter: brightness(0.14) sepia(0.12);
+      filter: var(--ink-filter);
+      transition: transform var(--transition), filter var(--theme-transition), opacity var(--transition);
     }
 
     /* Keyframe Animations */
@@ -243,7 +324,7 @@
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
     }
 
-    [data-theme="light"] .hero-crown-decor {
+    [data-mode="light"] .hero-crown-decor {
       opacity: 0.28;
       filter: drop-shadow(0 10px 18px rgba(45, 32, 18, 0.14));
     }
@@ -262,7 +343,7 @@
       user-select: none;
     }
 
-    [data-theme="light"] .hero-biblia-cafe {
+    [data-mode="light"] .hero-biblia-cafe {
       filter: drop-shadow(0 12px 20px rgba(38, 28, 16, 0.16));
     }
 
@@ -334,7 +415,7 @@
       pointer-events: none;
     }
 
-    [data-theme="light"] .goodnews-banner::before {
+    [data-mode="light"] .goodnews-banner::before {
       background-image: url('./assets/texture-doodles.jpg');
       opacity: 0.06;
       mix-blend-mode: multiply;
@@ -507,7 +588,7 @@
       filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.38));
     }
 
-    [data-theme="light"] .notebook-vignette {
+    [data-mode="light"] .notebook-vignette {
       filter: drop-shadow(0 8px 14px rgba(30, 22, 12, 0.14));
     }
 
@@ -829,12 +910,12 @@
       padding: 0.65rem 1.25rem;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-accent);
-      background: var(--accent-gold);
-      color: #14120e;
+      background: var(--accent-main);
+      color: var(--accent-btn-text);
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all var(--transition);
+      transition: all var(--transition), background-color var(--theme-transition), color var(--theme-transition);
     }
 
     .btn-primary:hover {
@@ -989,7 +1070,7 @@
 
     .stat-card.featured {
       background: var(--accent-sage-gradient);
-      border-color: rgba(93, 154, 135, 0.35);
+      border-color: var(--border-accent);
     }
 
     .stat-value {
@@ -1016,15 +1097,15 @@
       margin-top: 1rem;
     }
 
-    [data-theme="light"] .progress-track {
+    [data-mode="light"] .progress-track {
       background: rgba(20, 18, 15, 0.1);
     }
 
     .progress-fill {
       height: 100%;
       border-radius: var(--radius-pill);
-      background: linear-gradient(90deg, var(--accent-sage), var(--accent-gold));
-      transition: width 450ms cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--progress-gradient);
+      transition: width 450ms cubic-bezier(0.22, 1, 0.36, 1), background var(--theme-transition);
     }
 
     /* Filter Tabs */
@@ -1140,11 +1221,11 @@
     }
 
     .day-card.status-done {
-      border-color: rgba(93, 154, 135, 0.28);
+      border-color: var(--border-accent);
     }
 
     .day-card.status-progress {
-      border-color: rgba(212, 169, 95, 0.3);
+      border-color: color-mix(in srgb, var(--accent-main) 34%, transparent);
     }
 
     .day-card-top {
@@ -1358,7 +1439,7 @@
     }
 
     .step-card.checked {
-      border-color: rgba(93, 154, 135, 0.34);
+      border-color: var(--border-accent);
     }
 
     .step-head {
@@ -1389,21 +1470,17 @@
     }
 
     .step-checkbox:checked {
-      background: var(--accent-sage);
-      border-color: var(--accent-sage);
+      background: var(--accent-main);
+      border-color: var(--accent-main);
     }
 
     .step-checkbox:checked::after {
       content: "";
       width: 6px;
       height: 10px;
-      border: solid #0d1210;
+      border: solid var(--accent-btn-text);
       border-width: 0 2.2px 2.2px 0;
       transform: rotate(45deg) translate(-1px, -1px);
-    }
-
-    [data-theme="light"] .step-checkbox:checked::after {
-      border-color: #ffffff;
     }
 
     .step-title-group {
@@ -1496,7 +1573,7 @@
 
     .commentary-block.christ-block {
       border-color: var(--border-accent);
-      background: linear-gradient(180deg, rgba(212, 169, 95, 0.07), var(--bg-surface-2));
+      background: linear-gradient(180deg, var(--accent-gold-soft), var(--bg-surface-2));
     }
 
     .commentary-label {
@@ -1525,11 +1602,113 @@
     }
 
     .practice-callout {
-      padding: 1.2rem 1.35rem;
+      padding: 1.35rem 1.45rem;
       border-radius: var(--radius-md);
       background: var(--accent-sage-soft);
-      border: 1px solid rgba(93, 154, 135, 0.3);
+      border: 1px solid var(--border-accent);
       color: var(--text-primary);
+    }
+
+    .practice-focus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.72rem;
+      border-radius: var(--radius-pill);
+      background: color-mix(in srgb, var(--accent-main) 18%, var(--bg-surface));
+      border: 1px solid var(--border-accent);
+      color: var(--accent-main);
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .practice-vigilance {
+      margin-top: 1rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--bg-page) 68%, transparent);
+      border-left: 2.5px solid var(--accent-main);
+      font-family: var(--font-reading);
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .practice-vigilance strong {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-main);
+      margin-bottom: 0.22rem;
+    }
+
+    /* Theological Reference Editorial Card */
+    .theologian-card {
+      margin-top: 1.35rem;
+      padding: 1.3rem 1.45rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent-gold-soft) 75%, var(--bg-surface-2)), var(--bg-surface-2));
+      border: 1px solid var(--border-accent);
+      border-left: 3.5px solid var(--accent-main);
+      position: relative;
+    }
+
+    .theologian-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+
+    .theologian-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-main);
+    }
+
+    .theologian-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.56rem;
+      border-radius: var(--radius-pill);
+      background: color-mix(in srgb, var(--accent-main) 15%, var(--bg-surface));
+      border: 1px solid var(--border-accent);
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-main);
+    }
+
+    .theologian-context {
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 0 0 0.7rem;
+    }
+
+    .theologian-text {
+      font-family: var(--font-reading);
+      font-size: var(--reading-size);
+      line-height: 1.8;
+      color: var(--text-primary);
+      font-style: italic;
+      margin: 0;
     }
 
     /* Reflection Notebook */
@@ -1645,8 +1824,269 @@
       padding: 1.25rem 1.5rem;
       border-radius: var(--radius-lg);
       background: var(--accent-sage-gradient);
-      border: 1px solid rgba(93, 154, 135, 0.42);
+      border: 1px solid var(--border-accent);
       margin-bottom: 1.75rem;
+    }
+
+    /* Profile Pill in Topbar + Welcome Screen */
+    .track-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-main);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px var(--accent-gold-soft);
+    }
+
+    .welcome-shell {
+      max-width: 780px;
+      margin: 1.25rem auto 2.5rem;
+      padding: 2.25rem 2rem 2.4rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-crown {
+      position: absolute;
+      left: -24px;
+      top: -18px;
+      width: 132px;
+      opacity: 0.16;
+      pointer-events: none;
+      animation: crownSway 12s ease-in-out infinite;
+    }
+
+    .welcome-vignette {
+      width: 158px;
+      height: auto;
+      margin: 0 auto 1rem;
+      display: block;
+      animation: floatGentle 6.5s ease-in-out infinite;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+    }
+
+    .welcome-shell h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 600;
+      line-height: 1.12;
+      margin: 0 0 0.6rem;
+    }
+
+    .welcome-lead {
+      max-width: 520px;
+      margin: 0 auto 1.75rem;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .welcome-name-box {
+      max-width: 390px;
+      margin: 0 auto 1.85rem;
+      text-align: left;
+    }
+
+    .welcome-name-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+      letter-spacing: 0.02em;
+    }
+
+    .welcome-name-input {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .welcome-name-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .welcome-name-input:focus {
+      outline: none;
+      border-color: var(--border-accent);
+      box-shadow: 0 0 0 3px var(--accent-gold-soft);
+    }
+
+    .welcome-cards-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.95rem;
+    }
+
+    .track-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .track-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      padding: 1.5rem 1.45rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      min-height: 205px;
+    }
+
+    .track-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
+    }
+
+    .track-card-homem {
+      background: linear-gradient(155deg, #131417 0%, #0A0B0D 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(212, 175, 90, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .track-card-homem:hover,
+    .track-card-homem.is-active {
+      border-color: #D4AF5A;
+      box-shadow: inset 0 1px 0 rgba(212, 175, 90, 0.16), 0 16px 36px rgba(200, 162, 82, 0.18);
+    }
+
+    .track-card-mulher {
+      background: radial-gradient(circle at 85% 15%, rgba(244, 175, 198, 0.22), transparent 55%), linear-gradient(155deg, #361C29 0%, #21111A 100%);
+      color: #FFF8FA;
+      border: 1px solid rgba(242, 174, 196, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 220, 232, 0.1), 0 12px 28px rgba(34, 14, 24, 0.42);
+    }
+
+    .track-card-mulher:hover,
+    .track-card-mulher.is-active {
+      border-color: #F2B2C6;
+      box-shadow: inset 0 1px 0 rgba(255, 224, 236, 0.2), 0 16px 36px rgba(242, 178, 198, 0.22);
+    }
+
+    .track-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .track-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.26rem 0.72rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .track-card-homem .track-swatch {
+      background: rgba(212, 175, 90, 0.14);
+      border: 1px solid rgba(212, 175, 90, 0.26);
+      color: #E4C272;
+    }
+
+    .track-card-mulher .track-swatch {
+      background: rgba(244, 180, 202, 0.18);
+      border: 1px solid rgba(244, 180, 202, 0.34);
+      color: #FAD2DF;
+    }
+
+    .track-card-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin: 0 0 0.45rem;
+      line-height: 1.15;
+    }
+
+    .track-card-homem .track-card-title {
+      color: #FFFFFF;
+    }
+
+    .track-card-mulher .track-card-title {
+      color: #FFF7FA;
+    }
+
+    .track-card-desc {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 0 0 1.2rem;
+    }
+
+    .track-card-homem .track-card-desc {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .track-card-mulher .track-card-desc {
+      color: rgba(255, 236, 243, 0.84);
+    }
+
+    .track-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .track-card-homem .track-card-action {
+      color: #E0BD68;
+    }
+
+    .track-card-mulher .track-card-action {
+      color: #F7C1D3;
+    }
+
+    .welcome-back-row {
+      margin-top: 1.35rem;
+    }
+
+    .hero-greeting {
+      font-family: var(--font-reading);
+      font-size: 1.02rem;
+      color: var(--accent-main);
+      margin: 0 0 0.45rem;
+      font-style: italic;
+    }
+
+    @media (max-width: 680px) {
+      .track-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-shell {
+        padding: 1.5rem 1.2rem 1.75rem;
+      }
+
+      .btn-profile-label {
+        display: none;
+      }
     }
 
     .completion-banner strong {
@@ -1749,7 +2189,12 @@
       </button>
 
       <div class="topbar-actions">
-        <div class="export-wrap">
+        <button class="btn-subtle hidden" id="changeProfileBtn" type="button" title="Alterar perfil ou trilha de estudo">
+          <span class="track-dot" aria-hidden="true"></span>
+          <span class="btn-profile-label" id="changeProfileLabel">Alterar perfil/trilha</span>
+        </button>
+
+        <div class="export-wrap" id="exportWrap">
           <button class="btn-subtle" id="exportToggleBtn" type="button" title="Exportar anotações do caderno">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -1788,7 +2233,8 @@
   </header>
 
   <main class="container">
-    <section id="dashboardView" aria-label="Painel Mensal"></section>
+    <section id="welcomeView" class="hidden" aria-label="Boas-vindas e escolha de trilha"></section>
+    <section id="dashboardView" class="hidden" aria-label="Painel Mensal"></section>
     <section id="studyView" class="container-narrow hidden" aria-label="Estudo Diário"></section>
   </main>
 
@@ -1881,10 +2327,9 @@
     ];
 
     // =========================================================================
-    // BASE DE DADOS DOS 20 DIAS (JSON limpo e expansível)
-    // Para editar ou substituir qualquer dia, altere diretamente o array abaixo.
+    // BASE DE DADOS: TRILHA HOMEM CRISTÃO (20 DIAS)
     // =========================================================================
-    const STUDY_PLAN = [
+    const dadosHomem = [
       {
         "dia": 1,
         "semana": 1,
@@ -1905,7 +2350,16 @@
           "Em algum dos meus talentos ou projetos, tenho buscado mais o aplauso das pessoas do que a aprovação de Deus?",
           "O que muda na minha postura hoje ao lembrar que Jesus já enfrentou a rejeição definitiva no meu lugar?"
         ],
-        "acaoPratica": "Escolha uma entrega, tarefa ou conversa difícil que você tem hoje e faça-a com excelência silenciosa — sem buscar elogio, sem reclamar e oferecendo esse trabalho conscientemente a Deus."
+        "acaoPratica": "Identifique hoje um 'pecado de estimação' ligado ao ego — como querer provar seu valor em cada conversa, reclamar quando não é reconhecido ou ficar amargo com atrasos. Escolha a entrega ou conversa mais difícil do seu dia e execute-a com excelência silenciosa, sem contar vantagem depois e sem murmurar nos bastidores.",
+        "referenciaTeologica": {
+          "tipo": "Teologia Reformada",
+          "icone": "quote",
+          "autor": "João Calvino",
+          "contexto": "Sobre a providência de Deus mesmo nos caminhos escuros",
+          "texto": "João Calvino afirma que nenhum acontecimento da nossa vida nasce do acaso cego: a providência de Deus é ativa e vigilante, governando até os capítulos mais difíceis para cumprir os Seus propósitos de salvação em nós."
+        },
+        "acaoPraticaFoco": "Combate ao orgulho, vitimismo e busca por aplauso",
+        "acaoPraticaVigilancia": "Toda vez que sentir vontade de se exibir ou reclamar hoje, pare por 10 segundos e ore: 'Senhor, minha identidade já está segura em Cristo; eu trabalho para a Tua aprovação.'"
       },
       {
         "dia": 2,
@@ -1927,7 +2381,16 @@
           "As pessoas que trabalham comigo conseguem perceber confiabilidade e paz na forma como lido com prazos e responsabilidades?",
           "Como posso transformar meu trabalho de hoje em um ato consciente de adoração a Deus?"
         ],
-        "acaoPratica": "Pegue a tarefa menos empolgante da sua lista de hoje e execute-a com o mesmo capricho e padrão de qualidade que você daria ao seu maior projeto."
+        "acaoPratica": "Enfrente hoje a tentação masculina de só dar o seu melhor quando há holofote ou recompensa rápida. Pegue a tarefa mais repetitiva, burocrática ou invisível da sua rotina, elimine distrações do celular por 45 minutos seguidos e entregue-a com capricho, pontualidade e zero desculpas.",
+        "referenciaTeologica": {
+          "tipo": "Teologia & Vocação",
+          "icone": "quote",
+          "autor": "Timothy Keller",
+          "contexto": "Sobre trabalho comum, vocação e ídolos do sucesso",
+          "texto": "Timothy Keller ensina que, quando o trabalho deixa de ser serviço a Deus e vira nossa fonte de identidade, o sucesso sobe à cabeça e o fracasso destrói o coração — mas no Evangelho até o trabalho nos bastidores ganha dignidade eterna."
+        },
+        "acaoPraticaFoco": "Combate à preguiça seletiva e à idolatria de status",
+        "acaoPraticaVigilancia": "Antes de abrir o computador ou iniciar o expediente, pergunte a si mesmo: 'Estou fazendo isso para alimentar meu ego ou para servir pessoas com a excelência de Cristo?'"
       },
       {
         "dia": 3,
@@ -1949,7 +2412,16 @@
           "Tenho tentado 'negociar' com pequenas tentações em vez de agir como José e cortar o acesso de vez?",
           "Como o amor a Deus — e não apenas a culpa — pode motivar minha busca por pureza esta semana?"
         ],
-        "acaoPratica": "Identifique uma brecha prática de tentação ou distração na sua rotina (no celular, na internet ou em algum hábito) e coloque uma barreira concreta para eliminá-la hoje."
+        "acaoPratica": "Mapeie hoje com honestidade brutal o seu maior gatilho de pecado secreto (horário noturno, celular na cama, tédio, cansaço ou perfis específicos nas redes). Não apenas 'prometa resistir': corte o acesso na prática — deixe o celular carregando fora do quarto à noite, deixe de seguir contas que despertam cobiça e substitua os 20 minutos mais vulneráveis do dia por leitura ou oração.",
+        "referenciaTeologica": {
+          "tipo": "Exposição Bíblica",
+          "icone": "quote",
+          "autor": "Hernandes Dias Lopes",
+          "contexto": "Sobre fugir da tentação e proteger a santidade",
+          "texto": "Hernandes Dias Lopes afirma, ao expor a postura de José na casa de Potifar, que não se negocia com a tentação nem se testa a própria resistência: diante do pecado, a maior prova de coragem espiritual é estabelecer limites firmes e fugir antes de cair."
+        },
+        "acaoPraticaFoco": "Combate à impureza, telas sem filtro e desejos desordenados",
+        "acaoPraticaVigilancia": "Lembre-se do princípio de José: pureza não é repressão fria, é guardar o coração e os olhos porque você ama a Deus mais do que um alívio de cinco minutos."
       },
       {
         "dia": 4,
@@ -1971,7 +2443,16 @@
           "De que forma tenho usado meus dons apenas para o meu próprio avanço, em vez de perguntar como posso servir quem está ao meu lado?",
           "Consigo descansar na certeza de que Deus não se atrasou na minha história?"
         ],
-        "acaoPratica": "Mande uma mensagem genuína ou reserve 10 minutos hoje para ouvir e encorajar alguém que esteja passando por um momento difícil, sem falar dos seus próprios problemas."
+        "acaoPratica": "Quando a ansiedade pela demora ou a falta de reconhecimento bater hoje, quebre o ciclo de olhar apenas para a própria dor. Procure intencionalmente uma pessoa cansada ou desanimada ao seu redor, ouça-a sem interromper e faça algo concreto para aliviar o peso dela — sem mencionar suas próprias lutas.",
+        "referenciaTeologica": {
+          "tipo": "Hino da Fé",
+          "icone": "music",
+          "autor": "Hino: Que Amigo Temos em Cristo (Joseph Scriven)",
+          "contexto": "Sobre levar a solidão e o peso da espera em oração",
+          "texto": "Em meio ao luto e ao esquecimento, Joseph Scriven escreveu em 1855 o clássico hino: 'Quão bondoso amigo é Cristo, carregou a nossa dor; e nos manda que levemos os cuidados ao Senhor.' A canção lembra que, mesmo quando pessoas nos esquecem, Cristo jamais deixa de ouvir."
+        },
+        "acaoPraticaFoco": "Combate à autopiedade e ao egocentrismo na espera",
+        "acaoPraticaVigilancia": "Se perceber o pensamento 'ninguém lembra de mim', transforme-o imediatamente em ação: 'Quem eu posso lembrar e abençoar nos próximos 10 minutos?'"
       },
       {
         "dia": 5,
@@ -1993,7 +2474,16 @@
           "Quais são os 3 princípios cristãos no meu trabalho e na minha vida pessoal que eu decido não negociar sob nenhuma proposta?",
           "O que Deus pode estar refinando no meu coração durante as dificuldades que vivo hoje?"
         ],
-        "acaoPratica": "Escreva em uma nota fixa (ou no seu caderno) seus '3 Princípios Inegociáveis' para trabalho, pureza e relacionamentos, e ore entregando esse compromisso a Deus."
+        "acaoPratica": "Faça um inventário sincero dos seus 'pecados de estimação' — aquelas falhas pequenas que você costuma justificar como 'jeito meu' (impaciência, meias-verdades, procrastinação ou consumo impuro). Escreva seus 3 Princípios Inegociáveis para trabalho, pureza e relacionamentos, e compartilhe pelo menos um compromisso prático com um amigo cristão de confiança para prestar contas.",
+        "referenciaTeologica": {
+          "tipo": "Literatura Cristã",
+          "icone": "quote",
+          "autor": "C. S. Lewis",
+          "contexto": "Sobre como as pequenas escolhas diárias moldam o caráter",
+          "texto": "C. S. Lewis observa que cada pequena decisão cotidiana que tomamos no secreto está silenciosamente esculpindo o nosso caráter — ou nos aproximando da semelhança de Cristo, ou endurecendo a alma em pecados de estimação."
+        },
+        "acaoPraticaFoco": "Combate à vida dupla e à negociação de princípios",
+        "acaoPraticaVigilancia": "Decida antes da pressão: um homem íntegro não negocia na hora do aperto aquilo que já consagrou a Deus no secreto."
       },
       {
         "dia": 6,
@@ -2015,7 +2505,16 @@
           "Estou me preparando tecnicamente e emocionalmente hoje para o nível de responsabilidade que peço a Deus em oração?",
           "Em qual área dos meus projetos preciso unir mais estratégia prática à minha dependência de Deus?"
         ],
-        "acaoPratica": "Reserve 15 minutos hoje para organizar suas prioridades da semana com clareza e disciplina, entregando seus planos a Deus antes de começar a executar."
+        "acaoPratica": "Una espiritualidade profunda com disciplina masculina prática: bloqueie 20 minutos hoje para planejar suas prioridades reais da semana, cortar tarefas que só roubam tempo e entregar cada meta em oração. E, se receber algum elogio hoje, agradeça com simplicidade e devolva silenciosamente a glória a Deus.",
+        "referenciaTeologica": {
+          "tipo": "Teologia Reformada",
+          "icone": "quote",
+          "autor": "Augustus Nicodemus",
+          "contexto": "Sobre dons, humildade e a glória que pertence somente a Deus",
+          "texto": "Augustus Nicodemus destaca que o cristão maduro não nega os dons e a competência que recebeu, mas recusa roubar a glória do Doador — usando cada oportunidade de destaque como instrumento humilde para servir ao Reino."
+        },
+        "acaoPraticaFoco": "Combate à desorganização, soberba e síndrome de autossuficiência",
+        "acaoPraticaVigilancia": "Competência sem humildade gera arrogância; humildade sem disciplina gera desculpas. Cultive as duas hoje."
       },
       {
         "dia": 7,
@@ -2037,7 +2536,16 @@
           "Existe alguma ferida antiga que me faz agir com dureza desnecessária ou com desconfiança excessiva?",
           "Como o discernimento bíblico pode guiar minhas escolhas de parcerias e relacionamentos este ano?"
         ],
-        "acaoPratica": "Antes de tomar uma decisão ou responder a uma situação delicada hoje, pause por 5 minutos, ore pedindo discernimento e responda com firmeza mansa — sem impulso emocional."
+        "acaoPratica": "Enfrente hoje a tentação de reagir no calor da emoção (seja explodindo com rispidez, seja fugindo de conversas necessárias por passividade). Antes de responder a qualquer provocação ou decisão delicada, faça uma pausa real de 5 minutos, ore pedindo mansidão com firmeza e responda com verdade e respeito.",
+        "referenciaTeologica": {
+          "tipo": "Exposição Bíblica",
+          "icone": "quote",
+          "autor": "Hernandes Dias Lopes",
+          "contexto": "Sobre equilibrar perdão genuíno com discernimento",
+          "texto": "Hernandes Dias Lopes ensina que o perdão cristão é uma decisão imediata do coração diante de Deus, mas a restauração da confiança exige discernimento para observar frutos reais de mudança — exatamente como José fez com seus irmãos."
+        },
+        "acaoPraticaFoco": "Combate à impulsividade, dureza e falta de limites",
+        "acaoPraticaVigilancia": "Força masculina bíblica não é gritar nem se vingar; é controlar o próprio temperamento sob pressão."
       },
       {
         "dia": 8,
@@ -2059,7 +2567,16 @@
           "Como a verdade de que Deus governa até os capítulos dolorosos da minha vida muda a forma como conto a minha história?",
           "O que impede você hoje de entregar definitivamente uma injustiça passada nas mãos do Juiz justo?"
         ],
-        "acaoPratica": "Ore especificamente hoje abençoando o nome de alguém que te decepcionou ou te feriu no passado, entregando essa conta definitivamente a Deus."
+        "acaoPratica": "Pare de alimentar na mente conversas imaginárias de acerto de contas contra quem te injustiçou. Escreva o nome da pessoa ou situação que ainda gera peso no seu peito, ore conscientemente pedindo que Deus abençoe e transforme aquela pessoa, e decida não falar mal dela em nenhuma conversa esta semana.",
+        "referenciaTeologica": {
+          "tipo": "Literatura Cristã",
+          "icone": "quote",
+          "autor": "C. S. Lewis",
+          "contexto": "Sobre a graça que capacita a perdoar feridas profundas",
+          "texto": "C. S. Lewis afirma que todos concordam que o perdão é uma ideia maravilhosa até o dia em que precisam perdoar alguém de verdade — e só conseguimos soltar a mágoa quando lembramos do perdão imerecido que recebemos de Cristo na cruz."
+        },
+        "acaoPraticaFoco": "Combate à raiz de amargura, rancor e desejo de vingança",
+        "acaoPraticaVigilancia": "Sempre que a memória da ferida voltar hoje, substitua o rancor pela lente de José: 'Deus é maior do que quem me feriu.'"
       },
       {
         "dia": 9,
@@ -2081,7 +2598,16 @@
           "Tenho honrado e cuidado da minha família atual com o mesmo zelo que espero ter pela futura família que vou formar?",
           "Qual legado espiritual e prático quero deixar através do meu trabalho?"
         ],
-        "acaoPratica": "Faça uma revisão rápida de 10 minutos das suas finanças ou metas do mês e dê um passo concreto de cuidado ou honra com alguém da sua família hoje."
+        "acaoPratica": "Combata o comodismo assumindo postura de provedor e cuidador hoje: revise por 15 minutos seus gastos do mês cortando um consumo impulsivo, separe um gesto concreto de generosidade e tome a iniciativa de servir ou honrar alguém da sua família hoje (uma ligação intencional, ajuda prática ou conversa sem celular na mão).",
+        "referenciaTeologica": {
+          "tipo": "Discipulado Prático",
+          "icone": "quote",
+          "autor": "Douglas Gonçalves",
+          "contexto": "Sobre fé concreta que cuida da família e administra bem recursos",
+          "texto": "Douglas Gonçalves afirma que o Evangelho real precisa aparecer dentro de casa, nas finanças e no cuidado com quem caminha conosco — porque maturidade cristã é deixar de viver apenas para si e construir um legado que abençoa outros."
+        },
+        "acaoPraticaFoco": "Combate ao egoísmo, consumo impulsivo e omissão familiar",
+        "acaoPraticaVigilancia": "O homem que você quer ser para sua futura esposa e filhos é treinado hoje no jeito como você cuida do seu dinheiro, do seu tempo e da sua família atual."
       },
       {
         "dia": 10,
@@ -2103,7 +2629,16 @@
           "Olhando para trás, qual situação difícil do meu passado hoje já consigo ver que Deus usou para o meu bem?",
           "Qual é a principal lição da vida de José que quero levar comigo para os próximos meses?"
         ],
-        "acaoPratica": "Escreva um parágrafo curto resumindo o que aprendeu nessas duas semanas com José e releia Gênesis 50:20 em voz alta como oração de encerramento desta etapa."
+        "acaoPratica": "Identifique hoje um assunto sobre o qual você tem ficado ansioso tentando controlar o resultado final (carreira, finanças, futuro afetivo ou opinião alheia). Escreva o que é sua responsabilidade fiel fazer hoje e entregue explicitamente o resultado final a Deus em oração, encerrando o dia sem ficar ruminando cenários catastróficos.",
+        "referenciaTeologica": {
+          "tipo": "Bíblia King James (KJV)",
+          "icone": "book",
+          "autor": "Bíblia King James — Gênesis 50:20",
+          "contexto": "A promessa clássica da providência redentora",
+          "texto": "Na cadência solene da Bíblia King James, José declara: 'But as for you, ye thought evil against me; but God meant it unto good' ('Vós intentastes o mal contra mim; porém Deus o tornou em bem'). A mesma trama usada para ferir foi governada por Deus para salvar."
+        },
+        "acaoPraticaFoco": "Combate à ansiedade de controle ('querer ficar no lugar de Deus')",
+        "acaoPraticaVigilancia": "Repita a pergunta libertadora de José quando a ansiedade apertar: 'Acaso estou eu no lugar de Deus?'"
       },
       {
         "dia": 11,
@@ -2125,7 +2660,16 @@
           "Onde tenho tratado Deus mais como um 'fornecedor de sucesso' do que como Senhor digno de adoração?",
           "Como a certeza de que o mal tem limite sob a mão de Deus traz paz ao meu coração hoje?"
         ],
-        "acaoPratica": "Faça uma oração de 3 minutos hoje dedicada exclusivamente a adorar a Deus pelos atributos dEle (santidade, fidelidade, soberania), sem pedir absolutamente nada."
+        "acaoPratica": "Reserve 5 minutos hoje para adorar a Deus em oração sem pedir absolutamente nada — apenas agradecendo por quem Ele é e pela salvação em Cristo. Além disso, cumpra hoje uma disciplina espiritual ou física que você costuma abandonar quando o dia está difícil ou sem motivação.",
+        "referenciaTeologica": {
+          "tipo": "Reforma Protestante",
+          "icone": "quote",
+          "autor": "Martinho Lutero",
+          "contexto": "Sobre o limite absoluto do mal sob a mão soberana de Deus",
+          "texto": "Martinho Lutero afirmava com convicção que 'até o diabo é o diabo de Deus' — lembrando que o inimigo só se move dentro dos limites permitidos pelo Pai. Por isso, nenhuma tempestade em Jó ou na nossa rotina escapa do governo divino."
+        },
+        "acaoPraticaFoco": "Combate à fé interesseira e à inconstância emocional",
+        "acaoPraticaVigilancia": "Homens constantes não são movidos pelo humor da manhã; são guiados pela convicção de que Deus é digno em qualquer estação."
       },
       {
         "dia": 12,
@@ -2147,7 +2691,16 @@
           "Qual peso emocional tenho carregado em silêncio nos últimos dias que precisa ser colocado diante de Deus hoje?",
           "Como saber que Jesus também chorou e se angustiou muda minha visão sobre força masculina?"
         ],
-        "acaoPratica": "Escreva no seu caderno uma oração totalmente honesta sobre a batalha que mais tem pesado em você hoje — sem frases prontas, falando com Deus como filho."
+        "acaoPratica": "Quando o estresse, o cansaço ou a frustração pesarem hoje, recuse as válvulas de escape que anestesiam mas escravizam (rolagem infinita, comida compulsiva, pornografia, isolamento ou irritação com quem está perto). Leve sua dor diretamente a Deus em uma oração escrita sem máscaras e converse abertamente com um irmão maduro na fé.",
+        "referenciaTeologica": {
+          "tipo": "Hino da Fé",
+          "icone": "music",
+          "autor": "Hino: Sou Feliz com Jesus (Horatio Spafford)",
+          "contexto": "Sobre cantar esperança em meio ao lamento profundo",
+          "texto": "Após perder as quatro filhas em um naufrágio em 1873, Horatio Spafford escreveu ao passar pelo mesmo oceano: 'Se paz a mais doce me deres gozar, se dor a mais forte sofrer... oh! seja o que for, Tu me fazes saber que feliz com Jesus sempre sou.' Lamento honesto e fé firme caminham juntos."
+        },
+        "acaoPraticaFoco": "Combate à repressão emocional e às válvulas de escape pecaminosas",
+        "acaoPraticaVigilancia": "Murmuração fala sobre Deus com revolta; lamento fala com Deus em dependência. Escolha correr para Ele hoje."
       },
       {
         "dia": 13,
@@ -2169,7 +2722,16 @@
           "Como tenho tratado pessoas próximas que estão passando por crises — com empatia ou com soluções rápidas demais?",
           "Que consolo me traz saber que Cristo é o Mediador que Jó tanto desejava ter?"
         ],
-        "acaoPratica": "Revise um pensamento de falsa culpa ou acusação que tem rondado sua mente esta semana e confronte-o escrevendo uma promessa clara do Evangelho (como Romanos 8:1)."
+        "acaoPratica": "Confronte hoje qualquer pensamento acusatório vago ('Deus me abandonou', 'nada dá certo porque falhei') com a verdade objetiva da Escritura: leia Romanos 8:1-2 e 31-39 em voz alta. Se houver algum pecado específico real, confesse e abandone-o com esperança; se for apenas acusação do inimigo, rejeite-a firmemente na cruz de Cristo.",
+        "referenciaTeologica": {
+          "tipo": "Teologia Reformada",
+          "icone": "quote",
+          "autor": "Augustus Nicodemus",
+          "contexto": "Sobre o sofrimento do justo e o erro da teologia rasa",
+          "texto": "Augustus Nicodemus ensina, ao tratar do livro de Jó, que a teologia da retribuição mecânica — afirmar que todo sofrimento é castigo por pecado secreto — distorce o caráter de Deus e esmaga os aflitos. Só a Escritura inteira sustenta nossa paz nos dias maus."
+        },
+        "acaoPraticaFoco": "Combate à falsa culpa, autoacusação e julgamento apressado",
+        "acaoPraticaVigilancia": "O Espírito Santo convence para restaurar; o inimigo acusa para paralisar. Aprenda a distinguir essas duas vozes hoje."
       },
       {
         "dia": 14,
@@ -2191,7 +2753,16 @@
           "De que forma a certeza da ressurreição de Cristo pode mudar o meu ânimo diante das lutas de hoje?",
           "Qual verdade sobre Jesus eu preciso lembrar conscientemente nos meus momentos de maior silêncio?"
         ],
-        "acaoPratica": "Memorize Jó 19:25 hoje e repita esse versículo conscientemente sempre que bater ansiedade ou desânimo ao longo do dia."
+        "acaoPratica": "Quando o desânimo ou o medo do futuro bater hoje, pare de apenas ouvir seus sentimentos e pregue o Evangelho para a própria alma: memorize Jó 19:25 e escreva 3 motivos concretos de esperança que nenhuma crise econômica ou pessoal pode tirar de você em Cristo.",
+        "referenciaTeologica": {
+          "tipo": "Bíblia King James (KJV)",
+          "icone": "book",
+          "autor": "Bíblia King James — Jó 19:25",
+          "contexto": "A confissão de fé que atravessou os séculos",
+          "texto": "Na tradução clássica da King James, ecoa o grito de esperança de Jó que inspirou até o 'Messias' de Handel: 'For I know that my Redeemer liveth, and that he shall stand at the latter day upon the earth' ('Porque eu sei que o meu Redentor vive')."
+        },
+        "acaoPraticaFoco": "Combate ao desânimo profundo e ao foco curto demais",
+        "acaoPraticaVigilancia": "Sua fase atual é apenas um capítulo, não o final do livro — o seu Redentor vive."
       },
       {
         "dia": 15,
@@ -2213,7 +2784,16 @@
           "Como reajo quando oro e sinto que o céu está em silêncio: continuo firme na obediência ou esfrio na disciplina?",
           "O que Deus está removendo de mim nesta 'fornalha' para que eu saia mais parecido com Cristo?"
         ],
-        "acaoPratica": "Revise sua comunicação e entregas profissionais de hoje garantindo 100% de transparência, honestidade e zero exageros para impressionar ninguém."
+        "acaoPratica": "Mantenha integridade absoluta hoje mesmo quando parecer que fazer o certo demora mais: zero exageros para impressionar clientes ou colegas, zero mentiras convenientes e zero desculpas para abandonar sua oração mesmo se o céu parecer silencioso.",
+        "referenciaTeologica": {
+          "tipo": "Clássico Pastoral",
+          "icone": "quote",
+          "autor": "Charles Spurgeon",
+          "contexto": "Sobre a provação que refina sem destruir",
+          "texto": "Charles Spurgeon afirma que o Ourives divino nunca perde o controle da temperatura da fornalha: Ele mantém os olhos fixos no ouro durante toda a prova, retirando apenas as impurezas até contemplar o próprio reflexo em nós."
+        },
+        "acaoPraticaFoco": "Combate a atalhos desonestos, exageros e esfriamento no silêncio",
+        "acaoPraticaVigilancia": "Consciência limpa diante de Deus vale infinitamente mais do que qualquer ganho rápido diante dos homens."
       },
       {
         "dia": 16,
@@ -2235,7 +2815,16 @@
           "Como posso usar meus talentos hoje não apenas para crescer profissionalmente, mas para refletir beleza, verdade e serviço ao próximo?",
           "O que significa na prática 'temer ao Senhor' dentro da minha rotina de trabalho?"
         ],
-        "acaoPratica": "Antes de abrir o computador, pegar um instrumento ou iniciar seu principal projeto hoje, faça uma oração de 1 minuto dedicando explicitamente aquele dom ao serviço de Deus e das pessoas."
+        "acaoPratica": "Antes de abrir seu principal projeto criativo, ferramenta ou estudo hoje, faça uma oração curta submetendo sua mente ao temor do Senhor. Em seguida, corte 30 minutos de consumo digital improdutivo e dedique esse tempo a produzir algo útil, verdadeiro e excelente para servir pessoas.",
+        "referenciaTeologica": {
+          "tipo": "Teologia Reformada",
+          "icone": "quote",
+          "autor": "João Calvino",
+          "contexto": "Sobre a verdadeira sabedoria que nasce do conhecimento de Deus",
+          "texto": "Logo na abertura das Institutas, João Calvino ensina que quase toda a verdadeira sabedoria consiste em duas partes: conhecer a Deus e conhecer a nós mesmos — pois ninguém se conhece com clareza até contemplar primeiro a majestade do Criador."
+        },
+        "acaoPraticaFoco": "Combate à autossuficiência intelectual e ao uso vazio do tempo",
+        "acaoPraticaVigilancia": "Técnica impressiona por fora; temor do Senhor sustenta por dentro. Cultive os dois hoje."
       },
       {
         "dia": 17,
@@ -2257,7 +2846,16 @@
           "Como a 'aliança com os olhos' de Jó 31:1 se aplica ao meu uso diário de redes sociais e telas?",
           "O que precisa mudar no meu caráter hoje para que eu seja um homem digno de confiança para uma futura esposa?"
         ],
-        "acaoPratica": "Leia Jó 31:1-6 em voz alta e escolha um compromisso concreto de vigilância para os seus olhos e mente durante os próximos 7 dias."
+        "acaoPratica": "Faça hoje uma auditoria prática nos três testes de Jó 31: (1) aplique a 'aliança com os olhos' no celular e na rua desviando o olhar no primeiro segundo, sem segunda olhada; (2) trate com respeito e gentileza genuína quem te serve hoje (porteiro, atendente, colega); (3) ore rejeitando a ansiedade por dinheiro como fonte de segurança.",
+        "referenciaTeologica": {
+          "tipo": "Hino da Fé",
+          "icone": "music",
+          "autor": "Hino: Graça Maravilhosa / Amazing Grace (John Newton)",
+          "contexto": "Sobre a graça que transforma o olhar e sustenta nas tentações",
+          "texto": "Ex-traficante de escravos transformado por Cristo, John Newton escreveu em 1779: 'Por entre perigos, lutas e tentações já cheguei até aqui; foi a graça que me trouxe em segurança e a graça me guiará ao lar.' A integridade diária nasce da graça que abre nossos olhos."
+        },
+        "acaoPraticaFoco": "Combate à cobiça visual, ganância e tratamento desigual",
+        "acaoPraticaVigilancia": "Não negocie a primeira olhada nem o primeiro clique — a vitória da pureza acontece nos primeiros dois segundos."
       },
       {
         "dia": 18,
@@ -2279,7 +2877,16 @@
           "Existe algum orgulho sutil em mim que as provações atuais estão ajudando a quebrar?",
           "Tenho pessoas maduras na fé com liberdade para me corrigir quando eu estiver errando?"
         ],
-        "acaoPratica": "Hoje, diante de qualquer crítica, correção ou imprevisto, escolha ouvir até o fim sem interromper nem se justificar imediatamente, avaliando com humildade o que pode aprender."
+        "acaoPratica": "Treine hoje uma das virtudes mais raras na liderança masculina: ser ensinável. Diante de qualquer crítica, correção ou imprevisto no trabalho ou em casa, segure o impulso de se justificar imediatamente; ouça até o fim, agradeça e pergunte com humildade a Deus o que precisa ser ajustado em você.",
+        "referenciaTeologica": {
+          "tipo": "Literatura Cristã",
+          "icone": "quote",
+          "autor": "C. S. Lewis",
+          "contexto": "Sobre a dor como megafone de Deus contra o orgulho",
+          "texto": "C. S. Lewis observa que Deus sussurra nos nossos prazeres, fala na nossa consciência, mas grita nas nossas dores — usando a aflição como megafone para despertar corações surdos pelo orgulho e nos tornar verdadeiramente ensináveis."
+        },
+        "acaoPraticaFoco": "Combate à postura defensiva e à resistência à correção",
+        "acaoPraticaVigilancia": "Quem sempre precisa provar que tem razão perde a chance de crescer em sabedoria."
       },
       {
         "dia": 19,
@@ -2301,7 +2908,16 @@
           "Consigo aceitar que existem mistérios que Deus não precisa me explicar agora para que eu continue confiando nEle?",
           "O que muda no meu nível de ansiedade quando lembro que o governo da minha vida está nas mãos do Criador?"
         ],
-        "acaoPratica": "Separe 10 minutos hoje longe de telas (se possível ao ar livre olhando o céu) para ler Jó 38:1-18 devagar e descansar conscientemente na grandeza de Deus."
+        "acaoPratica": "Faça um jejum intencional de telas por pelo menos 15 minutos hoje (se possível ao ar livre, olhando o céu). Leia Jó 38:1-18 devagar em voz alta, respire fundo e entregue conscientemente a preocupação que mais tem roubado seu sono — lembrando que você não é o sustentador do universo.",
+        "referenciaTeologica": {
+          "tipo": "Teologia & Consolo",
+          "icone": "quote",
+          "autor": "Timothy Keller",
+          "contexto": "Sobre contemplar a grandeza de Deus para vencer a ansiedade",
+          "texto": "Timothy Keller ensina que a ansiedade cresce na proporção em que Deus fica pequeno na nossa imaginação e os nossos problemas ficam gigantes — contemplar a majestade do Criador coloca nossa vida em perspectiva e devolve descanso à alma."
+        },
+        "acaoPraticaFoco": "Combate à ansiedade crônica, excesso de telas e hipervigilância",
+        "acaoPraticaVigilancia": "Você é criatura amada, não o gerente do cosmos. Faça sua parte com fidelidade e descanse no Criador."
       },
       {
         "dia": 20,
@@ -2323,57 +2939,800 @@
           "Em qual área da minha vida Deus está me chamando para sair apenas da teoria e viver uma obediência prática?",
           "Qual será o próximo livro bíblico ou passo prático para manter essa constância no próximo mês?"
         ],
-        "acaoPratica": "Faça uma oração de gratidão por esses 20 dias, ore por alguém que tenha te criticado ou magoado recentemente e já defina hoje qual livro da Bíblia você vai estudar no próximo mês (como Tiago, Provérbios ou a Carta a Tito)."
+        "acaoPratica": "Transforme o encerramento destes 20 dias em hábito permanente: (1) ore abençoando pelo nome alguém que te criticou ou feriu recentemente; (2) exporte seu caderno em backup e releia suas principais reflexões; (3) defina agora o horário fixo e o próximo livro bíblico do seu plano mensal (Tiago, Provérbios ou Tito) para não perder o ritmo amanhã.",
+        "referenciaTeologica": {
+          "tipo": "Hino & Discipulado",
+          "icone": "music",
+          "autor": "Castelo Forte (Martinho Lutero) & Douglas Gonçalves",
+          "contexto": "Sobre constância inabalável na Palavra após o fim da jornada",
+          "texto": "Martinho Lutero cantou no hino Castelo Forte: 'Se nos quisessem devorar demônios não contados, não nos podiam assustar... pois Cristo vence na batalha.' E como lembra Douglas Gonçalves, o verdadeiro discipulado se prova mantendo essa constância na Palavra e no perdão nos dias comuns."
+        },
+        "acaoPraticaFoco": "Combate à fé apenas teórica e à inconstância espiritual",
+        "acaoPraticaVigilancia": "De ouvir falar a conhecer de verdade: constância diária na Palavra constrói uma vida inabalável em Cristo."
       }
     ];
 
     // =========================================================================
-    // ESTADO E PERSISTÊNCIA (localStorage)
+    // BASE DE DADOS: TRILHA MULHER CRISTÃ (20 DIAS)
     // =========================================================================
-    const STORAGE_KEY = "jornada_biblica_jose_jo_v1";
+    const dadosMulher = [
+      {
+        "dia": 1,
+        "semana": 1,
+        "parte": "José",
+        "titulo": "Do poço ao propósito: quando a providência trabalha no escuro",
+        "referencia": "Gênesis 37:1-36",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.37.ARA",
+        "oracao": "Senhor, eu não entendo todos os caminhos pelos quais Tu me conduzes, mas sei que o Teu trono nunca ficou vazio. Guarda meu coração da vaidade quando os sonhos chegam e da amargura quando o poço se abre. Forma em mim o caráter de Cristo hoje.",
+        "introducao": "Aos 17 anos, José recebe sonhos vindos de Deus, mas o primeiro passo do cumprimento não é aplauso — é rejeição dentro da própria casa, um poço seco e uma venda como escravo. A história já começa deixando claro que o Deus soberano não precisa de cenários perfeitos para cumprir Seus decretos.",
+        "comentario": {
+          "soberania": "Os irmãos de José tramaram o mal com total responsabilidade, mas Deus estava tecendo um plano de salvação por cima da maldade deles. Como lembrava Spurgeon, 'não existe um único átomo errante no universo de Deus'. O poço onde você se sente presa hoje — seja uma espera longa, uma injustiça ou uma dor familiar — não é um erro de rota da providência; é a oficina onde Deus fortalece sua raiz antes de deixar a árvore crescer.",
+          "coracao": "José era íntegro, mas ainda imaturo na forma de expor seus sonhos. Para a mulher cristã cheia de dons e sensibilidade, a tentação sutil é buscar na aprovação das pessoas a segurança que só Deus pode dar. Quando sua identidade está firmada em Cristo, você não precisa se provar o tempo todo, nem desmoronar quando é incompreendida.",
+          "cristo": "José foi o filho amado do pai, rejeitado pelos próprios irmãos, despido de sua túnica e vendido por prata — e justamente esse sofrimento abriu caminho para salvar a vida de quem o traiu. Ele é um retrato antecipado de Jesus. Nas suas rejeições, olhe para Cristo, que desceu a um poço infinitamente mais fundo para que você fosse amada e aceita para sempre.",
+          "pratica": "Ser uma mulher piedosa no dia a dia significa manter a mansidão, a sabedoria e a excelência mesmo em ambientes hostis. O mundo responde à inveja com competição ou ressentimento; uma discípula de Jesus responde com domínio próprio, discrição e coração guardado em Deus."
+        },
+        "perguntas": [
+          "Qual situação hoje parece um 'poço' na minha vida — e como tenho reagido a ela: com ansiedade ou com confiança ativa na soberania de Deus?",
+          "Tenho buscado mais a validação das pessoas ao meu redor do que a aprovação silenciosa de Deus?",
+          "O que muda na minha segurança emocional hoje ao lembrar que Jesus já enfrentou a rejeição definitiva no meu lugar?"
+        ],
+        "acaoPratica": "Enfrente hoje um 'pecado de estimação' sutil — como buscar validação em curtidas, comentários ou na opinião constante dos outros para se sentir segura. Escolha uma tarefa ou conversa delicada hoje e conduza-a com mansidão, discrição e excelência silenciosa, sem ficar checando se foi elogiada ou compreendida por todos.",
+        "referenciaTeologica": {
+          "tipo": "Teologia Reformada",
+          "icone": "quote",
+          "autor": "João Calvino",
+          "contexto": "Sobre a providência de Deus mesmo nos caminhos escuros",
+          "texto": "João Calvino afirma que nenhum acontecimento da nossa vida nasce do acaso cego: a providência de Deus é ativa e vigilante, governando até os capítulos mais difíceis para cumprir os Seus propósitos de salvação em nós."
+        },
+        "acaoPraticaFoco": "Combate à necessidade de aprovação humana e à insegurança emocional",
+        "acaoPraticaVigilancia": "Quando a insegurança ou a vontade de se provar aparecer hoje, respire fundo e declare em oração: 'Eu já sou amada e aceita em Cristo; não preciso mendigar aprovação.'"
+      },
+      {
+        "dia": 2,
+        "semana": 1,
+        "parte": "José",
+        "titulo": "Excelência no oculto: servindo ao Senhor nos bastidores",
+        "referencia": "Gênesis 39:1-6",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.39.ARA",
+        "oracao": "Pai, ensina-me a não desprezar a estação em que estou enquanto aguardo o futuro que preparaste. Que a Tua presença seja visível na excelência do meu trabalho, no cuidado com a minha rotina e na minha integridade.",
+        "introducao": "Vendido como escravo no Egito, José não se entrega à autopiedade. O texto repete uma frase decisiva: 'O Senhor era com José'. E a evidência dessa presença não foi um milagre espetacular imediato, mas uma fidelidade tão constante que Potifar confiou toda a sua casa a ele.",
+        "comentario": {
+          "soberania": "A bênção de Deus não poupou José de trabalhar nos bastidores, mas o sustentou dentro deles. Na teologia reformada, não existe tarefa 'comum demais' para glorificar a Deus. Seja no trabalho, nos estudos ou no cuidado com o lar, a providência está treinando sua fidelidade hoje.",
+          "coracao": "Muitas vezes só nos dedicamos de verdade quando o reconhecimento é imediato. Isso expõe um coração que trabalha para o aplauso, não para Deus. Quando o trabalho ou a performance vira um ídolo, a rotina cansa e esvazia; quando tudo é feito como culto a Deus, até o serviço invisível ganha beleza eterna.",
+          "cristo": "Antes de pregar às multidões, Jesus viveu cerca de trinta anos no anonimato de Nazaré, fiel no pouco e obediente ao Pai em silêncio. Ele assumiu a forma de serva e servo perfeito para nos resgatar, e é a graça dEle que renova suas forças na rotina.",
+          "pratica": "Seus talentos, organização e sensibilidade são instrumentos do Reino. Uma mulher cristã entrega um trabalho tão bem feito, pontual e íntegro que as pessoas ao redor percebem a paz e a presença de Deus na forma como ela vive."
+        },
+        "perguntas": [
+          "Qual responsabilidade da minha rotina atual tenho feito sem entusiasmo por achar que ninguém está valorizando?",
+          "As pessoas que convivem comigo no trabalho ou em casa percebem confiabilidade e paz na minha postura?",
+          "Como posso transformar minhas tarefas de hoje em um ato consciente de adoração a Deus?"
+        ],
+        "acaoPratica": "Combata hoje a tentação de oscilar entre fazer a rotina reclamando ou se cobrar perfeição para provar valor. Pegue a tarefa mais comum e invisível do seu dia (no trabalho, nos estudos ou em casa) e faça-a com paz, capricho e coração grato, sem reclamar em voz alta nem por mensagem.",
+        "referenciaTeologica": {
+          "tipo": "Teologia & Vocação",
+          "icone": "quote",
+          "autor": "Timothy Keller",
+          "contexto": "Sobre trabalho comum, vocação e ídolos do sucesso",
+          "texto": "Timothy Keller ensina que, quando o trabalho deixa de ser serviço a Deus e vira nossa fonte de identidade, o sucesso sobe à cabeça e o fracasso destrói o coração — mas no Evangelho até o trabalho nos bastidores ganha dignidade eterna."
+        },
+        "acaoPraticaFoco": "Combate à murmuração na rotina e ao perfeccionismo exaustivo",
+        "acaoPraticaVigilancia": "Antes de começar suas obrigações, pergunte ao seu coração: 'Estou servindo com leveza para honrar a Deus ou correndo ansiosa para impressionar pessoas?'"
+      },
+      {
+        "dia": 3,
+        "semana": 1,
+        "parte": "José",
+        "titulo": "Domínio próprio e pureza: guardando o coração e os limites",
+        "referencia": "Gênesis 39:7-23",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.39.ARA",
+        "oracao": "Senhor, dá-me um coração que ame a Tua santidade mais do que qualquer aprovação ou prazer passageiro. Fortalece meu domínio próprio, guarda minhas emoções e ajuda-me a honrar a Ti nos meus limites.",
+        "introducao": "A prosperidade na casa de Potifar trouxe uma provação mais sutil que o poço: a tentação diária. José recusa, estabelece limites claros e, quando pressionado ao extremo, não negocia com o pecado — ele foge para proteger sua fidelidade a Deus.",
+        "comentario": {
+          "soberania": "Fazer o certo custou caro a José: ele foi injustamente acusado e preso. A Bíblia nunca promete que a obediência evita prejuízos imediatos, mas garante que Deus jamais abandona quem O honra. Mesmo na prisão, o texto reafirma: 'O Senhor era com José'.",
+          "coracao": "Repare na motivação de José: 'Como, pois, cometeria eu tamanha maldade e pecaria contra Deus?'. A pureza emocional, mental e física de uma mulher cristã não se sustenta apenas por medo do que os outros vão pensar; ela nasce de um amor profundo por Deus. Ceder a carências, comparações ou limites quebrados promete alívio rápido, mas rouba a paz da alma.",
+          "cristo": "José deixou a capa para trás para não pecar; Cristo foi despido na cruz para pagar por todas as vezes em que nós não fugimos da tentação. No Evangelho, a santidade não é um peso para comprar o amor de Deus, mas a resposta grata de uma filha já perdoada e amada por Jesus.",
+          "pratica": "Domínio próprio se constrói antes da hora da pressão — guardando o que você consome nas redes, escolhendo bem seus relacionamentos e sabendo dizer 'não' com firmeza e elegância quando algo fere seus princípios."
+        },
+        "perguntas": [
+          "Em quais momentos (cansaço, carência, redes sociais ou conversas) meu domínio próprio e meus limites costumam ficar mais vulneráveis?",
+          "Tenho negociado com pequenas concessões emocionais ou espirituais em vez de cortar o que me afasta de Deus?",
+          "Como a certeza do amor de Deus pode fortalecer meus limites nos relacionamentos e na minha mente esta semana?"
+        ],
+        "acaoPratica": "Identifique hoje com sinceridade uma brecha prática que enfraquece sua pureza mental ou emocional — seja uma conversa ambígua alimentada por carência, séries/músicas que despertam desejos desordenados ou perfis nas redes que geram inveja e comparação. Corte essa brecha concretamente hoje: silencie ou deixe de seguir o que adoece sua mente e proteja seus limites com elegância.",
+        "referenciaTeologica": {
+          "tipo": "Exposição Bíblica",
+          "icone": "quote",
+          "autor": "Hernandes Dias Lopes",
+          "contexto": "Sobre fugir da tentação e proteger a santidade",
+          "texto": "Hernandes Dias Lopes afirma, ao expor a postura de José na casa de Potifar, que não se negocia com a tentação nem se testa a própria resistência: diante do pecado, a maior prova de coragem espiritual é estabelecer limites firmes e fugir antes de cair."
+        },
+        "acaoPraticaFoco": "Combate à carência afetiva, consumo tóxico e limites frouxos",
+        "acaoPraticaVigilancia": "Guardar o coração não é frieza; é valorizar tanto a santidade de Deus que você se recusa a trocar sua paz por migalhas emocionais."
+      },
+      {
+        "dia": 4,
+        "semana": 1,
+        "parte": "José",
+        "titulo": "Fidelidade no esquecimento: servindo enquanto espera",
+        "referencia": "Gênesis 40:1-23",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.40.ARA",
+        "oracao": "Deus fiel, quando parecer que fui esquecida ou que a espera está longa demais, livra-me da autopiedade. Mantém meu coração sensível e generoso para abençoar quem está ao meu lado.",
+        "introducao": "Preso injustamente, José repara no semblante triste de dois companheiros de cela — o copeiro e o padeiro do faraó — e usa o dom dado por Deus para servi-los. Ele faz um único pedido ao copeiro: 'Lembra-te de mim'. Mas o capítulo termina duro: o copeiro se esqueceu dele.",
+        "comentario": {
+          "soberania": "O esquecimento humano nunca significa esquecimento divino. Dois anos extras na prisão pareciam tempo perdido, mas Deus estava alinhando o calendário de José com a grande crise do Egito. O relógio de Deus nunca atrasa para cumprir o que é melhor para suas filhas.",
+          "coracao": "Quando passamos por esperas difíceis — seja no trabalho, na vida sentimental ou em sonhos adiados —, a tentação é fechar o coração na própria dor. José faz o oposto: ele olha para o outro e pergunta 'Por que vocês estão tristes hoje?'. A maturidade cristã vence o fechamento em si mesma e continua servindo.",
+          "cristo": "Assim como José esteve entre dois prisioneiros — um restaurado à presença do rei e outro condenado —, Jesus foi crucificado entre dois malfeitores, prometendo o paraíso ao que creu nEle. E, diferente do copeiro falho, o nosso Salvador jamais se esquece de você.",
+          "pratica": "Não espere todos os seus sonhos se realizarem para viver com propósito. Use sua empatia, sua escuta e seus dons hoje para aliviar o fardo de alguém que também está atravessando um vale."
+        },
+        "perguntas": [
+          "Quando me sinto esquecida ou em uma fase de espera longa, eu me fecho na tristeza ou continuo atenta às necessidades dos outros?",
+          "Em qual área da minha vida preciso descansar sabendo que o tempo de Deus é perfeito?",
+          "Quem ao meu redor precisa de uma palavra de cuidado e encorajamento hoje?"
+        ],
+        "acaoPratica": "Quando bater a sensação de esquecimento ou a ansiedade por sonhos que ainda não aconteceram, interrompa o ciclo de ficar remoendo a própria falta. Procure intencionalmente uma amiga, familiar ou colega hoje para ouvir de verdade, orar por ela e abençoá-la com um gesto concreto — sem desviar a conversa para suas próprias dores.",
+        "referenciaTeologica": {
+          "tipo": "Hino da Fé",
+          "icone": "music",
+          "autor": "Hino: Que Amigo Temos em Cristo (Joseph Scriven)",
+          "contexto": "Sobre levar a solidão e o peso da espera em oração",
+          "texto": "Em meio ao luto e ao esquecimento, Joseph Scriven escreveu em 1855 o clássico hino: 'Quão bondoso amigo é Cristo, carregou a nossa dor; e nos manda que levemos os cuidados ao Senhor.' A canção lembra que, mesmo quando pessoas nos esquecem, Cristo jamais deixa de ouvir."
+        },
+        "acaoPraticaFoco": "Combate à autopiedade, tristeza ruminada e impaciência na espera",
+        "acaoPraticaVigilancia": "Se o coração sussurrar 'quando vai chegar a minha vez?', responda em fé: 'O relógio de Deus não atrasou; hoje eu escolho amar e servir.'"
+      },
+      {
+        "dia": 5,
+        "semana": 1,
+        "parte": "José",
+        "titulo": "A forja do caráter: valores que não se negociam",
+        "referencia": "Salmo 105:17-19 (Revisão de Gênesis 37-40)",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/PSA.105.ARA",
+        "oracao": "Senhor, obrigado por cuidar da minha formação mais do que do meu conforto. Usa cada provação desta estação para firmar meus valores e me tornar uma mulher aprovada diante de Ti.",
+        "introducao": "O Salmo 105 resume os anos difíceis de José em uma frase marcante: 'A palavra do Senhor o provou'. Antes de Deus confiar grande influência a José, Ele forjou integridade no secreto — no poço, na casa de Potifar e na prisão.",
+        "comentario": {
+          "soberania": "A providência de Deus tem um alvo maior do que facilitar nossa agenda: a nossa santificação. As provações não são obstáculos que atrapalham o propósito de Deus; elas são o próprio ambiente onde Ele molda estrutura emocional e espiritual para suportar o que vem pela frente.",
+          "coracao": "Talento e carisma abrem portas, mas só o caráter firmado em Cristo sustenta você lá dentro. O Evangelho nos liberta da obsessão pela aparência e nos convida a cultivar beleza interior: um espírito manso, firme e íntegro diante de Deus.",
+          "cristo": "Hebreus lembra que Jesus aprendeu a obediência por aquilo que sofreu, tornando-se o autor da eterna salvação. Ele não exige perfeição fria de você; Ele caminha ao seu lado na fornalha, sustentando sua fé quando as forças falham.",
+          "pratica": "Uma mulher que não define seus valores antes da pressão acaba negociando sua paz na hora do aperto. Hoje é dia de registrar os princípios que você decide manter inegociáveis."
+        },
+        "perguntas": [
+          "Olhando para esta primeira semana, qual traço da postura de José mais falou ao meu coração?",
+          "Quais são os 3 princípios cristãos no meu trabalho, nas minhas emoções e nos meus relacionamentos que eu decido não negociar?",
+          "O que Deus pode estar amadurecendo em mim através das dificuldades que enfrento hoje?"
+        ],
+        "acaoPratica": "Faça hoje um exame honesto daqueles 'pecados socialmente aceitos' que costumam passar despercebidos — comentários ácidos disfarçados de desabafo, comparação estética ou vaidade sutil. Escreva seus 3 Princípios Inegociáveis para esta estação e compartilhe um compromisso prático de crescimento com uma amiga cristã madura.",
+        "referenciaTeologica": {
+          "tipo": "Literatura Cristã",
+          "icone": "quote",
+          "autor": "C. S. Lewis",
+          "contexto": "Sobre como as pequenas escolhas diárias moldam o caráter",
+          "texto": "C. S. Lewis observa que cada pequena decisão cotidiana que tomamos no secreto está silenciosamente esculpindo o nosso caráter — ou nos aproximando da semelhança de Cristo, ou endurecendo a alma em pecados de estimação."
+        },
+        "acaoPraticaFoco": "Combate aos pecados de estimação (fofoca, crítica sutil e vaidade)",
+        "acaoPraticaVigilancia": "A beleza que nunca envelhece é a de um espírito manso, firme, verdadeiro e inteiramente rendido a Deus."
+      },
+      {
+        "dia": 6,
+        "semana": 2,
+        "parte": "José",
+        "titulo": "Preparo antes da oportunidade: sabedoria e humildade",
+        "referencia": "Gênesis 41:1-57",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.41.ARA",
+        "oracao": "Senhor, dá-me humildade para atribuir toda glória a Ti e sabedoria prática para administrar bem as oportunidades, os projetos e os dons que colocares em minhas mãos.",
+        "introducao": "Em um único dia, José sai da prisão, se arruma e fica diante do faraó. Ele não apenas interpreta o sonho, mas apresenta um plano estratégico claro para salvar o país da fome — unindo fé profunda com excelência prática.",
+        "comentario": {
+          "soberania": "Quando chega o tempo determinado por Deus, nenhuma porta fechada impede o Seu decreto. Anos de espera mudaram em poucas horas. Isso traz um alívio imenso: você não precisa forçar situações nem pegar atalhos ansiosos para 'ajudar' Deus a agir.",
+          "coracao": "Observe a primeira frase de José diante do faraó: 'Não está isso em mim; mas Deus dará resposta favorável'. Humildade bíblica não é se diminuir nem negar os dons que Deus te deu; é reconhecer a Fonte de cada habilidade e usá-la com confiança tranquila para servir.",
+          "cristo": "José sai da masmorra para uma posição de honra e passa a distribuir pão a um mundo faminto. Ele aponta para Cristo ressurreto, exaltado à direita do Pai, o Pão da Vida que sacia a fome mais profunda da alma.",
+          "pratica": "Espiritualidade genuína anda de mãos dadas com organização, inteligência e preparo. Como a mulher virtuosa de Provérbios 31, você pode unir temor ao Senhor com competência, estratégia e leveza."
+        },
+        "perguntas": [
+          "Quando sou elogiada pelo meu trabalho ou pelos meus dons, meu coração tende à vaidade, à insegurança ou à gratidão simples a Deus?",
+          "Tenho me preparado com disciplina hoje para as oportunidades pelas quais oro?",
+          "Em qual área da minha rotina preciso unir mais planejamento prático à minha confiança em Deus?"
+        ],
+        "acaoPratica": "Una fé tranquila com sabedoria prática hoje: reserve 20 minutos sem notificações para organizar as prioridades reais da sua semana, eliminar compromissos assumidos apenas por culpa e consagrar seus planos a Deus. Se receber um elogio hoje, receba-o com graça simples — sem falsa modéstia nem vaidade.",
+        "referenciaTeologica": {
+          "tipo": "Teologia Reformada",
+          "icone": "quote",
+          "autor": "Augustus Nicodemus",
+          "contexto": "Sobre dons, humildade e a glória que pertence somente a Deus",
+          "texto": "Augustus Nicodemus destaca que o cristão maduro não nega os dons e a competência que recebeu, mas recusa roubar a glória do Doador — usando cada oportunidade de destaque como instrumento humilde para servir ao Reino."
+        },
+        "acaoPraticaFoco": "Combate à procrastinação ansiosa, insegurança e desordem na agenda",
+        "acaoPraticaVigilancia": "Você não precisa se diminuir para ser humilde, nem se exibir para ter valor: reconheça seus dons como presentes de Deus para servir."
+      },
+      {
+        "dia": 7,
+        "semana": 2,
+        "parte": "José",
+        "titulo": "Sabedoria e discernimento: mansidão com limites",
+        "referencia": "Gênesis 42:1-44:34",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.42.ARA",
+        "oracao": "Pai, dá-me discernimento para lidar com pessoas e situações difíceis. Ensina-me a ser mansa sem ser ingênua, e a estabelecer limites saudáveis sem endurecer o coração.",
+        "introducao": "Os irmãos que venderam José chegam ao Egito em busca de alimento, sem reconhecê-lo. José não busca vingança, mas também não finge que nada aconteceu: ele conduz testes sábios para verificar se houve arrependimento real no coração deles.",
+        "comentario": {
+          "soberania": "A providência de Deus trabalha tanto na cura de quem foi ferido quanto na consciência de quem errou. A crise da fome levou os irmãos de José a confrontarem um pecado escondido há mais de vinte anos. Deus é paciente, mas sempre traz a verdade à luz.",
+          "coracao": "Muitas mulheres cristãs confundem bondade com anulação pessoal ou falta de limites. José mostra que é possível ter um coração sensível — ele chora em segredo várias vezes — e, ao mesmo tempo, manter discernimento para observar frutos reais de caráter antes de restaurar a confiança.",
+          "cristo": "No clímax do capítulo 44, Judá — que antes havia sugerido vender José — se oferece para ficar como escravo no lugar do irmão mais novo. Ali vemos a transformação pela graça e uma sombra de Jesus, o Leão da tribo de Judá, que se entregou em nosso lugar.",
+          "pratica": "Nas amizades, no trabalho e na vida sentimental, observe ações consistentes de caráter, não apenas promessas. Perdoar é uma obediência imediata ao Evangelho; reconstruir confiança pede sabedoria e tempo."
+        },
+        "perguntas": [
+          "Em qual relacionamento hoje preciso aprender a equilibrar melhor mansidão e limites claros?",
+          "Existe alguma decepção passada que me faz oscilar entre desconfiança excessiva ou medo de desagradar?",
+          "Como o discernimento bíblico pode proteger meu coração nas escolhas deste ano?"
+        ],
+        "acaoPratica": "Observe hoje se você costuma ceder a pressões por medo de conflito — e depois fica ressentida em silêncio — ou se reage com dureza para se proteger. Em uma situação delicada hoje, pause 3 minutos em oração e comunique seus limites com clareza, verdade e gentileza, sem culpa e sem agressividade.",
+        "referenciaTeologica": {
+          "tipo": "Exposição Bíblica",
+          "icone": "quote",
+          "autor": "Hernandes Dias Lopes",
+          "contexto": "Sobre equilibrar perdão genuíno com discernimento",
+          "texto": "Hernandes Dias Lopes ensina que o perdão cristão é uma decisão imediata do coração diante de Deus, mas a restauração da confiança exige discernimento para observar frutos reais de mudança — exatamente como José fez com seus irmãos."
+        },
+        "acaoPraticaFoco": "Combate ao medo de desagradar e à dificuldade de dizer 'não'",
+        "acaoPraticaVigilancia": "Mansidão bíblica não é fraqueza nem anulação; é força emocional sob o governo do Espírito Santo."
+      },
+      {
+        "dia": 8,
+        "semana": 2,
+        "parte": "José",
+        "titulo": "A lente da providência: curando feridas pela graça",
+        "referencia": "Gênesis 45:1-28",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.45.ARA",
+        "oracao": "Senhor, cura qualquer raiz de mágoa ou ressentimento em mim. Ajuda-me a enxergar minha história pela lente da Tua providência, e não pela lente da dor passada.",
+        "introducao": "Diante do arrependimento sincero dos irmãos, José se emociona, chora alto e se revela: 'Eu sou José'. Em vez de cobrar o passado, ele interpreta toda a tragédia da sua juventude a partir do propósito maior de Deus: 'Não fostes vós que me enviastes para cá, e sim Deus'.",
+        "comentario": {
+          "soberania": "Essa é uma das declarações mais libertadoras das Escrituras. José não ignora o erro dos irmãos, mas enxerga a mão soberana de Deus acima da mão deles. Quando você descansa na certeza de que Deus é maior do que quem te feriu, a amargura perde o poder de definir quem você é.",
+          "coracao": "Guardar mágoa dá uma falsa sensação de proteção, mas na prática aprisiona o coração ao passado. O perdão verdadeiro não minimiza o que doeu; ele entrega a justiça nas mãos de um Deus que vê tudo e decide viver livre pela graça.",
+          "cristo": "Os irmãos ficaram paralisados de medo ao descobrirem quem José era, esperando condenação — mas receberam abraço, perdão e cuidado. Assim faz Jesus conosco: merecíamos juízo, mas na cruz Ele nos chama para perto e nos restaura.",
+          "pratica": "Uma mulher cristã madura não deixa feridas antigas ditarem suas reações hoje. Liberar perdão é um passo essencial para viver com leveza e construir relações saudáveis no futuro."
+        },
+        "perguntas": [
+          "Existe alguém na minha história a quem ainda resisto liberar perdão de coração?",
+          "Como lembrar que Deus governa até os capítulos dolorosos da minha vida muda a forma como olho para o meu passado?",
+          "Qual peso emocional eu posso entregar definitivamente nas mãos de Deus hoje?"
+        ],
+        "acaoPratica": "Pare hoje de reprisar mentalmente ofensas antigas e conversas que te machucaram. Coloque diante de Deus em oração o nome de alguém que te decepcionou, peça sinceramente que o Senhor abençoe e transforme essa pessoa, e decida não revisitar nem espalhar essa mágoa em conversas esta semana.",
+        "referenciaTeologica": {
+          "tipo": "Literatura Cristã",
+          "icone": "quote",
+          "autor": "C. S. Lewis",
+          "contexto": "Sobre a graça que capacita a perdoar feridas profundas",
+          "texto": "C. S. Lewis afirma que todos concordam que o perdão é uma ideia maravilhosa até o dia em que precisam perdoar alguém de verdade — e só conseguimos soltar a mágoa quando lembramos do perdão imerecido que recebemos de Cristo na cruz."
+        },
+        "acaoPraticaFoco": "Combate ao ressentimento guardado e à ruminação de feridas",
+        "acaoPraticaVigilancia": "Quando a lembrança dolorosa voltar hoje, troque a lente da mágoa pela lente da providência: 'Deus governa até os capítulos que me feriram.'"
+      },
+      {
+        "dia": 9,
+        "semana": 2,
+        "parte": "José",
+        "titulo": "Sabedoria, cuidado e legado: abençoando os seus",
+        "referencia": "Gênesis 47:1-49:33",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.47.ARA",
+        "oracao": "Deus provedor, ensina-me a administrar com sabedoria o tempo, os talentos e os recursos que me confias. Usa minha vida para cuidar, honrar e abençoar minha família e quem caminha comigo.",
+        "introducao": "José acolhe seu pai Jacó e toda a família na melhor terra do Egito (Gósen), garante o sustento deles na crise e administra o país com fidelidade. Mesmo no auge da influência, ele honra suas raízes e cuida com zelo de quem ama.",
+        "comentario": {
+          "soberania": "Deus prosperou José não para uma vida egoísta, mas para que ele fosse canal de preservação e cuidado para toda a sua família e para as nações. No Reino de Deus, crescimento profissional e recursos sempre vêm acompanhados de propósito de serviço.",
+          "coracao": "Sucesso aos olhos de Deus não é acumular para impressionar ou competir com ninguém, mas construir estabilidade para honrar o Senhor, cuidar dos seus e ser generosa em tempos difíceis.",
+          "cristo": "No capítulo 49, Jacó profetiza sobre o cetro que não se apartará de Judá até que venha Aquele a quem pertence o direito — apontando para o reinado eterno de Cristo. Todo legado humano só permanece quando está conectado ao Reino de Jesus.",
+          "pratica": "Cuidar bem da sua casa, das suas finanças e honrar sua família hoje já é parte do seu ministério. A mulher sábia edifica o ambiente onde está com ordem, graça e responsabilidade."
+        },
+        "perguntas": [
+          "Como tenho administrado meu tempo, minhas finanças e minha energia hoje — com foco em impulso ou em sabedoria e generosidade?",
+          "De que maneira prática posso honrar e cuidar melhor da minha família nesta estação?",
+          "Que tipo de legado espiritual e emocional eu quero deixar por onde passo?"
+        ],
+        "acaoPratica": "Combata hoje o impulso de comprar ou se distrair para aliviar cansaço emocional: revise por 10 minutos seus gastos ou metas do mês com sabedoria e pratique um gesto intencional de honra e ternura com alguém da sua família (uma palavra de gratidão sincera, ajuda prática ou tempo de qualidade longe do celular).",
+        "referenciaTeologica": {
+          "tipo": "Discipulado Prático",
+          "icone": "quote",
+          "autor": "Douglas Gonçalves",
+          "contexto": "Sobre fé concreta que cuida da família e administra bem recursos",
+          "texto": "Douglas Gonçalves afirma que o Evangelho real precisa aparecer dentro de casa, nas finanças e no cuidado com quem caminha conosco — porque maturidade cristã é deixar de viver apenas para si e construir um legado que abençoa outros."
+        },
+        "acaoPraticaFoco": "Combate ao consumo emocional, impaciência em casa e desorganização",
+        "acaoPraticaVigilancia": "A mulher sábia edifica o ambiente onde está — começando hoje pela paz nas palavras e pelo cuidado com quem Deus colocou perto dela."
+      },
+      {
+        "dia": 10,
+        "semana": 2,
+        "parte": "José",
+        "titulo": "O bem que Deus tece a partir do mal",
+        "referencia": "Gênesis 50:15-26",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.50.ARA",
+        "oracao": "Senhor soberano, eu descanso na promessa de que Tu transformas em bem até aquilo que parecia destruição. Firma minha esperança não nas circunstâncias, mas na Tua promessa eterna.",
+        "introducao": "Após a morte de Jacó, os irmãos temem que José finalmente se vingue. José chora e entrega o versículo-chave de toda a história: 'Vós, na verdade, intentastes o mal contra mim; porém Deus o tornou em bem'. Ao morrer, pede que seus ossos sejam levados para a Terra Prometida.",
+        "comentario": {
+          "soberania": "Gênesis 50:20 é o 'Romanos 8:28' do Antigo Testamento. Ele mostra que o mal continua sendo mal, mas Deus é tão soberano que usa até os fios escuros da nossa história como matéria-prima para tecer o Seu bem eterno.",
+          "coracao": "Repare na pergunta humilde de José: 'Acaso estou eu em lugar de Deus?'. Grande parte da nossa ansiedade nasce exatamente de tentarmos ocupar o lugar de Deus — querendo controlar o futuro, os prazos e as escolhas das pessoas ao nosso redor.",
+          "cristo": "A cruz de Cristo é o cumprimento supremo de Gênesis 50:20. O maior mal da história humana — a condenação do Filho inocente de Deus — foi soberanamente tornado pelo Pai no maior bem de todos os tempos: a nossa salvação.",
+          "pratica": "Encerrar a jornada de José é escolher viver com os olhos na eternidade. Mesmo vivendo no palácio do Egito, José sabia que sua casa final era a promessa de Deus. Viva com excelência aqui, sem fazer deste mundo o seu ídolo."
+        },
+        "perguntas": [
+          "Em qual área da minha vida tenho tentado 'ficar no lugar de Deus', querendo controlar o que só pertence a Ele?",
+          "Olhando para trás, qual situação difícil do meu passado hoje já consigo enxergar que Deus usou para o meu bem?",
+          "Qual é a principal lição da vida de José que quero guardar para os próximos meses?"
+        ],
+        "acaoPratica": "Escreva hoje em uma folha a situação que mais desperta sua necessidade de controlar tudo (relacionamento, carreira, saúde, família ou prazos). Separe em duas colunas: 'O que é minha obediência fiel hoje' e 'O que pertence somente a Deus'. Ore entregando a segunda coluna e feche o dia recusando alimentar cenários ansiosos.",
+        "referenciaTeologica": {
+          "tipo": "Bíblia King James (KJV)",
+          "icone": "book",
+          "autor": "Bíblia King James — Gênesis 50:20",
+          "contexto": "A promessa clássica da providência redentora",
+          "texto": "Na cadência solene da Bíblia King James, José declara: 'But as for you, ye thought evil against me; but God meant it unto good' ('Vós intentastes o mal contra mim; porém Deus o tornou em bem'). A mesma trama usada para ferir foi governada por Deus para salvar."
+        },
+        "acaoPraticaFoco": "Combate à ansiedade de controle e ao medo do futuro",
+        "acaoPraticaVigilancia": "Quando tentar assumir o controle de tudo hoje, lembre-se da paz de José: 'Eu não preciso estar no lugar de Deus.'"
+      },
+      {
+        "dia": 11,
+        "semana": 3,
+        "parte": "Jó",
+        "titulo": "A motivação da fé: amar a Deus por quem Ele é",
+        "referencia": "Jó 1:1-2:13",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.1.ARA",
+        "oracao": "Senhor, sonda o meu coração. Purifica a minha fé de todo interesse egoísta, para que eu Te ame e Te adore não apenas pelas bênçãos que dás, mas por quem Tu és.",
+        "introducao": "Jó é apresentado como alguém íntegro, temente a Deus e abençoado. Nos bastidores celestiais, porém, Satanás lança uma acusação cortante: 'Porventura Jó teme a Deus debalde?'. Começa então a tempestade que tira bens, filhos e saúde — mas não arranca a adoração de Jó.",
+        "comentario": {
+          "soberania": "Observe o limite absoluto do mal nos capítulos 1 e 2: Satanás não consegue tocar em nada na vida de Jó sem permissão explícita de Deus. Nenhuma provação chega à sua vida fora do controle e dos limites estabelecidos pelo Pai.",
+          "coracao": "A acusação do inimigo expõe a raiz da fé rasa: será que só amamos a Deus enquanto Ele entrega nossos planos, estabilidade e sonhos? Quando dizemos 'bendito seja o nome do Senhor' mesmo em lágrimas, declaramos que Deus é o nosso tesouro, não apenas um meio para conseguir coisas.",
+          "cristo": "Jó perdeu tudo sem ter cometido crime que justificasse aquela dor, permanecendo fiel. Ele aponta para Jesus, o único Justo perfeito, que abriu mão da glória celestial e sofreu na cruz para nos amar de graça.",
+          "pratica": "Adoração verdadeira não depende de emoção alta nem de semana perfeita. Uma mulher cristã decide honrar a Deus nos dias difíceis com a mesma convicção dos dias de celebração."
+        },
+        "perguntas": [
+          "Se Deus removesse ou adiasse hoje algo que eu valorizo muito, minha fé continuaria firme?",
+          "Onde tenho tratado Deus mais como um realizador dos meus desejos do que como Senhor digno de adoração?",
+          "Como saber que o mal tem limite sob a mão de Deus traz descanso ao meu coração hoje?"
+        ],
+        "acaoPratica": "Separe 5 minutos hoje para adorar a Deus sem fazer nenhum pedido — agradecendo apenas pelo caráter dEle e pela redenção em Jesus. Em seguida, escolha permanecer fiel hoje a uma prática saudável (oração, leitura bíblica ou cuidado com o corpo) mesmo que o dia esteja emocionalmente cansativo.",
+        "referenciaTeologica": {
+          "tipo": "Reforma Protestante",
+          "icone": "quote",
+          "autor": "Martinho Lutero",
+          "contexto": "Sobre o limite absoluto do mal sob a mão soberana de Deus",
+          "texto": "Martinho Lutero afirmava com convicção que 'até o diabo é o diabo de Deus' — lembrando que o inimigo só se move dentro dos limites permitidos pelo Pai. Por isso, nenhuma tempestade em Jó ou na nossa rotina escapa do governo divino."
+        },
+        "acaoPraticaFoco": "Combate à idolatria de sonhos bons e à fé movida por emoções",
+        "acaoPraticaVigilancia": "Deus não é apenas o caminho para realizar seus sonhos; Ele mesmo é o maior tesouro da sua alma."
+      },
+      {
+        "dia": 12,
+        "semana": 3,
+        "parte": "Jó",
+        "titulo": "Lamento honesto: levando a dor para perto de Deus",
+        "referencia": "Jó 3:1-7:21",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.3.ARA",
+        "oracao": "Pai, obrigado porque não preciso fingir que está tudo bem diante de Ti. Recebe meu cansaço, minhas dúvidas e minhas lágrimas, e sustenta a minha fé enquanto atravesso este vale.",
+        "introducao": "Depois de sete dias em silêncio no pó, Jó abre a boca e lamenta profundamente sua dor. Ele não amaldiçoa a Deus, mas derrama uma angústia crua, honesta e sem máscaras diante do Criador.",
+        "comentario": {
+          "soberania": "A Bíblia tem espaço para o lamento. Fé reformada não é frieza emocional nem positividade forçada que finge que a dor não existe. Jó sabe que Deus é soberano — e justamente por isso ele leva suas perguntas difíceis para perto de Deus, em vez de se afastar dEle.",
+          "coracao": "Muitas vezes sentimos culpa por chorar ou nos sentir cansadas, como se isso fosse falta de fé. A diferença entre murmuração e lamento bíblico é a direção: a murmuração fala *sobre* Deus com revolta; o lamento fala *com* Deus em dependência.",
+          "cristo": "No Getsêmani, Jesus disse com total transparência: 'A minha alma está profundamente triste até à morte'. Ele conhece o peso da dor humana por dentro e se compadece das suas fraquezas.",
+          "pratica": "Não esconda suas batalhas atrás de uma aparência sempre forte. Seja honesta com Deus na oração e cultive amizades cristãs maduras com quem você possa compartilhar suas lutas e orar juntas."
+        },
+        "perguntas": [
+          "Quando estou sobrecarregada emocionalmente, costumo levar minha dor a Deus em oração sincera ou me isolo?",
+          "Qual peso emocional tenho carregado em silêncio que precisa ser derramado diante de Deus hoje?",
+          "Como lembrar que Jesus também chorou e se angustiou acolhe o meu coração hoje?"
+        ],
+        "acaoPratica": "Recuse hoje tanto a obrigação de fingir que está sempre sorrindo quanto o impulso de se afastar de Deus quando está cansada. Escreva no seu caderno uma oração totalmente honesta sobre o que pesa no seu peito hoje e dê um passo contra o isolamento: peça oração a uma irmã de confiança na igreja.",
+        "referenciaTeologica": {
+          "tipo": "Hino da Fé",
+          "icone": "music",
+          "autor": "Hino: Sou Feliz com Jesus (Horatio Spafford)",
+          "contexto": "Sobre cantar esperança em meio ao lamento profundo",
+          "texto": "Após perder as quatro filhas em um naufrágio em 1873, Horatio Spafford escreveu ao passar pelo mesmo oceano: 'Se paz a mais doce me deres gozar, se dor a mais forte sofrer... oh! seja o que for, Tu me fazes saber que feliz com Jesus sempre sou.' Lamento honesto e fé firme caminham juntos."
+        },
+        "acaoPraticaFoco": "Combate à culpa por sentir dor e ao isolamento emocional",
+        "acaoPraticaVigilancia": "Você não precisa disfarçar suas lágrimas diante de Jesus — Ele mesmo chorou e se compadece das suas fraquezas."
+      },
+      {
+        "dia": 13,
+        "semana": 3,
+        "parte": "Jó",
+        "titulo": "Contra a teologia rasa: quando a dor não é castigo",
+        "referencia": "Jó 8:1-14:22",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.8.ARA",
+        "oracao": "Senhor, livra-me de culpas falsas e de julgamentos apressados sobre a vida dos outros e sobre a minha própria dor. Firma-me em uma teologia bíblica sólida que resista aos dias maus.",
+        "introducao": "Os amigos de Jó insistem em uma fórmula rígida: 'Se você está sofrendo, é porque esconde algum pecado'. Jó rejeita essa simplificação cruel e suspira por um árbitro que possa colocar a mão entre ele e Deus (Jó 9:33).",
+        "comentario": {
+          "soberania": "A ideia mecânica de que 'quem obedece sempre tem vida fácil e quem sofre está em pecado' é desmontada pelo livro de Jó. Deus governa o mundo com sabedoria infinitamente mais profunda do que fórmulas simplistas.",
+          "coracao": "Nas fases difíceis, o inimigo ama sussurrar a mesma acusação dos amigos de Jó: 'Deus está decepcionado com você'. Precisamos distinguir entre a convicção amorosa do Espírito Santo (que aponta um pecado claro para cura) e a culpa vaga que só traz paralisia e desespero.",
+          "cristo": "Em Jó 9:33, Jó clama: 'Não há entre nós árbitro que ponha a mão sobre nós ambos'. O Novo Testamento responde com glória: há um só Mediador entre Deus e a humanidade, Cristo Jesus — que nos abraça e nos reconcilia com o Pai.",
+          "pratica": "Ao consolar uma amiga em crise, evite frases prontas e julgamentos rápidos; muitas vezes, presença fiel e escuta amorosa refletem muito mais o coração de Cristo."
+        },
+        "perguntas": [
+          "Já caí na armadilha de achar que Deus está contra mim apenas porque uma fase difícil demorou a passar?",
+          "Tenho carregado alguma culpa vaga que não vem da Palavra de Deus, mas de acusação ou perfeccionismo?",
+          "Que paz me traz saber que Jesus é o Mediador que intercede por mim diante do Pai?"
+        ],
+        "acaoPratica": "Identifique hoje um pensamento de autoacusação difusa ('não sou suficiente', 'Deus está decepcionado comigo porque isso deu errado') e confronte-o lendo Romanos 8:1-2 e 38-39 em voz alta. Se o Espírito apontar um pecado claro, arrependa-se em paz; se for perfeccionismo ou acusação vaga, descanse na obra consumada de Cristo.",
+        "referenciaTeologica": {
+          "tipo": "Teologia Reformada",
+          "icone": "quote",
+          "autor": "Augustus Nicodemus",
+          "contexto": "Sobre o sofrimento do justo e o erro da teologia rasa",
+          "texto": "Augustus Nicodemus ensina, ao tratar do livro de Jó, que a teologia da retribuição mecânica — afirmar que todo sofrimento é castigo por pecado secreto — distorce o caráter de Deus e esmaga os aflitos. Só a Escritura inteira sustenta nossa paz nos dias maus."
+        },
+        "acaoPraticaFoco": "Combate à autocobrança cruel, falsa culpa e conselhos apressados",
+        "acaoPraticaVigilancia": "A voz do Espírito aponta cura e esperança; a voz da acusação gera vergonha e paralisia. Fique com a verdade do Evangelho."
+      },
+      {
+        "dia": 14,
+        "semana": 3,
+        "parte": "Jó",
+        "titulo": "Esperança no Redentor: âncora no meio do silêncio",
+        "referencia": "Jó 15:1-19:29",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.19.ARA",
+        "oracao": "Senhor, mesmo quando meus olhos não veem saída imediata, ancora minha alma na certeza viva de que o meu Redentor vive e tem a última palavra sobre a minha história.",
+        "introducao": "Com os amigos cada vez mais duros e sentindo-se abandonada até pelos mais próximos, Jó pronuncia uma das confissões de fé mais luminosas da Bíblia: 'Porque eu sei que o meu Redentor vive' (Jó 19:25).",
+        "comentario": {
+          "soberania": "A fé bíblica não exige entender todos os 'porquês' para confiar no 'Quem'. Jó ainda não tinha respostas para sua dor, mas se agarrou à certeza inabalável de que a tristeza e a morte não teriam a palavra final.",
+          "coracao": "Quando o apoio humano falha, descobrimos onde nossa âncora está realmente presa. Se nossa paz depende de circunstâncias estáveis ou de pessoas específicas, qualquer tempestade nos derruba; se está ancorada no Redentor vivo, permanecemos de pé.",
+          "cristo": "O 'Redentor' (Goel) era o parente próximo que pagava o preço para resgatar alguém da ruína. Jó profetizou aquilo que hoje celebramos com clareza: Jesus ressuscitou, está vivo e um dia O veremos face a face.",
+          "pratica": "Nos dias de desânimo, aprenda a pregar a verdade do Evangelho para o seu próprio coração em vez de apenas seguir o ritmo dos sentimentos."
+        },
+        "perguntas": [
+          "Onde tenho colocado minha principal fonte de segurança quando os planos não saem como eu esperava?",
+          "Como a certeza de que Jesus está vivo muda a forma como encaro as incertezas de hoje?",
+          "Qual verdade sobre Cristo preciso lembrar conscientemente nos meus momentos de silêncio?"
+        ],
+        "acaoPratica": "Nos momentos de silêncio ou tristeza hoje, não deixe seus sentimentos ditarem a narrativa da sua vida: memorize Jó 19:25 e escreva 3 promessas imutáveis do Evangelho que permanecem verdadeiras mesmo quando uma semana inteira sai diferente do planejado.",
+        "referenciaTeologica": {
+          "tipo": "Bíblia King James (KJV)",
+          "icone": "book",
+          "autor": "Bíblia King James — Jó 19:25",
+          "contexto": "A confissão de fé que atravessou os séculos",
+          "texto": "Na tradução clássica da King James, ecoa o grito de esperança de Jó que inspirou até o 'Messias' de Handel: 'For I know that my Redeemer liveth, and that he shall stand at the latter day upon the earth' ('Porque eu sei que o meu Redentor vive')."
+        },
+        "acaoPraticaFoco": "Combate ao desânimo silencioso e à dependência de circunstâncias",
+        "acaoPraticaVigilancia": "Sua esperança não está presa em pessoas falhas nem em meses perfeitos — o seu Redentor vive."
+      },
+      {
+        "dia": 15,
+        "semana": 3,
+        "parte": "Jó",
+        "titulo": "Integridade sob pressão: refinada como ouro",
+        "referencia": "Jó 20:1-27:23",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.23.ARA",
+        "oracao": "Deus santo, mantém firme a minha integridade mesmo quando o céu parecer em silêncio. Refina-me como ouro e guarda a minha consciência limpa diante de Ti.",
+        "introducao": "Pressionado a confessar pecados que não cometeu só para agradar os amigos, Jó se recusa a mentir. Na escuridão, ele declara: 'Mas Ele sabe o meu caminho; se Ele me provasse, sairia eu como o ouro' (Jó 23:10).",
+        "comentario": {
+          "soberania": "Jó procura Deus em todas as direções e não consegue vê-Lo (Jó 23:8-9) — mas não conclui que foi abandonado. Ele descansa dizendo: 'Ele sabe o meu caminho'. Você não precisa enxergar o mapa inteiro quando o Guia conhece cada passo.",
+          "coracao": "O fogo da provação não cria impurezas no ouro; ele apenas faz subir o que precisa ser removido. A integridade cristã é provada quando ninguém está olhando e quando agradar pessoas parece mais fácil do que obedecer a Deus.",
+          "cristo": "Só Cristo possui justiça perfeita diante de Deus. É a justiça de Jesus creditada a nós pela fé que nos dá consciência tranquila e força para viver com retidão e verdade.",
+          "pratica": "No trabalho, nas redes sociais e nas conversas diárias, resista à pressão de fingir perfeição ou negociar seus valores para ser aceita. Uma consciência limpa vale mais do que qualquer aprovação passageira."
+        },
+        "perguntas": [
+          "Em qual ambiente tenho sentido mais pressão para flexibilizar meus valores para ser aceita?",
+          "Como reajo quando oro e sinto que o céu está em silêncio: permaneço firme na Palavra ou esfrio na comunhão?",
+          "O que Deus está refinando no meu coração nesta estação?"
+        ],
+        "acaoPratica": "Pratique integridade transparente hoje em todas as suas conversas e postagens: nada de exagerar histórias para se encaixar, nada de concordar com fofocas para não parecer 'chata' e nada de abandonar sua comunhão diária só porque o céu parece silencioso.",
+        "referenciaTeologica": {
+          "tipo": "Clássico Pastoral",
+          "icone": "quote",
+          "autor": "Charles Spurgeon",
+          "contexto": "Sobre a provação que refina sem destruir",
+          "texto": "Charles Spurgeon afirma que o Ourives divino nunca perde o controle da temperatura da fornalha: Ele mantém os olhos fixos no ouro durante toda a prova, retirando apenas as impurezas até contemplar o próprio reflexo em nós."
+        },
+        "acaoPraticaFoco": "Combate à tentação de usar máscaras e negociar valores para agradar",
+        "acaoPraticaVigilancia": "Agradar a Deus no secreto traz uma paz que nenhuma aceitação superficial consegue imitar."
+      },
+      {
+        "dia": 16,
+        "semana": 4,
+        "parte": "Jó",
+        "titulo": "A verdadeira sabedoria: talentos submetidos ao temor do Senhor",
+        "referencia": "Jó 28:1-28",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.28.ARA",
+        "oracao": "Senhor, obrigado por cada dom, criatividade e inteligência que me deste. Ensina-me a submeter meus talentos ao temor do Teu nome, pois só em Ti está a verdadeira sabedoria.",
+        "introducao": "Em uma pausa poética brilhante, Jó descreve a capacidade humana de explorar a terra e dominar técnicas avançadas — mas mostra que nada disso fabrica a verdadeira sabedoria. O capítulo fecha com clareza: 'Eis que o temor do Senhor é a sabedoria'.",
+        "comentario": {
+          "soberania": "Toda beleza, criatividade, comunicação e inteligência existem porque refletimos a imagem de um Deus Criador. Porém, o sentido da vida vem exclusivamente dEle. Sem Deus, o conhecimento multiplica recursos, mas não preenche o coração.",
+          "coracao": "Temer ao Senhor é viver com reverência e alegria diante da face de Deus (*Coram Deo*). Isso nos protege tanto da autossuficiência quanto da comparação destrutiva com outras mulheres.",
+          "cristo": "Paulo declara que em Cristo estão escondidos todos os tesouros da sabedoria e do conhecimento (Colossenses 2:3). A sabedoria que Jó buscava veio habitar entre nós na pessoa de Jesus.",
+          "pratica": "Continue crescendo nos seus estudos, dons e projetos com dedicação — mas mantenha o coração rendido a Deus, usando sua criatividade para servir e refletir a beleza do Reino."
+        },
+        "perguntas": [
+          "Tenho buscado direção primeiro em Deus ou confiado apenas na minha própria capacidade e controle?",
+          "Como a comparação com outras pessoas tem afetado a forma como enxergo os dons que Deus me deu?",
+          "O que significa na prática 'temer ao Senhor' na minha rotina de hoje?"
+        ],
+        "acaoPratica": "Enfrente hoje a comparação que rouba contentamento: antes de abrir seu trabalho, estudos ou projetos, ore 1 minuto dedicando seus dons ao Senhor; reduza em 30 minutos o tempo em redes sociais onde você costuma se comparar com outras mulheres e celebre genuinamente em oração a conquista de alguém que você admira.",
+        "referenciaTeologica": {
+          "tipo": "Teologia Reformada",
+          "icone": "quote",
+          "autor": "João Calvino",
+          "contexto": "Sobre a verdadeira sabedoria que nasce do conhecimento de Deus",
+          "texto": "Logo na abertura das Institutas, João Calvino ensina que quase toda a verdadeira sabedoria consiste em duas partes: conhecer a Deus e conhecer a nós mesmos — pois ninguém se conhece com clareza até contemplar primeiro a majestade do Criador."
+        },
+        "acaoPraticaFoco": "Combate à comparação nas redes sociais e à inveja disfarçada",
+        "acaoPraticaVigilancia": "Comparação gera inveja ou insegurança; temor do Senhor gera gratidão pelos dons únicos que Deus confiou a você."
+      },
+      {
+        "dia": 17,
+        "semana": 4,
+        "parte": "Jó",
+        "titulo": "O retrato da integridade: coração puro, justiça e generosidade",
+        "referencia": "Jó 29:1-31:40",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.31.ARA",
+        "oracao": "Pai, forma em mim a integridade de uma mulher de Deus: pura nos olhos e nas intenções, justa no trato com as pessoas, generosa com quem precisa e livre da idolatria do dinheiro e da aparência.",
+        "introducao": "No capítulo 31, Jó apresenta o código moral que guiava sua vida privada e pública: aliança com os olhos para guardar a pureza, justiça com quem trabalhava para ele, compaixão pelos vulneráveis e recusa em colocar sua confiança no ouro.",
+        "comentario": {
+          "soberania": "Jó vivia com integridade porque sabia: 'Não vê Ele os meus caminhos e não conta todos os meus passos?' (Jó 31:4). Saber que Deus nos vê não gera medo na filha amada, mas coerência — ser a mesma mulher no secreto e em público.",
+          "coracao": "Jó 31 testa áreas decisivas do coração: o que permitimos entrar pelos olhos e alimentar nossos desejos, onde colocamos nossa segurança financeira e como tratamos quem não pode nos oferecer nada em troca.",
+          "cristo": "Olhar para o padrão elevado de Jó 31 mostra onde ainda falhamos — e nos leva direto à graça de Jesus. Ele cumpriu perfeitamente esse padrão por nós e derrama o Seu Espírito para transformar nossos desejos de dentro para fora.",
+          "pratica": "Guardando os olhos e o coração da comparação e da cobiça, tratando todos com dignidade e cultivando generosidade, você reflete o caráter de Cristo em cada ambiente."
+        },
+        "perguntas": [
+          "Qual das áreas de Jó 31 (pureza dos olhos/mente, relação com dinheiro/consumo ou justiça e generosidade) exige mais vigilância minha hoje?",
+          "Como o uso das redes sociais tem influenciado meus desejos, minha pureza e meu contentamento?",
+          "Qual hábito prático posso fortalecer esta semana para viver com mais coerência entre o secreto e o público?"
+        ],
+        "acaoPratica": "Aplique hoje os três pilares de Jó 31 na sua rotina: (1) guarde seus olhos e sua mente selecionando com rigor o que consome nas telas durante os próximos 7 dias; (2) resista à cobiça agradecendo por 5 bênçãos concretas que você já tem hoje; (3) trate com gentileza especial e respeito alguém cujo serviço costuma passar despercebido.",
+        "referenciaTeologica": {
+          "tipo": "Hino da Fé",
+          "icone": "music",
+          "autor": "Hino: Graça Maravilhosa / Amazing Grace (John Newton)",
+          "contexto": "Sobre a graça que transforma o olhar e sustenta nas tentações",
+          "texto": "Ex-traficante de escravos transformado por Cristo, John Newton escreveu em 1779: 'Por entre perigos, lutas e tentações já cheguei até aqui; foi a graça que me trouxe em segurança e a graça me guiará ao lar.' A integridade diária nasce da graça que abre nossos olhos."
+        },
+        "acaoPraticaFoco": "Combate à cobiça, materialismo e distração visual",
+        "acaoPraticaVigilancia": "O que entra pelos olhos alimenta os desejos do coração — proteja seu olhar com sabedoria hoje."
+      },
+      {
+        "dia": 18,
+        "semana": 4,
+        "parte": "Jó",
+        "titulo": "A disciplina do Pai: ouvidos ensináveis na provação",
+        "referencia": "Jó 32:1-37:24",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.33.ARA",
+        "oracao": "Senhor, dá-me um coração ensinável para receber correção sem me fechar por orgulho ou mágoa. Usa tanto a Tua Palavra quanto as provações para me guardar do erro e me aproximar de Ti.",
+        "introducao": "Um jovem chamado Eliú, que havia permanecido em silêncio por respeito, entra na conversa com uma visão mais madura: Deus nem sempre usa a dor para punir — muitas vezes Ele usa a aflição para proteger do orgulho e abrir nossos ouvidos para Sua voz.",
+        "comentario": {
+          "soberania": "Eliú lembra que o Criador é grande demais para ser colocado no banco dos réus. Como resumiu C. S. Lewis: 'Deus sussurra em nossos prazeres, fala em nossa consciência, mas grita em nossas dores'.",
+          "coracao": "Quando sofremos, é fácil cair na armadilha de achar que Deus nos deve explicações imediatas. Um coração humilde e maduro aceita ser moldado e corrigido, inclusive por pessoas inesperadas.",
+          "cristo": "Em Jó 33:23-24, Eliú fala de um mediador que intercede e diz: 'Livra-o de descer à cova; achei resgate'. Mais uma vez, o texto aponta para o resgate perfeito pago por Jesus na cruz.",
+          "pratica": "Ser ensinável é uma das marcas mais bonitas da sabedoria feminina cristã. Ouça feedbacks no trabalho e conselhos bíblicos na igreja com mansidão, sem ficar imediatamente na defensiva."
+        },
+        "perguntas": [
+          "Como costumo reagir quando alguém aponta uma falha no meu comportamento ou no meu trabalho?",
+          "Existe algum orgulho sutil ou necessidade de ter sempre razão que Deus está tratando em mim?",
+          "Tenho pessoas maduras na fé com liberdade para me aconselhar e corrigir em amor?"
+        ],
+        "acaoPratica": "Exercite hoje um coração maduro e ensinável: se receber qualquer correção, conselho ou contrariedade no trabalho ou em casa, segure o impulso de se fechar em mágoa ou se justificar na hora. Ouça com mansidão até o fim e pergunte a Deus com serenidade o que há de verdadeiro ali para o seu crescimento.",
+        "referenciaTeologica": {
+          "tipo": "Literatura Cristã",
+          "icone": "quote",
+          "autor": "C. S. Lewis",
+          "contexto": "Sobre a dor como megafone de Deus contra o orgulho",
+          "texto": "C. S. Lewis observa que Deus sussurra nos nossos prazeres, fala na nossa consciência, mas grita nas nossas dores — usando a aflição como megafone para despertar corações surdos pelo orgulho e nos tornar verdadeiramente ensináveis."
+        },
+        "acaoPraticaFoco": "Combate à hipersensibilidade à crítica e ao orgulho defensivo",
+        "acaoPraticaVigilancia": "Receber correção sem desmoronar nem atacar é um dos sinais mais claros de segurança em Cristo."
+      },
+      {
+        "dia": 19,
+        "semana": 4,
+        "parte": "Jó",
+        "titulo": "Deus responde do redemoinho: descansando na grandeza do Criador",
+        "referencia": "Jó 38:1-41:34",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.38.ARA",
+        "oracao": "Criador de todas as coisas, quando minha mente estiver pequena e ansiosa, amplia minha visão da Tua grandeza. Ajuda-me a descansar no fato de que Tu governas o universo inteiro com sabedoria perfeita.",
+        "introducao": "Finalmente o silêncio é quebrado: Deus fala a Jó do meio de um redemoinho. Ele não entrega um relatório explicando os capítulos 1 e 2; em vez disso, conduz Jó a contemplar a criação — oceanos, estrelas, tempestades e toda a natureza.",
+        "comentario": {
+          "soberania": "A resposta de Deus para o nosso sofrimento raramente é uma explicação técnica; a resposta de Deus é Ele mesmo. Se Deus sustenta galáxias e marca o limite dos mares sem precisar da nossa ajuda, você pode descansar sabendo que Ele também cuida dos detalhes da sua vida.",
+          "coracao": "A ansiedade cresce quando Deus fica pequeno na nossa mente e os problemas ficam gigantes. Contemplar a majestade de Deus devolve paz à alma: o peso do mundo não está sobre os seus ombros.",
+          "cristo": "O mesmo Deus que perguntou a Jó 'Onde estavas tu quando eu lançava os fundamentos da terra?' é o Jesus que acalmou a tempestade com uma palavra e se entregou por amor na cruz. Poder infinito unido a amor infinito.",
+          "pratica": "Quando a ansiedade pelo futuro, pelo trabalho ou pelos relacionamentos apertar, afaste-se das telas por alguns minutos e contemple a grandeza de Deus nas Escrituras e na criação."
+        },
+        "perguntas": [
+          "Qual preocupação hoje tem parecido maior do que Deus na minha mente?",
+          "Consigo descansar mesmo quando Deus escolhe não me explicar todos os detalhes do futuro agora?",
+          "O que muda no meu nível de ansiedade quando lembro que sou filha cuidada pelo Criador do universo?"
+        ],
+        "acaoPratica": "Desacelere intencionalmente por 15 minutos hoje longe do celular e das notícias (se possível olhando o céu ou a natureza). Leia Jó 38:1-18 devagar, entregue em voz alta a preocupação que mais tem tirado sua leveza e escolha dormir hoje confiando que o Criador continua acordado cuidando de tudo.",
+        "referenciaTeologica": {
+          "tipo": "Teologia & Consolo",
+          "icone": "quote",
+          "autor": "Timothy Keller",
+          "contexto": "Sobre contemplar a grandeza de Deus para vencer a ansiedade",
+          "texto": "Timothy Keller ensina que a ansiedade cresce na proporção em que Deus fica pequeno na nossa imaginação e os nossos problemas ficam gigantes — contemplar a majestade do Criador coloca nossa vida em perspectiva e devolve descanso à alma."
+        },
+        "acaoPraticaFoco": "Combate à sobrecarga mental, excesso de telas e ansiedade noturna",
+        "acaoPraticaVigilancia": "Você não precisa carregar o peso do mundo nos ombros — descanse como filha cuidada pelo Criador."
+      },
+      {
+        "dia": 20,
+        "semana": 4,
+        "parte": "Jó",
+        "titulo": "De ouvir falar a conhecer: perdão, humildade e restauração",
+        "referencia": "Jó 42:1-17",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.42.ARA",
+        "oracao": "Senhor, que minha caminhada contigo nunca fique apenas na teoria. Leva-me de ouvir falar de Ti a Te conhecer de verdade, com coração humilde, pronto a perdoar e confiante na Tua restauração.",
+        "introducao": "Jó se humilha diante da majestade de Deus e declara: 'Eu te conhecia só de ouvir, mas agora os meus olhos te veem'. E repare no momento exato da virada: 'Mudou o Senhor a sorte de Jó, quando este orava pelos seus amigos'.",
+        "comentario": {
+          "soberania": "O maior presente que Jó recebeu no final não foi o dobro de bens — foi um conhecimento muito mais profundo e vivo do próprio Deus. A restauração exterior foi acréscimo da graça; o verdadeiro tesouro foi a intimidade forjada no fogo.",
+          "coracao": "Estudar a Bíblia e aprender boa teologia é precioso, mas o alvo final não é apenas acumular conhecimento — é sair do 'ouvir falar' para um relacionamento vivo de temor, alegria e obediência diária.",
+          "cristo": "Assim como Jó orou pelos amigos que o haviam ferido com palavras injustas, Jesus intercedeu na cruz por quem O feriu e hoje vive para interceder por nós. Nossa restauração definitiva está garantida nEle.",
+          "pratica": "Você concluiu um mês inteiro caminhando com José e Jó. Agora o convite é constância: uma mulher cristã madura cresce na fidelidade diária — na Palavra, no domínio próprio, no serviço e na confiança paciente em Deus."
+        },
+        "perguntas": [
+          "O que mudou na minha visão sobre Deus e sobre as minhas provações ao longo destes 20 dias?",
+          "Em qual área da minha vida Deus está me chamando para sair da teoria e viver uma obediência prática?",
+          "Qual será o próximo livro bíblico que quero estudar para manter esse ritmo no próximo mês?"
+        ],
+        "acaoPratica": "Consolide o fruto destes 20 dias hoje: (1) ore abençoando pelo nome alguém que te feriu ou criticou recentemente; (2) exporte o backup do seu caderno e releia como Deus falou com você nesta jornada; (3) defina agora seu horário fixo diário e o próximo livro da Bíblia (Rute, Ester, Tiago ou Provérbios) para continuar firme amanhã.",
+        "referenciaTeologica": {
+          "tipo": "Hino & Discipulado",
+          "icone": "music",
+          "autor": "Castelo Forte (Martinho Lutero) & Douglas Gonçalves",
+          "contexto": "Sobre constância inabalável na Palavra após o fim da jornada",
+          "texto": "Martinho Lutero cantou no hino Castelo Forte: 'Se nos quisessem devorar demônios não contados, não nos podiam assustar... pois Cristo vence na batalha.' E como lembra Douglas Gonçalves, o verdadeiro discipulado se prova mantendo essa constância na Palavra e no perdão nos dias comuns."
+        },
+        "acaoPraticaFoco": "Combate à espiritualidade de picos emocionais e à falta de constância",
+        "acaoPraticaVigilancia": "De ouvir falar a conhecer de verdade: a fidelidade diária na Palavra constrói uma mulher firme, serena e frutífera em Cristo."
+      }
+    ];
 
-    const DEFAULT_STATE = {
-      theme: "dark",
-      fontSize: "md",
-      filter: "all",
-      days: {}
+    // =========================================================================
+    // ESTADO, PERFIL E PERSISTÊNCIA INDEPENDENTE (localStorage)
+    // =========================================================================
+    const LEGACY_STORAGE_KEY = "jornada_biblica_jose_jo_v1";
+    const PROFILE_KEY = "perfil_usuario";
+    const UI_PREFS_KEY = "jornada_ui_prefs_v1";
+    const PROGRESS_KEYS = {
+      homem: "progresso_homem",
+      mulher: "progresso_mulher"
     };
 
-    let appState = loadState();
-    let currentDayId = null;
-    let toastTimer = null;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredCloneSafe(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        return {
-          theme: parsed.theme === "light" ? "light" : "dark",
-          fontSize: ["sm", "md", "lg"].includes(parsed.fontSize) ? parsed.fontSize : "md",
-          filter: ["all", "José", "Jó"].includes(parsed.filter) ? parsed.filter : "all",
-          days: parsed.days && typeof parsed.days === "object" ? parsed.days : {}
-        };
-      } catch (err) {
-        console.warn("Não foi possível carregar dados salvos:", err);
-        return structuredCloneSafe(DEFAULT_STATE);
+    const TRACK_META = {
+      homem: {
+        id: "homem",
+        label: "Homem Cristão",
+        eyebrow: "Trilha Homem Cristão",
+        commentaryTitle: "Comentário Aplicado ao Homem Cristão",
+        practiceLabel: "Na prática do homem cristão",
+        practiceSub: "Domínio próprio, trabalho, talentos e relacionamentos",
+        welcomeDesc: "Comentários aplicados sobre caráter, domínio próprio, trabalho íntegro, provisão e liderança bíblica."
+      },
+      mulher: {
+        id: "mulher",
+        label: "Mulher Cristã",
+        eyebrow: "Trilha Mulher Cristã",
+        commentaryTitle: "Comentário Aplicado à Mulher Cristã",
+        practiceLabel: "Na prática da mulher cristã",
+        practiceSub: "Identidade em Cristo, mansidão com limites, sabedoria e relacionamentos",
+        welcomeDesc: "Comentários aplicados sobre identidade em Cristo, sabedoria, domínio próprio, limites saudáveis e propósito."
       }
-    }
+    };
 
     function structuredCloneSafe(obj) {
       return JSON.parse(JSON.stringify(obj));
     }
 
-    function saveState() {
+    function migrateLegacyStorageIfNeeded() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (!legacyRaw) return;
+        const legacy = JSON.parse(legacyRaw);
+        if (!localStorage.getItem(PROGRESS_KEYS.homem) && legacy?.days && typeof legacy.days === "object") {
+          localStorage.setItem(PROGRESS_KEYS.homem, JSON.stringify({ days: legacy.days }));
+        }
+        if (!localStorage.getItem(UI_PREFS_KEY)) {
+          localStorage.setItem(UI_PREFS_KEY, JSON.stringify({
+            mode: legacy?.theme === "light" ? "light" : "dark",
+            fontSize: ["sm", "md", "lg"].includes(legacy?.fontSize) ? legacy.fontSize : "md",
+            filter: ["all", "José", "Jó"].includes(legacy?.filter) ? legacy.filter : "all"
+          }));
+        }
       } catch (err) {
-        console.warn("Erro ao salvar no localStorage:", err);
+        console.warn("Aviso ao migrar dados antigos:", err);
       }
     }
 
-    function getDayProgress(dia) {
-      const entry = appState.days[String(dia)];
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.trilha === "homem" || parsed.trilha === "mulher")) {
+          return {
+            nome: typeof parsed.nome === "string" ? parsed.nome.trim() : "",
+            trilha: parsed.trilha
+          };
+        }
+        return null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveProfile(profile) {
+      userProfile = {
+        nome: typeof profile.nome === "string" ? profile.nome.trim() : "",
+        trilha: profile.trilha === "mulher" ? "mulher" : "homem"
+      };
+      try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(userProfile));
+      } catch (err) {
+        console.warn("Erro ao salvar perfil:", err);
+      }
+    }
+
+    function loadUiPrefs() {
+      try {
+        const raw = localStorage.getItem(UI_PREFS_KEY);
+        if (!raw) return { mode: "dark", fontSize: "md", filter: "all" };
+        const parsed = JSON.parse(raw);
+        return {
+          mode: parsed?.mode === "light" ? "light" : "dark",
+          fontSize: ["sm", "md", "lg"].includes(parsed?.fontSize) ? parsed.fontSize : "md",
+          filter: ["all", "José", "Jó"].includes(parsed?.filter) ? parsed.filter : "all"
+        };
+      } catch {
+        return { mode: "dark", fontSize: "md", filter: "all" };
+      }
+    }
+
+    function saveUiPrefs() {
+      try {
+        localStorage.setItem(UI_PREFS_KEY, JSON.stringify(uiPrefs));
+      } catch (err) {
+        console.warn("Erro ao salvar preferências:", err);
+      }
+    }
+
+    function loadTrackProgress(track) {
+      const key = PROGRESS_KEYS[track] || PROGRESS_KEYS.homem;
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return { days: {} };
+        const parsed = JSON.parse(raw);
+        return { days: parsed?.days && typeof parsed.days === "object" ? parsed.days : {} };
+      } catch {
+        return { days: {} };
+      }
+    }
+
+    function saveTrackProgress(track, data) {
+      const key = PROGRESS_KEYS[track] || PROGRESS_KEYS.homem;
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (err) {
+        console.warn("Erro ao salvar progresso:", err);
+      }
+    }
+
+    migrateLegacyStorageIfNeeded();
+
+    let userProfile = loadProfile();
+    let uiPrefs = loadUiPrefs();
+    let progressStore = {
+      homem: loadTrackProgress("homem"),
+      mulher: loadTrackProgress("mulher")
+    };
+    let currentDayId = null;
+    let toastTimer = null;
+
+    function getActiveTrack() {
+      return userProfile?.trilha === "mulher" ? "mulher" : "homem";
+    }
+
+    function getPlanForTrack(track) {
+      return track === "mulher" ? dadosMulher : dadosHomem;
+    }
+
+    function getActivePlan() {
+      return getPlanForTrack(getActiveTrack());
+    }
+
+    function getDayProgress(dia, track = getActiveTrack()) {
+      const store = progressStore[track] || { days: {} };
+      const entry = store.days[String(dia)];
       const checks = Array.isArray(entry?.checks) && entry.checks.length === 5
         ? entry.checks.map(Boolean)
         : [false, false, false, false, false];
@@ -2384,23 +3743,25 @@
     }
 
     function setDayCheck(dia, index, checked) {
-      const current = getDayProgress(dia);
+      const track = getActiveTrack();
+      const current = getDayProgress(dia, track);
       current.checks[index] = Boolean(checked);
       current.updatedAt = new Date().toISOString();
-      appState.days[String(dia)] = current;
-      saveState();
+      progressStore[track].days[String(dia)] = current;
+      saveTrackProgress(track, progressStore[track]);
     }
 
     function setDayNote(dia, index, value) {
-      const current = getDayProgress(dia);
+      const track = getActiveTrack();
+      const current = getDayProgress(dia, track);
       current.notes[index] = value;
       current.updatedAt = new Date().toISOString();
-      appState.days[String(dia)] = current;
-      saveState();
+      progressStore[track].days[String(dia)] = current;
+      saveTrackProgress(track, progressStore[track]);
     }
 
-    function getDayStatus(dia) {
-      const { checks, notes } = getDayProgress(dia);
+    function getDayStatus(dia, track = getActiveTrack()) {
+      const { checks, notes } = getDayProgress(dia, track);
       const checkedCount = checks.filter(Boolean).length;
       const hasNotes = notes.some((n) => n.trim().length > 0);
       if (checkedCount === 5) return { code: "done", label: "Concluído", checkedCount, hasNotes };
@@ -2408,14 +3769,15 @@
       return { code: "pending", label: "Pendente", checkedCount, hasNotes };
     }
 
-    function getGlobalStats() {
+    function getGlobalStats(track = getActiveTrack()) {
+      const plan = getPlanForTrack(track);
       let completedDays = 0;
       let totalNotesWritten = 0;
       let nextPendingDay = null;
 
-      for (const item of STUDY_PLAN) {
-        const status = getDayStatus(item.dia);
-        const { notes } = getDayProgress(item.dia);
+      for (const item of plan) {
+        const status = getDayStatus(item.dia, track);
+        const { notes } = getDayProgress(item.dia, track);
         if (status.code === "done") {
           completedDays += 1;
         } else if (nextPendingDay === null) {
@@ -2424,13 +3786,13 @@
         totalNotesWritten += notes.filter((n) => n.trim().length > 0).length;
       }
 
-      const totalDays = STUDY_PLAN.length;
+      const totalDays = plan.length;
       const percent = totalDays > 0 ? Math.round((completedDays / totalDays) * 100) : 0;
       return { completedDays, totalDays, percent, totalNotesWritten, nextPendingDay };
     }
 
     // =========================================================================
-    // UTILITÁRIOS DE FORMATAÇÃO E UI
+    // UTILITÁRIOS DE FORMATAÇÃO E TEMA DINÂMICO POR TRILHA
     // =========================================================================
     function escapeHtml(str) {
       return String(str)
@@ -2445,6 +3807,16 @@
       return escapeHtml(text).replace(/\*([^*]+)\*/g, "<em>$1</em>");
     }
 
+    function getTheologianIconSvg(kind) {
+      if (kind === "music") {
+        return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;
+      }
+      if (kind === "book") {
+        return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+      }
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>`;
+    }
+
     function padDay(num) {
       return String(num).padStart(2, "0");
     }
@@ -2457,10 +3829,13 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function applyTheme() {
-      document.documentElement.setAttribute("data-theme", appState.theme);
+    function applyTheme(previewTrack = null) {
+      const track = previewTrack || getActiveTrack();
+      document.documentElement.setAttribute("data-theme", track);
+      document.documentElement.setAttribute("data-mode", uiPrefs.mode);
+
       const icon = document.getElementById("themeIcon");
-      if (appState.theme === "dark") {
+      if (uiPrefs.mode === "dark") {
         icon.innerHTML = `
           <circle cx="12" cy="12" r="5"/>
           <line x1="12" y1="1" x2="12" y2="3"/>
@@ -2477,23 +3852,176 @@
       }
     }
 
+    function updateTopbarState(isWelcomeScreen = false) {
+      const profileBtn = document.getElementById("changeProfileBtn");
+      const exportWrap = document.getElementById("exportWrap");
+      const profileLbl = document.getElementById("changeProfileLabel");
+
+      if (isWelcomeScreen || !userProfile) {
+        profileBtn.classList.add("hidden");
+        exportWrap.classList.add("hidden");
+      } else {
+        const meta = TRACK_META[getActiveTrack()];
+        profileBtn.classList.remove("hidden");
+        exportWrap.classList.remove("hidden");
+        profileLbl.textContent = "Alterar perfil/trilha";
+        profileBtn.title = `Perfil atual: ${userProfile.nome ? userProfile.nome + " · " : ""}${meta.label}`;
+      }
+    }
+
     function applyFontSize() {
       const sizes = { sm: "0.98rem", md: "1.08rem", lg: "1.2rem" };
-      document.documentElement.style.setProperty("--reading-size", sizes[appState.fontSize] || sizes.md);
+      document.documentElement.style.setProperty("--reading-size", sizes[uiPrefs.fontSize] || sizes.md);
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO: TELA DE BOAS-VINDAS / ALTERAÇÃO DE PERFIL E TRILHA
+    // =========================================================================
+    function renderWelcome() {
+      currentDayId = null;
+      const welcomeEl = document.getElementById("welcomeView");
+      const dashboardEl = document.getElementById("dashboardView");
+      const studyEl = document.getElementById("studyView");
+
+      dashboardEl.classList.add("hidden");
+      studyEl.classList.add("hidden");
+      welcomeEl.classList.remove("hidden");
+
+      applyTheme();
+      updateTopbarState(true);
+
+      const homemStats = getGlobalStats("homem");
+      const mulherStats = getGlobalStats("mulher");
+      const hasProfile = Boolean(userProfile);
+      const currentTrack = userProfile?.trilha || null;
+      const currentName = userProfile?.nome || "";
+
+      welcomeEl.innerHTML = `
+        <div class="welcome-shell anim-fade-up">
+          <img src="./assets/coroa-arco.png" alt="" class="welcome-crown" aria-hidden="true" />
+          <img src="./assets/biblia-cafe.png" alt="Bíblia aberta e café" class="welcome-vignette" />
+
+          <div class="hero-eyebrow">Plano Mensal &middot; 20 Dias de Estudo</div>
+          <h1>Jornada de Estudo Bíblico:<br/>José &amp; Jó</h1>
+          <p class="welcome-lead">
+            Personalize seu caderno de estudos escolhendo a trilha ideal para você. Cada trilha mantém seu próprio progresso e anotações salvos separadamente.
+          </p>
+
+          <div class="welcome-name-box">
+            <label class="welcome-name-label" for="welcomeNameInput">Seu primeiro nome <span style="color:var(--text-muted)">(opcional)</span></label>
+            <input
+              id="welcomeNameInput"
+              type="text"
+              maxlength="40"
+              class="welcome-name-input"
+              placeholder="Ex.: Fábio, Ana..."
+              value="${escapeHtml(currentName)}"
+              autocomplete="given-name"
+            />
+          </div>
+
+          <div class="welcome-cards-label">Escolha sua trilha para começar</div>
+
+          <div class="track-cards-grid">
+            <button type="button" class="track-card track-card-homem ${currentTrack === "homem" ? "is-active" : ""}" data-select-track="homem">
+              <div>
+                <div class="track-card-top">
+                  <span class="track-swatch">
+                    <span style="width:7px;height:7px;border-radius:50%;background:#D4AF5A;display:inline-block"></span>
+                    Trilha Masculina
+                  </span>
+                  <span style="font-size:0.74rem;color:rgba(255,255,255,0.62)">${homemStats.completedDays}/20 dias</span>
+                </div>
+                <h2 class="track-card-title">Homem Cristão</h2>
+                <p class="track-card-desc">${TRACK_META.homem.welcomeDesc}</p>
+              </div>
+              <div class="track-card-footer">
+                <span style="color:rgba(255,255,255,0.62)">20 dias &middot; Gênesis &amp; Jó</span>
+                <span class="track-card-action">${currentTrack === "homem" ? "Continuar &rarr;" : "Escolher &rarr;"}</span>
+              </div>
+            </button>
+
+            <button type="button" class="track-card track-card-mulher ${currentTrack === "mulher" ? "is-active" : ""}" data-select-track="mulher">
+              <div>
+                <div class="track-card-top">
+                  <span class="track-swatch">
+                    <span style="width:7px;height:7px;border-radius:50%;background:#F2B2C6;display:inline-block"></span>
+                    Trilha Feminina
+                  </span>
+                  <span style="font-size:0.74rem;color:rgba(255,226,236,0.72)">${mulherStats.completedDays}/20 dias</span>
+                </div>
+                <h2 class="track-card-title">Mulher Cristã</h2>
+                <p class="track-card-desc">${TRACK_META.mulher.welcomeDesc}</p>
+              </div>
+              <div class="track-card-footer">
+                <span style="color:rgba(255,226,236,0.72)">20 dias &middot; Gênesis &amp; Jó</span>
+                <span class="track-card-action">${currentTrack === "mulher" ? "Continuar &rarr;" : "Escolher &rarr;"}</span>
+              </div>
+            </button>
+          </div>
+
+          ${hasProfile ? `
+            <div class="welcome-back-row">
+              <button type="button" class="btn-subtle" id="cancelProfileChangeBtn">&larr; Voltar ao Painel Mensal</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+
+      const nameInput = document.getElementById("welcomeNameInput");
+
+      welcomeEl.querySelectorAll("[data-select-track]").forEach((card) => {
+        const trilha = card.getAttribute("data-select-track");
+
+        // Pré-visualização suave da paleta ao passar o mouse
+        card.addEventListener("mouseenter", () => applyTheme(trilha));
+        card.addEventListener("mouseleave", () => applyTheme());
+
+        card.addEventListener("click", () => {
+          const nome = nameInput ? nameInput.value.trim() : "";
+          saveProfile({ nome, trilha });
+          applyTheme();
+          showToast(`Trilha ${TRACK_META[trilha].label} ativada!`);
+          goDashboard();
+        });
+      });
+
+      const cancelBtn = document.getElementById("cancelProfileChangeBtn");
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", () => {
+          applyTheme();
+          goDashboard();
+        });
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // =========================================================================
     // RENDERIZAÇÃO: PAINEL MENSAL (DASHBOARD)
     // =========================================================================
     function renderDashboard() {
+      if (!userProfile) {
+        renderWelcome();
+        return;
+      }
+
       currentDayId = null;
+      const welcomeEl = document.getElementById("welcomeView");
       const dashboardEl = document.getElementById("dashboardView");
       const studyEl = document.getElementById("studyView");
 
+      welcomeEl.classList.add("hidden");
       studyEl.classList.add("hidden");
       dashboardEl.classList.remove("hidden");
 
-      const stats = getGlobalStats();
+      applyTheme();
+      updateTopbarState(false);
+
+      const track = getActiveTrack();
+      const trackMeta = TRACK_META[track];
+      const plan = getActivePlan();
+      const stats = getGlobalStats(track);
       const continueDay = stats.nextPendingDay || 1;
       const ctaLabel = stats.completedDays === 0
         ? "Iniciar pelo Dia 01"
@@ -2501,23 +4029,27 @@
           ? "Revisar Dia 20"
           : `Continuar — Dia ${padDay(continueDay)}`;
 
+      const greetingHtml = userProfile.nome
+        ? `<p class="hero-greeting">Que a graça e a paz estejam com você, ${escapeHtml(userProfile.nome)}.</p>`
+        : "";
+
       const filteredWeeks = WEEKS_META.filter((w) => {
-        if (appState.filter === "all") return true;
-        return w.parte === appState.filter;
+        if (uiPrefs.filter === "all") return true;
+        return w.parte === uiPrefs.filter;
       });
 
       const weeksHtml = filteredWeeks.map((week) => {
-        const weekDays = STUDY_PLAN.filter((d) => d.semana === week.semana);
-        const weekDone = weekDays.filter((d) => getDayStatus(d.dia).code === "done").length;
+        const weekDays = plan.filter((d) => d.semana === week.semana);
+        const weekDone = weekDays.filter((d) => getDayStatus(d.dia, track).code === "done").length;
 
         const cardsHtml = weekDays.map((day) => {
-          const st = getDayStatus(day.dia);
+          const st = getDayStatus(day.dia, track);
           const badgeText = st.code === "progress"
             ? `${st.label} (${st.checkedCount}/5)`
             : st.label;
 
           const dotsHtml = [0, 1, 2, 3, 4].map((idx) => {
-            const filled = getDayProgress(day.dia).checks[idx] ? "filled" : "";
+            const filled = getDayProgress(day.dia, track).checks[idx] ? "filled" : "";
             return `<span class="day-dot ${filled}"></span>`;
           }).join("");
 
@@ -2576,7 +4108,8 @@
           <img src="./assets/coroa-arco.png" alt="" class="hero-crown-decor" aria-hidden="true" />
           <img src="./assets/sticker-goodnews.png" alt="" class="hero-floating-sticker ink-art" aria-hidden="true" />
 
-          <div class="hero-eyebrow">Plano Mensal &middot; 20 Dias de Estudo</div>
+          <div class="hero-eyebrow">${escapeHtml(trackMeta.eyebrow)} &middot; 20 Dias de Estudo</div>
+          ${greetingHtml}
           <h1>Jornada de Estudo Bíblico:<br/>José &amp; Jó</h1>
           <p class="hero-desc">
             Um caderno pessoal para caminhar pelas Escrituras com sobriedade teológica, coração examinado e obediência prática na rotina diária.
@@ -2600,7 +4133,7 @@
             <div class="stat-card">
               <div>
                 <div class="stat-value">${stats.completedDays}<span style="font-size:1.25rem;color:var(--text-muted)">/${stats.totalDays}</span></div>
-                <div class="stat-label">Dias concluídos na jornada mensal</div>
+                <div class="stat-label">Dias concluídos na trilha ${escapeHtml(trackMeta.label)}</div>
               </div>
             </div>
 
@@ -2625,9 +4158,9 @@
 
         <div class="filter-bar">
           <div class="filter-pills" role="tablist" aria-label="Filtrar por livro">
-            <button type="button" class="filter-pill ${appState.filter === "all" ? "active" : ""}" data-filter="all">Todos (20)</button>
-            <button type="button" class="filter-pill ${appState.filter === "José" ? "active" : ""}" data-filter="José">José (10)</button>
-            <button type="button" class="filter-pill ${appState.filter === "Jó" ? "active" : ""}" data-filter="Jó">Jó (10)</button>
+            <button type="button" class="filter-pill ${uiPrefs.filter === "all" ? "active" : ""}" data-filter="all">Todos (20)</button>
+            <button type="button" class="filter-pill ${uiPrefs.filter === "José" ? "active" : ""}" data-filter="José">José (10)</button>
+            <button type="button" class="filter-pill ${uiPrefs.filter === "Jó" ? "active" : ""}" data-filter="Jó">Jó (10)</button>
           </div>
           <div class="progress-summary-text">
             ${stats.completedDays} de ${stats.totalDays} dias concluídos &mdash; ${stats.percent}%
@@ -2673,8 +4206,8 @@
 
       dashboardEl.querySelectorAll("[data-filter]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          appState.filter = btn.getAttribute("data-filter");
-          saveState();
+          uiPrefs.filter = btn.getAttribute("data-filter");
+          saveUiPrefs();
           renderDashboard();
         });
       });
@@ -2684,26 +4217,39 @@
     // RENDERIZAÇÃO: TELA DE ESTUDO DIÁRIO
     // =========================================================================
     function renderStudyDay(dia) {
-      const day = STUDY_PLAN.find((d) => d.dia === dia);
+      if (!userProfile) {
+        renderWelcome();
+        return;
+      }
+
+      const track = getActiveTrack();
+      const trackMeta = TRACK_META[track];
+      const plan = getActivePlan();
+      const day = plan.find((d) => d.dia === dia);
       if (!day) {
         renderDashboard();
         return;
       }
 
       currentDayId = dia;
+      const welcomeEl = document.getElementById("welcomeView");
       const dashboardEl = document.getElementById("dashboardView");
       const studyEl = document.getElementById("studyView");
 
+      welcomeEl.classList.add("hidden");
       dashboardEl.classList.add("hidden");
       studyEl.classList.remove("hidden");
 
+      applyTheme();
+      updateTopbarState(false);
+
       const weekMeta = WEEKS_META.find((w) => w.semana === day.semana);
-      const progress = getDayProgress(day.dia);
-      const status = getDayStatus(day.dia);
+      const progress = getDayProgress(day.dia, track);
+      const status = getDayStatus(day.dia, track);
       const dayPercent = Math.round((status.checkedCount / 5) * 100);
 
       const prevDay = day.dia > 1 ? day.dia - 1 : null;
-      const nextDay = day.dia < STUDY_PLAN.length ? day.dia + 1 : null;
+      const nextDay = day.dia < plan.length ? day.dia + 1 : null;
 
       const completionBannerHtml = status.code === "done"
         ? `
@@ -2749,9 +4295,9 @@
 
           <div class="study-nav-right">
             <div class="reading-controls" aria-label="Tamanho da fonte de leitura">
-              <button type="button" class="font-btn ${appState.fontSize === "sm" ? "active" : ""}" data-font="sm" title="Fonte menor">A-</button>
-              <button type="button" class="font-btn ${appState.fontSize === "md" ? "active" : ""}" data-font="md" title="Fonte padrão">A</button>
-              <button type="button" class="font-btn ${appState.fontSize === "lg" ? "active" : ""}" data-font="lg" title="Fonte maior">A+</button>
+              <button type="button" class="font-btn ${uiPrefs.fontSize === "sm" ? "active" : ""}" data-font="sm" title="Fonte menor">A-</button>
+              <button type="button" class="font-btn ${uiPrefs.fontSize === "md" ? "active" : ""}" data-font="md" title="Fonte padrão">A</button>
+              <button type="button" class="font-btn ${uiPrefs.fontSize === "lg" ? "active" : ""}" data-font="lg" title="Fonte maior">A+</button>
             </div>
             <button type="button" class="btn-subtle" id="topPrevBtn" ${prevDay ? "" : "disabled style='opacity:0.4;cursor:not-allowed'"}>&larr; Anterior</button>
             <button type="button" class="btn-subtle" id="topNextBtn" ${nextDay ? "" : "disabled style='opacity:0.4;cursor:not-allowed'"}>Próximo &rarr;</button>
@@ -2761,7 +4307,7 @@
         <header class="study-header anim-fade-up">
           <img src="./assets/coroa-arco.png" alt="" class="study-header-crown" aria-hidden="true" />
           <div class="study-meta-row">
-            <span class="study-kicker">Dia ${padDay(day.dia)} &middot; Semana ${day.semana} &middot; ${escapeHtml(day.parte)}</span>
+            <span class="study-kicker">Dia ${padDay(day.dia)} &middot; Semana ${day.semana} &middot; ${escapeHtml(day.parte)} &middot; ${escapeHtml(trackMeta.label)}</span>
             <span class="status-badge ${status.code}" id="dayStatusBadge">
               ${status.code === "progress" ? `${status.label} (${status.checkedCount}/5)` : status.label}
             </span>
@@ -2851,7 +4397,7 @@
               <input type="checkbox" class="step-checkbox" data-check-idx="3" ${progress.checks[3] ? "checked" : ""} />
               <div class="step-title-group">
                 <span class="step-num">Etapa 04</span>
-                <h2 class="step-heading">Comentário Aplicado ao Homem Cristão</h2>
+                <h2 class="step-heading">${escapeHtml(trackMeta.commentaryTitle)}</h2>
               </div>
               <img src="./assets/sticker-crosses.png" alt="" class="step-sticker-mini ink-art" aria-hidden="true" />
             </label>
@@ -2893,14 +4439,28 @@
                 <div class="commentary-block">
                   <div class="commentary-head-row">
                     <div>
-                      <h3 class="commentary-label">Na prática do homem cristão</h3>
-                      <p class="commentary-sub" style="margin-bottom:0">Domínio próprio, trabalho, talentos e relacionamentos</p>
+                      <h3 class="commentary-label">${escapeHtml(trackMeta.practiceLabel)}</h3>
+                      <p class="commentary-sub" style="margin-bottom:0">${escapeHtml(trackMeta.practiceSub)}</p>
                     </div>
                     <img src="./assets/sticker-dscpls.png" alt="" class="commentary-sticker ink-art" aria-hidden="true" />
                   </div>
                   <p class="commentary-text">${formatProse(day.comentario.pratica)}</p>
                 </div>
               </div>
+
+              ${day.referenciaTeologica ? `
+                <aside class="theologian-card" aria-label="Referência teológica">
+                  <div class="theologian-head">
+                    <span class="theologian-badge">
+                      ${getTheologianIconSvg(day.referenciaTeologica.icone)}
+                      <span>${escapeHtml(day.referenciaTeologica.autor)}</span>
+                    </span>
+                    ${day.referenciaTeologica.tipo ? `<span class="theologian-tag">${escapeHtml(day.referenciaTeologica.tipo)}</span>` : ""}
+                  </div>
+                  <p class="theologian-context">${escapeHtml(day.referenciaTeologica.contexto)}</p>
+                  <p class="theologian-text">${formatProse(day.referenciaTeologica.texto)}</p>
+                </aside>
+              ` : ""}
             </div>
           </article>
 
@@ -2915,10 +4475,17 @@
             </label>
             <div class="step-body">
               <div class="practice-callout">
+                ${day.acaoPraticaFoco ? `<div class="practice-focus-pill">${escapeHtml(day.acaoPraticaFoco)}</div>` : ""}
                 <div class="practice-callout-inner">
                   <img src="./assets/sticker-hands.png" alt="" class="practice-hands-img ink-art" aria-hidden="true" />
                   <p>${formatProse(day.acaoPratica)}</p>
                 </div>
+                ${day.acaoPraticaVigilancia ? `
+                  <div class="practice-vigilance">
+                    <strong>Âncora de vigilância para o dia</strong>
+                    <span>${formatProse(day.acaoPraticaVigilancia)}</span>
+                  </div>
+                ` : ""}
               </div>
             </div>
           </article>
@@ -2931,7 +4498,7 @@
               <img src="./assets/biblia-cafe.png" alt="Bíblia e café" class="notebook-vignette" />
               <div>
                 <h2 class="notebook-title">Meu Caderno de Reflexão</h2>
-                <p class="notebook-sub">Suas respostas ficam salvas automaticamente neste navegador.</p>
+                <p class="notebook-sub">Suas respostas ficam salvas automaticamente na trilha ${escapeHtml(trackMeta.label)}.</p>
               </div>
             </div>
             <span class="autosave-indicator" id="autosaveIndicator">Salvo automaticamente</span>
@@ -2967,8 +4534,8 @@
       // Font size buttons
       studyEl.querySelectorAll("[data-font]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          appState.fontSize = btn.getAttribute("data-font");
-          saveState();
+          uiPrefs.fontSize = btn.getAttribute("data-font");
+          saveUiPrefs();
           applyFontSize();
           studyEl.querySelectorAll("[data-font]").forEach((b) => b.classList.toggle("active", b === btn));
         });
@@ -2979,7 +4546,7 @@
         checkbox.addEventListener("change", (e) => {
           const idx = Number(e.target.getAttribute("data-check-idx"));
           const checked = e.target.checked;
-          const prevStatus = getDayStatus(day.dia).code;
+          const prevStatus = getDayStatus(day.dia, track).code;
           setDayCheck(day.dia, idx, checked);
 
           const card = studyEl.querySelector(`[data-step-card="${idx}"]`);
@@ -2996,7 +4563,7 @@
         ta.addEventListener("input", (e) => {
           const idx = Number(e.target.getAttribute("data-note-idx"));
           setDayNote(day.dia, idx, e.target.value);
-          updateDayHeaderProgress(day.dia, getDayStatus(day.dia).code, nextDay, true);
+          updateDayHeaderProgress(day.dia, getDayStatus(day.dia, track).code, nextDay, true);
 
           indicator.textContent = "Salvando...";
           indicator.classList.remove("saved");
@@ -3019,7 +4586,8 @@
     }
 
     function updateDayHeaderProgress(dia, prevStatusCode, nextDay, silent = false) {
-      const st = getDayStatus(dia);
+      const track = getActiveTrack();
+      const st = getDayStatus(dia, track);
       const pct = Math.round((st.checkedCount / 5) * 100);
 
       const badge = document.getElementById("dayStatusBadge");
@@ -3070,7 +4638,19 @@
       window.location.hash = `dia-${dia}`;
     }
 
+    function openProfileSwitcher() {
+      if (window.location.hash !== "#perfil") {
+        window.location.hash = "perfil";
+      } else {
+        renderWelcome();
+      }
+    }
+
     function goDashboard() {
+      if (!userProfile) {
+        renderWelcome();
+        return;
+      }
       if (window.location.hash && window.location.hash !== "#painel") {
         window.location.hash = "painel";
       } else {
@@ -3079,11 +4659,19 @@
     }
 
     function handleRoute() {
+      if (!userProfile) {
+        renderWelcome();
+        return;
+      }
       const hash = window.location.hash || "";
+      if (hash === "#perfil") {
+        renderWelcome();
+        return;
+      }
       const match = hash.match(/^#dia-(\d+)$/);
       if (match) {
         const dia = Number(match[1]);
-        if (STUDY_PLAN.some((d) => d.dia === dia)) {
+        if (getActivePlan().some((d) => d.dia === dia)) {
           renderStudyDay(dia);
           return;
         }
@@ -3092,31 +4680,35 @@
     }
 
     // =========================================================================
-    // EXPORTAÇÃO DE BACKUP (.md / .txt)
+    // EXPORTAÇÃO DE BACKUP (.md / .txt) — POR TRILHA ATIVA
     // =========================================================================
     function exportNotes(format) {
-      const stats = getGlobalStats();
+      const track = getActiveTrack();
+      const trackMeta = TRACK_META[track];
+      const plan = getActivePlan();
+      const stats = getGlobalStats(track);
       const now = new Date();
       const dateStr = now.toLocaleDateString("pt-BR");
       const fileDate = now.toISOString().slice(0, 10);
+      const userLine = userProfile?.nome ? `${userProfile.nome} · ` : "";
 
-      const daysWithContent = STUDY_PLAN.filter((d) => {
-        const { checks, notes } = getDayProgress(d.dia);
+      const daysWithContent = plan.filter((d) => {
+        const { checks, notes } = getDayProgress(d.dia, track);
         return notes.some((n) => n.trim().length > 0) || checks.some(Boolean);
       });
 
       let content = "";
 
       if (format === "md") {
-        content += `# Jornada de Estudo Bíblico: José & Jó\n\n`;
-        content += `> Backup exportado em ${dateStr} — Progresso: **${stats.completedDays} de ${stats.totalDays} dias concluídos (${stats.percent}%)**\n\n---\n\n`;
+        content += `# Jornada de Estudo Bíblico: José & Jó (${trackMeta.label})\n\n`;
+        content += `> ${userLine}Backup exportado em ${dateStr} — Progresso: **${stats.completedDays} de ${stats.totalDays} dias concluídos (${stats.percent}%)**\n\n---\n\n`;
 
         if (daysWithContent.length === 0) {
-          content += `Nenhuma anotação ou etapa foi registrada ainda.\n`;
+          content += `Nenhuma anotação ou etapa foi registrada ainda nesta trilha.\n`;
         } else {
           for (const day of daysWithContent) {
-            const st = getDayStatus(day.dia);
-            const { notes } = getDayProgress(day.dia);
+            const st = getDayStatus(day.dia, track);
+            const { notes } = getDayProgress(day.dia, track);
             content += `## Dia ${padDay(day.dia)} — ${day.titulo}\n`;
             content += `- **Semana:** ${day.semana} (${day.parte})\n`;
             content += `- **Referência:** ${day.referencia}\n`;
@@ -3136,17 +4728,18 @@
           }
         }
       } else {
-        content += `JORNADA DE ESTUDO BÍBLICO: JOSÉ & JÓ\n`;
+        content += `JORNADA DE ESTUDO BÍBLICO: JOSÉ & JÓ (${trackMeta.label.toUpperCase()})\n`;
         content += `================================================\n`;
+        if (userProfile?.nome) content += `Estudante: ${userProfile.nome}\n`;
         content += `Backup exportado em: ${dateStr}\n`;
         content += `Progresso geral: ${stats.completedDays} de ${stats.totalDays} dias concluídos (${stats.percent}%)\n\n`;
 
         if (daysWithContent.length === 0) {
-          content += `Nenhuma anotação ou etapa foi registrada ainda.\n`;
+          content += `Nenhuma anotação ou etapa foi registrada ainda nesta trilha.\n`;
         } else {
           for (const day of daysWithContent) {
-            const st = getDayStatus(day.dia);
-            const { notes } = getDayProgress(day.dia);
+            const st = getDayStatus(day.dia, track);
+            const { notes } = getDayProgress(day.dia, track);
             content += `------------------------------------------------\n`;
             content += `DIA ${padDay(day.dia)}: ${day.titulo}\n`;
             content += `Semana ${day.semana} (${day.parte}) | ${day.referencia}\n`;
@@ -3171,13 +4764,13 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `caderno-jose-e-jo-${fileDate}.${format}`;
+      a.download = `caderno-jose-e-jo-${track}-${fileDate}.${format}`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
 
-      showToast(`Backup exportado em .${format}`);
+      showToast(`Backup (${trackMeta.label}) exportado em .${format}`);
     }
 
     // =========================================================================
@@ -3188,10 +4781,11 @@
       applyFontSize();
 
       document.getElementById("brandHomeBtn").addEventListener("click", goDashboard);
+      document.getElementById("changeProfileBtn").addEventListener("click", openProfileSwitcher);
 
       document.getElementById("themeToggleBtn").addEventListener("click", () => {
-        appState.theme = appState.theme === "dark" ? "light" : "dark";
-        saveState();
+        uiPrefs.mode = uiPrefs.mode === "dark" ? "light" : "dark";
+        saveUiPrefs();
         applyTheme();
       });
 
