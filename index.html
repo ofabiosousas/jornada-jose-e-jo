@@ -1,0 +1,3279 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jornada de Estudo Bíblico: José &amp; Jó</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #0c0d0f;
+      --bg-surface: #131518;
+      --bg-surface-2: #191c21;
+      --bg-surface-hover: #1e2228;
+      --bg-glass: rgba(25, 28, 33, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-medium: rgba(255, 255, 255, 0.13);
+      --border-accent: rgba(212, 169, 95, 0.35);
+
+      --text-primary: #ece9e2;
+      --text-secondary: #a5a198;
+      --text-muted: #6f6c66;
+
+      --accent-gold: #d4a95f;
+      --accent-gold-soft: rgba(212, 169, 95, 0.13);
+      --accent-sage: #5d9a87;
+      --accent-sage-soft: rgba(93, 154, 135, 0.14);
+      --accent-sage-gradient: linear-gradient(135deg, rgba(66, 108, 96, 0.35), rgba(29, 44, 41, 0.65));
+
+      --status-done-bg: rgba(93, 154, 135, 0.14);
+      --status-done-text: #7ec2ac;
+      --status-progress-bg: rgba(212, 169, 95, 0.14);
+      --status-progress-text: #e2be7d;
+      --status-pending-bg: rgba(255, 255, 255, 0.05);
+      --status-pending-text: #8b8882;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-reading: 'Source Serif 4', Georgia, serif;
+      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --reading-size: 1.075rem;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.32);
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-page: #f6f4ef;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f0ede6;
+      --bg-surface-hover: #ebe7de;
+      --bg-glass: rgba(255, 255, 255, 0.85);
+      --border-subtle: rgba(20, 18, 15, 0.08);
+      --border-medium: rgba(20, 18, 15, 0.15);
+      --border-accent: rgba(154, 113, 45, 0.35);
+
+      --text-primary: #1a1917;
+      --text-secondary: #58554f;
+      --text-muted: #8a867e;
+
+      --accent-gold: #9d722b;
+      --accent-gold-soft: rgba(157, 114, 43, 0.1);
+      --accent-sage: #3b7464;
+      --accent-sage-soft: rgba(59, 116, 100, 0.12);
+      --accent-sage-gradient: linear-gradient(135deg, rgba(64, 112, 98, 0.18), rgba(235, 243, 240, 0.85));
+
+      --status-done-bg: rgba(59, 116, 100, 0.12);
+      --status-done-text: #2e6656;
+      --status-progress-bg: rgba(157, 114, 43, 0.12);
+      --status-progress-text: #8c6320;
+      --status-pending-bg: rgba(20, 18, 15, 0.05);
+      --status-pending-text: #736f68;
+
+      --shadow-card: 0 10px 30px rgba(20, 18, 15, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(93, 154, 135, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(212, 169, 95, 0.07), transparent 34%);
+      background-attachment: fixed;
+    }
+
+    /* Atmospheric Background Texture Layers */
+    .bg-texture-paper {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url('./assets/texture-paper.jpg');
+      background-size: 460px auto;
+      background-repeat: repeat;
+      opacity: 0.045;
+      mix-blend-mode: screen;
+    }
+
+    [data-theme="light"] .bg-texture-paper {
+      opacity: 0.36;
+      mix-blend-mode: multiply;
+    }
+
+    .bg-texture-doodles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url('./assets/texture-doodles-dark.png');
+      background-size: 620px auto;
+      background-position: center top;
+      background-repeat: repeat;
+      opacity: 0.045;
+      -webkit-mask-image: radial-gradient(ellipse 88% 72% at 50% 24%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 58%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 72% at 50% 24%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 58%, transparent 100%);
+      animation: bgDrift 48s ease-in-out infinite alternate;
+    }
+
+    [data-theme="light"] .bg-texture-doodles {
+      background-image: url('./assets/texture-doodles.jpg');
+      opacity: 0.065;
+      mix-blend-mode: multiply;
+    }
+
+    .topbar, main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand:focus {
+      outline: none;
+    }
+
+    .brand:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 4px;
+      border-radius: 10px;
+    }
+
+    /* Adaptive Ink Filters for Monochrome Line-Art Cutouts */
+    .ink-art {
+      filter: brightness(0) invert(0.89) sepia(0.28) saturate(1.18) hue-rotate(3deg);
+      transition: transform var(--transition), filter var(--transition), opacity var(--transition);
+    }
+
+    [data-theme="light"] .ink-art {
+      filter: brightness(0.14) sepia(0.12);
+    }
+
+    /* Keyframe Animations */
+    @keyframes bgDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-14px, -18px, 0) scale(1.025); }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(0.8deg); }
+    }
+
+    @keyframes floatSticker {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+
+    @keyframes crownSway {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(10px) rotate(1.4deg); }
+    }
+
+    @keyframes bikePedal {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      25% { transform: translateY(-3px) rotate(0.6deg); }
+      50% { transform: translateY(0px) rotate(1.2deg); }
+      75% { transform: translateY(-2.5px) rotate(-0.4deg); }
+    }
+
+    @keyframes bikeGlideIn {
+      0% { opacity: 0; transform: translateX(-24px) rotate(-2deg); }
+      100% { opacity: 1; transform: translateX(0) rotate(0deg); }
+    }
+
+    @keyframes peekBreathe {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-1.2deg); }
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    .anim-fade-up {
+      animation: fadeSlideUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .step-checkbox:checked {
+      animation: checkPop 260ms ease;
+    }
+
+    /* Decorative Hero Artwork */
+    .hero {
+      position: relative;
+      overflow: visible;
+    }
+
+    .hero-crown-decor {
+      position: absolute;
+      left: -26px;
+      top: -10px;
+      width: 148px;
+      opacity: 0.24;
+      pointer-events: none;
+      user-select: none;
+      animation: crownSway 11s ease-in-out infinite;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+    }
+
+    [data-theme="light"] .hero-crown-decor {
+      opacity: 0.28;
+      filter: drop-shadow(0 10px 18px rgba(45, 32, 18, 0.14));
+    }
+
+    .hero-vignette-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0.35rem auto 1.35rem;
+    }
+
+    .hero-biblia-cafe {
+      width: 190px;
+      height: auto;
+      animation: floatGentle 6.5s ease-in-out infinite;
+      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.52));
+      user-select: none;
+    }
+
+    [data-theme="light"] .hero-biblia-cafe {
+      filter: drop-shadow(0 12px 20px rgba(38, 28, 16, 0.16));
+    }
+
+    .hero-floating-sticker {
+      position: absolute;
+      right: 6px;
+      top: 26px;
+      width: 84px;
+      opacity: 0.42;
+      pointer-events: none;
+      animation: floatSticker 7.2s ease-in-out infinite;
+    }
+
+    /* Week Header Visual Badge */
+    .week-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .week-sticker-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .week-section:hover .week-sticker-badge {
+      transform: translateY(-2px) rotate(-3deg);
+      border-color: var(--border-accent);
+    }
+
+    .week-sticker-badge img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* Dashboard Good News Bike Footer Banner */
+    .goodnews-banner {
+      margin-top: 3rem;
+      padding: 1.65rem 2rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--bg-surface) 0%, color-mix(in srgb, var(--accent-gold-soft) 55%, var(--bg-surface)) 100%);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .goodnews-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url('./assets/texture-doodles-dark.png');
+      background-size: 460px auto;
+      opacity: 0.055;
+      pointer-events: none;
+    }
+
+    [data-theme="light"] .goodnews-banner::before {
+      background-image: url('./assets/texture-doodles.jpg');
+      opacity: 0.06;
+      mix-blend-mode: multiply;
+    }
+
+    .goodnews-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+    }
+
+    .goodnews-copy h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 0 0 0.35rem;
+      line-height: 1.2;
+    }
+
+    .goodnews-copy p {
+      margin: 0 0 1rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .goodnews-stickers-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .goodnews-stickers-row img {
+      height: 36px;
+      width: auto;
+      opacity: 0.85;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .goodnews-stickers-row img:hover {
+      transform: scale(1.08) rotate(-3deg);
+      opacity: 1;
+    }
+
+    .bike-stage {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .jesus-bike-img {
+      width: 142px;
+      height: auto;
+      animation: bikePedal 2.8s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .jesus-bike-img:hover {
+      animation-duration: 1.2s;
+      transform: translateX(6px);
+    }
+
+    .bike-road {
+      width: 135px;
+      height: 2px;
+      margin-top: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      opacity: 0.5;
+    }
+
+    /* Study View Contextual Stickers & Artwork */
+    .study-header {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .study-header-crown {
+      position: absolute;
+      right: -18px;
+      top: -18px;
+      width: 112px;
+      opacity: 0.14;
+      pointer-events: none;
+      transform: scaleX(-1);
+      animation: crownSway 12s ease-in-out infinite;
+    }
+
+    .step-sticker-mini {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      flex-shrink: 0;
+      opacity: 0.82;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .step-card:hover .step-sticker-mini {
+      transform: scale(1.08) rotate(-4deg);
+      opacity: 1;
+    }
+
+    .bible-news-sticker {
+      width: 72px;
+      height: auto;
+      flex-shrink: 0;
+      animation: floatSticker 6s ease-in-out infinite;
+    }
+
+    .bible-left-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .commentary-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .commentary-sticker {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.86;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+
+    .commentary-block:hover .commentary-sticker {
+      transform: scale(1.08) rotate(-2deg);
+    }
+
+    .christ-tiles-sticker {
+      height: 32px;
+      width: auto;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      transition: transform var(--transition);
+    }
+
+    .christ-block:hover .christ-tiles-sticker {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    .practice-callout-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .practice-hands-img {
+      width: 60px;
+      height: auto;
+      flex-shrink: 0;
+      opacity: 0.88;
+      animation: floatSticker 6.5s ease-in-out infinite;
+    }
+
+    .notebook-vignette {
+      width: 118px;
+      height: auto;
+      flex-shrink: 0;
+      animation: floatGentle 7s ease-in-out infinite;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.38));
+    }
+
+    [data-theme="light"] .notebook-vignette {
+      filter: drop-shadow(0 8px 14px rgba(30, 22, 12, 0.14));
+    }
+
+    .notebook-head-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .completion-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .completion-bike-mini {
+      width: 68px;
+      height: auto;
+      animation: bikeGlideIn 550ms ease both, bikePedal 2.4s ease-in-out 550ms infinite;
+    }
+
+    /* Floating Peeking Companion (Bottom-Right Corner) */
+    .peek-companion {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .peek-bubble {
+      pointer-events: auto;
+      margin: 0 1.1rem 0.45rem 0;
+      max-width: 270px;
+      padding: 0.85rem 1rem;
+      border-radius: 16px 16px 4px 16px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-accent);
+      box-shadow: var(--shadow-card);
+      font-family: var(--font-reading);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(10px) scale(0.95);
+      transform-origin: bottom right;
+      transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+    }
+
+    .peek-companion.open .peek-bubble {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      visibility: visible;
+    }
+
+    .peek-bubble-ref {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.45rem;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    .peek-bubble-next {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      cursor: pointer;
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+    }
+
+    .peek-bubble-next:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .peek-trigger-wrap {
+      position: relative;
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .peek-hide-btn {
+      position: absolute;
+      top: 4px;
+      left: -6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 200ms ease, color 200ms ease;
+      z-index: 3;
+    }
+
+    .peek-trigger-wrap:hover .peek-hide-btn,
+    .peek-companion.open .peek-hide-btn {
+      opacity: 1;
+    }
+
+    .peek-hide-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+    }
+
+    .peek-img-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: block;
+      transform-origin: bottom right;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .peek-img-btn img {
+      width: 86px;
+      height: auto;
+      display: block;
+      animation: peekBreathe 5.5s ease-in-out infinite;
+      filter: drop-shadow(-4px -2px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    .peek-img-btn:hover {
+      transform: translateX(-4px) scale(1.06);
+    }
+
+    .peek-restore-btn {
+      pointer-events: auto;
+      margin: 0 1rem 1rem 0;
+      padding: 0.42rem 0.78rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-2);
+      color: var(--accent-gold);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      display: none;
+    }
+
+    .peek-companion.minimized .peek-trigger-wrap,
+    .peek-companion.minimized .peek-bubble {
+      display: none;
+    }
+
+    .peek-companion.minimized .peek-restore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    @media (max-width: 720px) {
+      .hero-crown-decor,
+      .hero-floating-sticker {
+        display: none;
+      }
+
+      .goodnews-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.4rem;
+      }
+
+      .goodnews-stickers-row {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .peek-img-btn img {
+        width: 66px;
+      }
+
+      .practice-callout-inner,
+      .notebook-head-left,
+      .bible-left-group {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .notebook-vignette {
+        width: 96px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg-page) 82%, transparent);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text-primary);
+      text-align: left;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--border-accent);
+      display: grid;
+      place-items: center;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-subtle:hover {
+      border-color: var(--border-medium);
+      color: var(--text-primary);
+      background: var(--bg-surface-hover);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-accent);
+      background: var(--accent-gold);
+      color: #14120e;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* Export dropdown */
+    .export-wrap {
+      position: relative;
+    }
+
+    .export-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.45rem);
+      min-width: 210px;
+      padding: 0.4rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-medium);
+      box-shadow: var(--shadow-card);
+      display: none;
+      flex-direction: column;
+      gap: 0.2rem;
+      z-index: 60;
+    }
+
+    .export-menu.open {
+      display: flex;
+    }
+
+    .export-item {
+      width: 100%;
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all var(--transition);
+    }
+
+    .export-item:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .export-item small {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+    }
+
+    .container-narrow {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Dashboard Hero */
+    .hero {
+      padding: 1.5rem 0 2.25rem;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--accent-gold);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.8vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.8rem;
+    }
+
+    .hero-desc {
+      max-width: 580px;
+      margin: 0 auto 1.75rem;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.25rem;
+    }
+
+    /* Editorial Stat Trio (inspired by clean 3-card layout) */
+    .stats-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      max-width: 880px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .stat-card {
+      position: relative;
+      text-align: left;
+      padding: 1.35rem 1.4rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 138px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-medium);
+    }
+
+    .stat-card.featured {
+      background: var(--accent-sage-gradient);
+      border-color: rgba(93, 154, 135, 0.35);
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2.35rem;
+      font-weight: 600;
+      line-height: 1;
+      margin-bottom: 0.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+
+    [data-theme="light"] .progress-track {
+      background: rgba(20, 18, 15, 0.1);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--accent-sage), var(--accent-gold));
+      transition: width 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .filter-pills {
+      display: inline-flex;
+      gap: 0.35rem;
+      padding: 0.28rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .filter-pill {
+      padding: 0.4rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-pill.active {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-medium);
+    }
+
+    .progress-summary-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Week Sections */
+    .week-section {
+      margin-bottom: 2.75rem;
+    }
+
+    .week-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .week-kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .week-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .week-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 0.95rem;
+    }
+
+    /* Day Card */
+    .day-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      padding: 1.25rem 1.3rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all var(--transition);
+      min-height: 162px;
+      color: inherit;
+    }
+
+    .day-card:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-medium);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .day-card.status-done {
+      border-color: rgba(93, 154, 135, 0.28);
+    }
+
+    .day-card.status-progress {
+      border-color: rgba(212, 169, 95, 0.3);
+    }
+
+    .day-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .day-number {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .status-badge.done {
+      background: var(--status-done-bg);
+      color: var(--status-done-text);
+    }
+
+    .status-badge.progress {
+      background: var(--status-progress-bg);
+      color: var(--status-progress-text);
+    }
+
+    .status-badge.pending {
+      background: var(--status-pending-bg);
+      color: var(--status-pending-text);
+    }
+
+    .day-card-title {
+      font-family: var(--font-reading);
+      font-size: 1.03rem;
+      font-weight: 500;
+      line-height: 1.4;
+      margin: 0 0 1rem;
+      color: var(--text-primary);
+    }
+
+    .day-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .day-ref {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .day-dots {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .day-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-medium);
+    }
+
+    .day-dot.filled {
+      background: var(--accent-gold);
+    }
+
+    .day-card.status-done .day-dot.filled {
+      background: var(--accent-sage);
+    }
+
+    /* STUDY VIEW */
+    .study-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .study-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .study-header {
+      padding: 1.75rem 1.85rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .study-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .study-kicker {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .study-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+    }
+
+    .study-ref-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .day-progress-bar-wrap {
+      margin-top: 1.35rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .day-progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Reading Font Control */
+    .reading-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.18rem;
+    }
+
+    .font-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.24rem 0.52rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .font-btn.active, .font-btn:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    /* Checklist Steps */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .step-card {
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .step-card.checked {
+      border-color: rgba(93, 154, 135, 0.34);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.95rem;
+      padding: 1.25rem 1.45rem;
+      cursor: pointer;
+      user-select: none;
+      border-bottom: 1px solid var(--border-subtle);
+      background: color-mix(in srgb, var(--bg-surface-2) 55%, transparent);
+    }
+
+    .step-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border-medium);
+      background: var(--bg-page);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 0.12rem;
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+    }
+
+    .step-checkbox:checked {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+    }
+
+    .step-checkbox:checked::after {
+      content: "";
+      width: 6px;
+      height: 10px;
+      border: solid #0d1210;
+      border-width: 0 2.2px 2.2px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+
+    [data-theme="light"] .step-checkbox:checked::after {
+      border-color: #ffffff;
+    }
+
+    .step-title-group {
+      flex: 1;
+    }
+
+    .step-num {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .step-card.checked .step-num {
+      color: var(--status-done-text);
+    }
+
+    .step-heading {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .step-body {
+      padding: 1.4rem 1.55rem 1.55rem;
+      font-family: var(--font-reading);
+      font-size: var(--reading-size);
+      line-height: 1.82;
+      color: var(--text-primary);
+    }
+
+    .step-body p {
+      margin: 0;
+    }
+
+    .prayer-quote {
+      position: relative;
+      padding: 1.15rem 1.35rem;
+      border-left: 2.5px solid var(--accent-gold);
+      background: var(--accent-gold-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-style: italic;
+      color: var(--text-primary);
+    }
+
+    .bible-action-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1.15rem 1.35rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-ui);
+    }
+
+    .bible-ref-main {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .bible-ref-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* 4-Part Commentary */
+    .commentary-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .commentary-block {
+      padding: 1.2rem 1.35rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .commentary-block.christ-block {
+      border-color: var(--border-accent);
+      background: linear-gradient(180deg, rgba(212, 169, 95, 0.07), var(--bg-surface-2));
+    }
+
+    .commentary-label {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin: 0 0 0.2rem;
+    }
+
+    .commentary-sub {
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .commentary-text {
+      font-family: var(--font-reading);
+      font-size: var(--reading-size);
+      line-height: 1.84;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .practice-callout {
+      padding: 1.2rem 1.35rem;
+      border-radius: var(--radius-md);
+      background: var(--accent-sage-soft);
+      border: 1px solid rgba(93, 154, 135, 0.3);
+      color: var(--text-primary);
+    }
+
+    /* Reflection Notebook */
+    .notebook-section {
+      padding: 1.85rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 2rem;
+    }
+
+    .notebook-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .notebook-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin: 0 0 0.2rem;
+      line-height: 1.15;
+    }
+
+    .notebook-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .autosave-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .autosave-indicator.saved {
+      color: var(--status-done-text);
+    }
+
+    .question-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .question-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-label {
+      display: block;
+      font-family: var(--font-reading);
+      font-size: 1.02rem;
+      font-weight: 500;
+      line-height: 1.55;
+      margin-bottom: 0.65rem;
+      color: var(--text-primary);
+    }
+
+    .question-num {
+      color: var(--accent-gold);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-right: 0.4rem;
+    }
+
+    .reflection-textarea {
+      width: 100%;
+      min-height: 118px;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-reading);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      resize: vertical;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .reflection-textarea::placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .reflection-textarea:focus {
+      outline: none;
+      border-color: var(--border-accent);
+      box-shadow: 0 0 0 3px var(--accent-gold-soft);
+    }
+
+    /* Completion Banner */
+    .completion-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-lg);
+      background: var(--accent-sage-gradient);
+      border: 1px solid rgba(93, 154, 135, 0.42);
+      margin-bottom: 1.75rem;
+    }
+
+    .completion-banner strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .completion-banner span {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer Nav in Study View */
+    .study-bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 240ms ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 760px) {
+      .stats-trio {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-card {
+        min-height: auto;
+      }
+
+      .topbar-inner {
+        padding: 0.75rem 1rem;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .study-header,
+      .notebook-section {
+        padding: 1.25rem;
+      }
+
+      .step-head {
+        padding: 1rem 1.15rem;
+      }
+
+      .step-body {
+        padding: 1.1rem 1.15rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-texture-paper" aria-hidden="true"></div>
+  <div class="bg-texture-doodles" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandHomeBtn" type="button" aria-label="Voltar ao Painel Mensal">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">José &amp; Jó</span>
+          <span class="brand-sub">Caderno de Estudo Bíblico</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <div class="export-wrap">
+          <button class="btn-subtle" id="exportToggleBtn" type="button" title="Exportar anotações do caderno">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Exportar</span>
+          </button>
+          <div class="export-menu" id="exportMenu" role="menu">
+            <button class="export-item" id="exportMdBtn" type="button" role="menuitem">
+              <span>Exportar em Markdown</span>
+              <small>.md</small>
+            </button>
+            <button class="export-item" id="exportTxtBtn" type="button" role="menuitem">
+              <span>Exportar em Texto</span>
+              <small>.txt</small>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn-subtle btn-icon" id="themeToggleBtn" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="dashboardView" aria-label="Painel Mensal"></section>
+    <section id="studyView" class="container-narrow hidden" aria-label="Estudo Diário"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Companheiro visual no canto inferior direito -->
+  <aside class="peek-companion" id="peekCompanion" aria-label="Versículo de encorajamento">
+    <div class="peek-bubble" id="peekBubble" role="dialog" aria-live="polite">
+      <div id="peekVerseText"></div>
+      <div class="peek-bubble-ref">
+        <span id="peekVerseRef"></span>
+        <button type="button" class="peek-bubble-next" id="peekNextVerseBtn">Outro versículo &rarr;</button>
+      </div>
+    </div>
+    <div class="peek-trigger-wrap">
+      <button type="button" class="peek-hide-btn" id="peekHideBtn" title="Recolher ilustração" aria-label="Recolher ilustração">&times;</button>
+      <button type="button" class="peek-img-btn" id="peekToggleBtn" title="Clique para ler um versículo de encorajamento" aria-label="Abrir versículo de encorajamento">
+        <img src="./assets/jesus-peek.png" alt="Ilustração acolhedora" />
+      </button>
+    </div>
+    <button type="button" class="peek-restore-btn" id="peekRestoreBtn" title="Mostrar versículo do dia">
+      <span>&#10022; Versículo</span>
+    </button>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // METADADOS DAS 4 SEMANAS
+    // =========================================================================
+    const WEEKS_META = [
+      {
+        semana: 1,
+        parte: "José",
+        titulo: "José — Do poço à casa de Potifar",
+        referencia: "Gênesis 37–40",
+        sticker: "./assets/sticker-fingerprint-red.png",
+        ink: false
+      },
+      {
+        semana: 2,
+        parte: "José",
+        titulo: "José — Liderança, Perdão e Providência",
+        referencia: "Gênesis 41–50",
+        sticker: "./assets/sticker-hands.png",
+        ink: true
+      },
+      {
+        semana: 3,
+        parte: "Jó",
+        titulo: "Jó — A Fé Testada e a Luta na Dor",
+        referencia: "Jó 1–27",
+        sticker: "./assets/sticker-crown.png",
+        ink: true
+      },
+      {
+        semana: 4,
+        parte: "Jó",
+        titulo: "Jó — Sabedoria, Caráter e Restauração",
+        referencia: "Jó 28–42",
+        sticker: "./assets/sticker-crosses.png",
+        ink: true
+      }
+    ];
+
+    const ENCOURAGEMENT_VERSES = [
+      {
+        text: "“Vós, na verdade, intentastes o mal contra mim; porém Deus o tornou em bem.”",
+        ref: "Gênesis 50:20 (ARA)"
+      },
+      {
+        text: "“Porque eu sei que o meu Redentor vive e por fim se levantará sobre a terra.”",
+        ref: "Jó 19:25 (ARA)"
+      },
+      {
+        text: "“Mas ele sabe o meu caminho; se ele me provasse, sairia eu como o ouro.”",
+        ref: "Jó 23:10 (ARA)"
+      },
+      {
+        text: "“Vinde a mim, todos os que estais cansados e sobrecarregados, e eu vos aliviarei.”",
+        ref: "Mateus 11:28 (ARA)"
+      },
+      {
+        text: "“Eis que o temor do Senhor é a sabedoria, e o apartar-se do mal é o entendimento.”",
+        ref: "Jó 28:28 (ARA)"
+      },
+      {
+        text: "“O Senhor, porém, era com José, e lhe foi benigno.”",
+        ref: "Gênesis 39:21 (ARA)"
+      }
+    ];
+
+    // =========================================================================
+    // BASE DE DADOS DOS 20 DIAS (JSON limpo e expansível)
+    // Para editar ou substituir qualquer dia, altere diretamente o array abaixo.
+    // =========================================================================
+    const STUDY_PLAN = [
+      {
+        "dia": 1,
+        "semana": 1,
+        "parte": "José",
+        "titulo": "Do poço ao propósito: quando a providência trabalha no escuro",
+        "referencia": "Gênesis 37:1-36",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.37.ARA",
+        "oracao": "Senhor, eu não entendo todos os caminhos pelos quais Tu me conduzes, mas sei que o Teu trono nunca ficou vazio. Livra meu coração do orgulho quando os sonhos chegam e da amargura quando o poço se abre. Forma em mim o caráter de Cristo hoje.",
+        "introducao": "Aos 17 anos, José recebe sonhos vindos de Deus, mas o primeiro passo do cumprimento não é aplauso — é rejeição dentro de casa, um poço seco e uma venda como escravo. A história de José já começa deixando claro que o Deus soberano não precisa de cenários perfeitos para cumprir Seus decretos.",
+        "comentario": {
+          "soberania": "Os irmãos de José tramaram o mal com total responsabilidade, mas Deus estava tecendo um plano de salvação por cima da maldade deles. Como lembrava Spurgeon, 'não existe um único átomo errante no universo de Deus'. O poço onde você se sente preso hoje — seja um atraso profissional, uma injustiça ou uma fase de espera — não é um erro de rota da providência; é a oficina onde Deus fortalece sua raiz antes de deixar a árvore crescer.",
+          "coracao": "Olhando para o texto com sobriedade pastoral, vemos que José era íntegro, mas ainda imaturo na forma de lidar com os próprios dons e sonhos. Quando temos muitos talentos, a tentação sutil é transformar a habilidade em um ídolo de validação — querer provar valor o tempo todo. O Evangelho desmonta isso: se sua identidade já está segura em Cristo, você não precisa se exibir para ser grande, nem desmoronar quando não é reconhecido.",
+          "cristo": "José foi o filho amado do pai, rejeitado pelos próprios irmãos, despido de sua túnica e vendido por prata — e justamente esse sofrimento abriu caminho para salvar a vida daqueles que o traíram. Tudo isso é um retrato antecipado de Jesus. Quando você enfrentar provações injustas no trabalho ou na vida pessoal, não olhe apenas para José como um 'exemplo de superação'; olhe para Cristo, que desceu a um poço infinitamente mais fundo para que você nunca estivesse sozinho no seu.",
+          "pratica": "Imitar Jesus hoje significa manter a excelência e a doçura mesmo quando o ambiente é hostil. O mundo responde à inveja com arrogância ou cinismo; um discípulo de verdade responde com domínio próprio, discrição e trabalho bem feito para a glória de Deus."
+        },
+        "perguntas": [
+          "Qual situação hoje parece um 'poço' na minha vida — e como tenho reagido a ela: com murmuração ou com confiança ativa na soberania de Deus?",
+          "Em algum dos meus talentos ou projetos, tenho buscado mais o aplauso das pessoas do que a aprovação de Deus?",
+          "O que muda na minha postura hoje ao lembrar que Jesus já enfrentou a rejeição definitiva no meu lugar?"
+        ],
+        "acaoPratica": "Escolha uma entrega, tarefa ou conversa difícil que você tem hoje e faça-a com excelência silenciosa — sem buscar elogio, sem reclamar e oferecendo esse trabalho conscientemente a Deus."
+      },
+      {
+        "dia": 2,
+        "semana": 1,
+        "parte": "José",
+        "titulo": "Excelência no oculto: trabalhando para o Senhor nos bastidores",
+        "referencia": "Gênesis 39:1-6",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.39.ARA",
+        "oracao": "Pai, ensina-me a não desprezar o lugar onde estou enquanto aguardo o lugar para onde Tu me levas. Que a Tua presença seja visível na qualidade do meu trabalho, na minha pontualidade e na minha integridade.",
+        "introducao": "Vendido como escravo no Egito, José não se entrega à autopiedade. O texto repete uma frase decisiva: 'O Senhor era com José'. E a evidência dessa presença não foi um milagre espetacular imediato, mas uma competência tão confiável que Potifar colocou toda a sua casa nas mãos dele.",
+        "comentario": {
+          "soberania": "A bênção de Deus na vida de José não o poupou da escravidão, mas o sustentou dentro dela. Na teologia reformada, Deus governa tanto os bastidores quanto o palco. Se você está em uma fase de trabalho pesado e pouco glamour, saiba que a providência está treinando sua mordomia antes de ampliar sua influência.",
+          "coracao": "Muitos homens só entregam excelência quando se sentem valorizados ou bem pagos. Isso revela um coração que trabalha para o próprio ego, não para Deus. Quando o trabalho vira um ídolo de status, qualquer tarefa comum parece humilhante; quando o trabalho é culto a Deus, até o serviço invisível ganha dignidade eterna.",
+          "cristo": "Antes de pregar às multidões, Jesus passou cerca de trinta anos no anonimato de Nazaré trabalhando como carpinteiro — fiel no pouco e obediente ao Pai em silêncio. Ele assumiu a forma de servo para nos resgatar. É a força desse Servo perfeito que capacita você a trabalhar sem ressentimento.",
+          "pratica": "Seus dons criativos, técnicos e de comunicação são ferramentas do Reino. Um homem cristão entrega um trabalho tão bem feito, pontual e honesto que até quem não compartilha da sua fé percebe que existe algo diferente conduzindo a sua vida."
+        },
+        "perguntas": [
+          "Em qual tarefa da minha rotina atual tenho feito 'de qualquer jeito' por achar que ela é pequena demais para os meus dons?",
+          "As pessoas que trabalham comigo conseguem perceber confiabilidade e paz na forma como lido com prazos e responsabilidades?",
+          "Como posso transformar meu trabalho de hoje em um ato consciente de adoração a Deus?"
+        ],
+        "acaoPratica": "Pegue a tarefa menos empolgante da sua lista de hoje e execute-a com o mesmo capricho e padrão de qualidade que você daria ao seu maior projeto."
+      },
+      {
+        "dia": 3,
+        "semana": 1,
+        "parte": "José",
+        "titulo": "Domínio próprio e pureza: fugir para vencer",
+        "referencia": "Gênesis 39:7-23",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.39.ARA",
+        "oracao": "Senhor, dá-me um coração que ame a Tua santidade mais do que qualquer prazer passageiro. Fortalece meu domínio próprio, guarda meus olhos e minha mente, e ajuda-me a honrar a Ti e à minha futura família desde hoje.",
+        "introducao": "A prosperidade na casa de Potifar trouxe uma prova ainda mais perigosa que o poço: a tentação diária da mulher de Potifar. José recusa, estabelece limites claros e, quando pressionado ao extremo, não discute com o pecado — ele corre para fora.",
+        "comentario": {
+          "soberania": "Fazer o certo custou caro a José: ele foi caluniado e jogado na prisão. A Bíblia nunca promete que a obediência traz recompensa instantânea, mas garante que Deus permanece fiel com quem O honra. Mesmo na cadeia, o texto volta a afirmar: 'O Senhor era com José'.",
+          "coracao": "Repare no argumento central de José: 'Como, pois, cometeria eu tamanha maldade e pecaria contra Deus?'. A pureza de um homem não se sustenta apenas por medo de ser descoberto ou por força de vontade seca; ela nasce de um amor profundo por Deus. O pecado sexual e a falta de domínio próprio sempre prometem alívio imediato, mas roubam paz, clareza e autoridade espiritual.",
+          "cristo": "José deixou sua capa para trás para não pecar; Cristo foi despido na cruz para pagar por todas as vezes em que nós não fugimos da tentação. No Evangelho, a luta por santidade não é para ganhar o amor de Deus, mas a resposta grata de um homem que já foi perdoado e libertado por Jesus.",
+          "pratica": "Domínio próprio não se constrói na hora da tentação — constrói-se antes, cortando acessos, evitando ambientes vulneráveis e cuidando da mente. O marido fiel que você deseja ser no futuro começa nas decisões secretas que você toma hoje enquanto está solteiro."
+        },
+        "perguntas": [
+          "Quais são os gatilhos (horários, telas, cansaço ou isolamento) em que meu domínio próprio costuma ficar mais vulnerável?",
+          "Tenho tentado 'negociar' com pequenas tentações em vez de agir como José e cortar o acesso de vez?",
+          "Como o amor a Deus — e não apenas a culpa — pode motivar minha busca por pureza esta semana?"
+        ],
+        "acaoPratica": "Identifique uma brecha prática de tentação ou distração na sua rotina (no celular, na internet ou em algum hábito) e coloque uma barreira concreta para eliminá-la hoje."
+      },
+      {
+        "dia": 4,
+        "semana": 1,
+        "parte": "José",
+        "titulo": "Fidelidade no esquecimento: servindo quando ninguém vê",
+        "referencia": "Gênesis 40:1-23",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.40.ARA",
+        "oracao": "Deus fiel, quando parecer que as pessoas me esqueceram e que o tempo está passando devagar demais, livra-me do vitimismo. Mantém meu coração sensível para servir aos outros com os dons que me deste.",
+        "introducao": "Injustamente preso, José percebe o semblante triste de dois companheiros de cela — o copeiro e o padeiro do faraó — e usa o dom dado por Deus para interpretar seus sonhos. Ele faz apenas um pedido ao copeiro: 'Lembra-te de mim'. Mas o capítulo termina duro: o copeiro se esqueceu dele.",
+        "comentario": {
+          "soberania": "O esquecimento humano não significa esquecimento divino. Dois anos extras na prisão pareciam desperdício absoluto, mas Deus estava sincronizando o calendário de José com a crise que atingiria o Egito. Como ensinava Spurgeon, o relógio de Deus nunca atrasa e nunca adianta.",
+          "coracao": "Quando estamos feridos ou passando por provações, nossa tendência natural é fechar o mundo em torno da nossa própria dor. José faz o oposto: mesmo preso, ele olha para o rosto de dois homens e pergunta 'Por que estão tristes hoje?'. A verdadeira maturidade masculina vence o egocentrismo e continua servindo no meio da espera.",
+          "cristo": "Assim como José foi colocado entre dois prisioneiros — um restaurado à presença do rei e outro condenado —, Jesus foi crucificado entre dois malfeitores, prometendo o paraíso ao que confiou nEle. E, diferente do copeiro falho, o nosso Salvador jamais se esquece dos seus.",
+          "pratica": "Não espere sua vida ficar 100% resolvida para abençoar alguém. Use sua capacidade de conversar, ouvir e criar para aliviar o peso de alguém ao seu redor hoje — mesmo que você também esteja enfrentando batalhas."
+        },
+        "perguntas": [
+          "Quando me sinto esquecido ou sem reconhecimento, eu me fecho em autopiedade ou continuo servindo às pessoas?",
+          "De que forma tenho usado meus dons apenas para o meu próprio avanço, em vez de perguntar como posso servir quem está ao meu lado?",
+          "Consigo descansar na certeza de que Deus não se atrasou na minha história?"
+        ],
+        "acaoPratica": "Mande uma mensagem genuína ou reserve 10 minutos hoje para ouvir e encorajar alguém que esteja passando por um momento difícil, sem falar dos seus próprios problemas."
+      },
+      {
+        "dia": 5,
+        "semana": 1,
+        "parte": "José",
+        "titulo": "A forja do caráter: princípios inegociáveis",
+        "referencia": "Salmo 105:17-19 (Revisão de Gênesis 37-40)",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/PSA.105.ARA",
+        "oracao": "Senhor, obrigado por não me deixar como estou. Usa cada provação desta fase para refinar meu caráter, firmar meus princípios e me tornar um homem aprovado diante de Ti.",
+        "introducao": "O Salmo 105 resume os anos difíceis de José em uma frase impressionante: 'A palavra do Senhor o provou'. Antes de Deus entregar autoridade pública a José, Ele forjou integridade privada no poço, na casa de Potifar e na prisão.",
+        "comentario": {
+          "soberania": "A providência de Deus tem um alvo maior do que o nosso conforto: a nossa santificação. Se Deus desse a José o governo do Egito aos 17 anos, o cargo destruiria o caráter dele. As provações não são obstáculos para o propósito; elas são o próprio treinamento para suportar o peso do propósito.",
+          "coracao": "Talento abre portas, mas só o caráter mantém você em pé dentro da sala. Muitos homens talentosos caem porque construíram habilidades técnicas impressionantes sobre uma base espiritual frágil. O Evangelho nos chama a valorizar quem somos diante de Deus no secreto acima do que parecemos nas redes ou no mercado.",
+          "cristo": "Hebreus diz que até Jesus aprendeu a obediência por aquilo que sofreu, tornando-se o autor da eterna salvação. Ele não exige de você uma perfeição fria; Ele caminha com você na fornalha, sustentando sua fé quando suas forças acabam.",
+          "pratica": "Um homem que não define seus princípios antes da pressão acaba negociando sua consciência na hora do aperto. Hoje é dia de colocar no papel os valores que você não vende por dinheiro, fama ou aprovação."
+        },
+        "perguntas": [
+          "Olhando para esta primeira semana de estudos, qual traço do caráter de José mais confrontou a minha rotina?",
+          "Quais são os 3 princípios cristãos no meu trabalho e na minha vida pessoal que eu decido não negociar sob nenhuma proposta?",
+          "O que Deus pode estar refinando no meu coração durante as dificuldades que vivo hoje?"
+        ],
+        "acaoPratica": "Escreva em uma nota fixa (ou no seu caderno) seus '3 Princípios Inegociáveis' para trabalho, pureza e relacionamentos, e ore entregando esse compromisso a Deus."
+      },
+      {
+        "dia": 6,
+        "semana": 2,
+        "parte": "José",
+        "titulo": "Preparo antes da oportunidade: competência e humildade",
+        "referencia": "Gênesis 41:1-57",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.41.ARA",
+        "oracao": "Senhor, dá-me humildade para atribuir toda glória a Ti e sabedoria prática para administrar bem as oportunidades e os dons que colocares em minhas mãos.",
+        "introducao": "Em um único dia, José sai do calabouço, faz a barba, troca de roupa e fica diante do homem mais poderoso da terra. Ele não apenas interpreta o sonho do faraó, mas apresenta um plano estratégico de gestão para salvar a nação inteira da fome.",
+        "comentario": {
+          "soberania": "Quando chega o tempo determinado por Deus, nenhuma porta trancada consegue segurar o Seu decreto. Doze anos de espera viraram em poucas horas. Isso nos lembra que não precisamos forçar atalhos desonestos para 'ajudar' Deus a cumprir o que Ele prometeu.",
+          "coracao": "Observe a primeira frase de José diante do faraó: 'Não está isso em mim; mas Deus dará resposta favorável'. Essa é a marca do homem reformado: excelência máxima na execução sem roubar a glória de Deus. Humildade verdadeira não é fingir que você não tem talento; é reconhecer a Fonte de cada dom e usá-lo para servir.",
+          "cristo": "José sai da masmorra para o trono à direita do rei e recebe autoridade para dar pão a um mundo faminto. Ele prefigura Cristo ressurreto, exaltado à direita do Pai, o Pão da Vida que satisfaz a fome mais profunda da alma humana.",
+          "pratica": "Espiritualidade genuína não briga com planejamento, organização e competência. José orava e confiava em Deus, mas também sabia planejar reservas, liderar equipes e resolver crises reais. Una fé profunda com alto nível profissional."
+        },
+        "perguntas": [
+          "Quando recebo elogios pelo meu trabalho ou pelos meus dons, meu coração tende a inflar de orgulho ou a agradecer a Deus com simplicidade?",
+          "Estou me preparando tecnicamente e emocionalmente hoje para o nível de responsabilidade que peço a Deus em oração?",
+          "Em qual área dos meus projetos preciso unir mais estratégia prática à minha dependência de Deus?"
+        ],
+        "acaoPratica": "Reserve 15 minutos hoje para organizar suas prioridades da semana com clareza e disciplina, entregando seus planos a Deus antes de começar a executar."
+      },
+      {
+        "dia": 7,
+        "semana": 2,
+        "parte": "José",
+        "titulo": "Sabedoria e discernimento: firmeza sem amargura",
+        "referencia": "Gênesis 42:1-44:34",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.42.ARA",
+        "oracao": "Pai, dá-me discernimento para lidar com pessoas difíceis. Ensina-me a ser firme sem ser duro, e a amar sem ser ingênuo, refletindo a sabedoria e a graça de Jesus.",
+        "introducao": "Os irmãos que venderam José chegam ao Egito em busca de alimento, sem reconhecê-lo. José não se vinga, mas também não finge que nada aconteceu: ele conduz testes sábios para verificar se houve arrependimento real no coração deles.",
+        "comentario": {
+          "soberania": "A providência de Deus não trabalha apenas na vida da vítima; ela também alcança a consciência dos culpados. A crise da fome levou os irmãos de José a confrontarem um pecado escondido há mais de vinte anos. Deus é paciente, mas sempre traz a verdade à luz para curar.",
+          "coracao": "Muitos confundem bondade cristã com ingenuidade ou falta de limites. José mostra que um homem piedoso pode ter o coração quebrantado — ele chora em segredo várias vezes — e, ao mesmo tempo, manter firmeza e discernimento para avaliar frutos de caráter antes de restaurar a confiança.",
+          "cristo": "No clímax do capítulo 44, Judá — o mesmo que havia sugerido vender José — se oferece para ficar como escravo no lugar do irmão mais novo, Benjamim. Ali vemos a transformação pela graça e uma sombra do sacrifício de Jesus, o Leão da tribo de Judá, que se ofereceu em nosso lugar.",
+          "pratica": "Nas amizades, nos negócios e na busca por uma futura esposa, observe os frutos consistentes de caráter, não apenas palavras bonitas. Perdoar é uma ordem imediata do Evangelho; reconstruir confiança exige sabedoria e tempo."
+        },
+        "perguntas": [
+          "Em quais relações hoje preciso aprender a equilibrar melhor graça e limites saudáveis?",
+          "Existe alguma ferida antiga que me faz agir com dureza desnecessária ou com desconfiança excessiva?",
+          "Como o discernimento bíblico pode guiar minhas escolhas de parcerias e relacionamentos este ano?"
+        ],
+        "acaoPratica": "Antes de tomar uma decisão ou responder a uma situação delicada hoje, pause por 5 minutos, ore pedindo discernimento e responda com firmeza mansa — sem impulso emocional."
+      },
+      {
+        "dia": 8,
+        "semana": 2,
+        "parte": "José",
+        "titulo": "A lente da providência: enxergando Deus acima das feridas",
+        "referencia": "Gênesis 45:1-28",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.45.ARA",
+        "oracao": "Senhor, cura qualquer raiz de amargura em mim. Ajuda-me a olhar para a minha história pela lente da Tua providência, e não pela lente do rancor.",
+        "introducao": "Diante do arrependimento genuíno dos irmãos, José não se contém mais, chora alto e se revela: 'Eu sou José'. Em vez de acusá-los, ele interpreta toda a tragédia da sua juventude a partir do propósito maior de Deus: 'Não fostes vós que me enviastes para cá, e sim Deus'.",
+        "comentario": {
+          "soberania": "Essa é uma das declarações mais poderosas sobre a soberania divina em toda a Escritura. José não apaga a culpa moral dos irmãos, mas enxerga a mão soberana de Deus acima da mão deles. Quando você entende que Deus é maior do que quem te feriu, o veneno da amargura perde o poder sobre a sua alma.",
+          "coracao": "Guardar rancor parece dar uma sensação de controle, mas na verdade transforma você em prisioneiro de quem te machucou. O perdão de José não nasce de minimizar a dor, mas de uma visão tão grande da graça de Deus que a vingança se torna pequena demais.",
+          "cristo": "Os irmãos tremeram de medo quando descobriram quem José era, esperando condenação — mas receberam abraço, perdão e provisão. Assim faz Jesus conosco: merecíamos juízo por nossos pecados, mas na cruz Ele nos chama para perto e nos recebe como irmãos.",
+          "pratica": "Um homem cristão maduro não carrega mágoas como troféu. Se você quer construir uma casa saudável e liderar bem pessoas no futuro, precisa aprender hoje a liberar perdão real e seguir leve."
+        },
+        "perguntas": [
+          "Existe alguém na minha história a quem ainda resisto perdoar de coração?",
+          "Como a verdade de que Deus governa até os capítulos dolorosos da minha vida muda a forma como conto a minha história?",
+          "O que impede você hoje de entregar definitivamente uma injustiça passada nas mãos do Juiz justo?"
+        ],
+        "acaoPratica": "Ore especificamente hoje abençoando o nome de alguém que te decepcionou ou te feriu no passado, entregando essa conta definitivamente a Deus."
+      },
+      {
+        "dia": 9,
+        "semana": 2,
+        "parte": "José",
+        "titulo": "Gestão, provisão e legado: o homem que cuida dos seus",
+        "referencia": "Gênesis 47:1-49:33",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.47.ARA",
+        "oracao": "Deus provedor, ensina-me a administrar com sabedoria o tempo, os talentos e os recursos que me confias. Forma em mim a postura de um homem que cuida, protege e honra a sua família.",
+        "introducao": "José instala seu pai Jacó e toda a sua família na melhor terra do Egito (Gósen), garante o sustento deles durante a crise severa e administra o país com fidelidade. Mesmo no auge do sucesso, ele não tem vergonha das suas raízes nem abandona quem ama.",
+        "comentario": {
+          "soberania": "Deus prosperou José não para que ele vivesse no luxo egoísta, mas para que fosse canal de preservação para toda a sua família e para as nações. Na economia do Reino, bênção financeira e profissional sempre vem acompanhada de responsabilidade de serviço.",
+          "coracao": "Para o homem que deseja ser bem-sucedido no trabalho sem negociar princípios, José é um espelho claro: sucesso bíblico não é acumular para impressionar os outros, mas construir estrutura para honrar a Deus, sustentar a casa e ser generoso em tempos de crise.",
+          "cristo": "No capítulo 49, Jacó profetiza sobre o cetro que não se apartará de Judá até que venha Aquele a quem pertence o direito — apontando para o reinado eterno de Cristo. Todo legado humano só tem valor duradouro quando está conectado ao Reino de Jesus.",
+          "pratica": "Preparar-se para casar não é apenas orar pela esposa certa; é também desenvolver responsabilidade financeira, cuidado com a própria família hoje e disciplina para liderar uma casa com paz e segurança."
+        },
+        "perguntas": [
+          "Como tenho administrado o meu dinheiro, o meu tempo e a minha energia hoje — com foco em consumo imediato ou em construir estabilidade e generosidade?",
+          "Tenho honrado e cuidado da minha família atual com o mesmo zelo que espero ter pela futura família que vou formar?",
+          "Qual legado espiritual e prático quero deixar através do meu trabalho?"
+        ],
+        "acaoPratica": "Faça uma revisão rápida de 10 minutos das suas finanças ou metas do mês e dê um passo concreto de cuidado ou honra com alguém da sua família hoje."
+      },
+      {
+        "dia": 10,
+        "semana": 2,
+        "parte": "José",
+        "titulo": "O bem que Deus tece a partir do mal",
+        "referencia": "Gênesis 50:15-26",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/GEN.50.ARA",
+        "oracao": "Senhor soberano, eu descanso na promessa de que Tu transformas em bem até aquilo que foi planejado para o meu mal. Firma minha esperança não neste mundo, mas na Tua promessa eterna.",
+        "introducao": "Após a morte de Jacó, os irmãos temem que José finalmente se vingue. José chora e entrega o versículo-chave de toda a narrativa: 'Vós, na verdade, intentastes o mal contra mim; porém Deus o tornou em bem'. E, ao morrer, pede que seus ossos sejam levados para a Terra Prometida.",
+        "comentario": {
+          "soberania": "Gênesis 50:20 é o 'Romanos 8:28' do Antigo Testamento. Ele nos ensina a doutrina da concorrência divina: o mal continua sendo mal, mas Deus é tão soberano que usa até o mal dos homens como matéria-prima para cumprir o Seu bem eterno.",
+          "coracao": "Repare na pergunta humilde de José: 'Acaso estou eu em lugar de Deus?'. Ele se recusa a ocupar o trono de juiz. Grande parte da nossa ansiedade nasce exatamente de tentarmos ocupar o lugar de Deus — querendo controlar resultados, prazos e o coração das outras pessoas.",
+          "cristo": "A cruz de Cristo é o cumprimento supremo de Gênesis 50:20. O maior mal já cometido na história humana — a condenação do Filho inocente de Deus — foi soberanamente tornado por Deus no maior bem de todos os tempos: a nossa salvação eterna.",
+          "pratica": "Encerrar a jornada de José é escolher viver com os olhos na eternidade. Mesmo sendo governador do Egito, José sabia que o Egito não era sua casa final. Trabalhe duro aqui, mas nunca deixe o sucesso terreno virar o seu deus."
+        },
+        "perguntas": [
+          "Em qual área da minha vida tenho tentado 'ficar no lugar de Deus', querendo controlar o que só pertence a Ele?",
+          "Olhando para trás, qual situação difícil do meu passado hoje já consigo ver que Deus usou para o meu bem?",
+          "Qual é a principal lição da vida de José que quero levar comigo para os próximos meses?"
+        ],
+        "acaoPratica": "Escreva um parágrafo curto resumindo o que aprendeu nessas duas semanas com José e releia Gênesis 50:20 em voz alta como oração de encerramento desta etapa."
+      },
+      {
+        "dia": 11,
+        "semana": 3,
+        "parte": "Jó",
+        "titulo": "A motivação da fé: temer a Deus por quem Ele é",
+        "referencia": "Jó 1:1-2:13",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.1.ARA",
+        "oracao": "Senhor, sonda o meu coração. Purifica a minha fé de todo interesse egoísta, para que eu Te ame e Te adore não apenas pelas bênçãos que dás, mas por quem Tu és.",
+        "introducao": "Jó é apresentado como homem íntegro, temente a Deus e próspero. Nos bastidores celestiais, porém, uma pergunta cortante é lançada por Satanás: 'Porventura Jó teme a Deus debalde?'. Começa então a tempestade que tira bens, filhos e saúde — mas não arranca a fé de Jó.",
+        "comentario": {
+          "soberania": "Observe o limite absoluto do mal nos capítulos 1 e 2: Satanás não consegue tocar em um único fio de cabelo de Jó sem permissão explícita de Deus. Como dizia Lutero, 'o diabo é o diabo de Deus' — ele está na coleira da soberania divina. Nenhuma provação chega à sua vida fora do controle do Pai.",
+          "coracao": "A acusação do inimigo expõe a raiz de toda religiosidade falsa: será que só servimos a Deus porque Ele está abençoando nossos projetos, nossa saúde e nossos planos? Quando tudo é tirado e ainda dizemos 'bendito seja o nome do Senhor', provamos que Deus é o nosso tesouro, e não apenas um meio para conseguir coisas.",
+          "cristo": "Jó perdeu tudo sem ter cometido crime que justificasse aquela dor, permanecendo fiel ao Pai. Ele aponta para Jesus, o único Justo perfeito, que abriu mão da glória celestial e sofreu na cruz para nos amar sem interesse algum.",
+          "pratica": "Adoração verdadeira não depende de clima emocional nem de mês financeiramente fácil. Um homem cristão decide honrar a Deus na segunda-feira difícil com a mesma convicção do domingo de manhã."
+        },
+        "perguntas": [
+          "Se Deus removesse hoje uma conquista ou estabilidade que eu valorizo muito, minha fé permaneceria firme?",
+          "Onde tenho tratado Deus mais como um 'fornecedor de sucesso' do que como Senhor digno de adoração?",
+          "Como a certeza de que o mal tem limite sob a mão de Deus traz paz ao meu coração hoje?"
+        ],
+        "acaoPratica": "Faça uma oração de 3 minutos hoje dedicada exclusivamente a adorar a Deus pelos atributos dEle (santidade, fidelidade, soberania), sem pedir absolutamente nada."
+      },
+      {
+        "dia": 12,
+        "semana": 3,
+        "parte": "Jó",
+        "titulo": "Lamento honesto: levando a dor para perto de Deus",
+        "referencia": "Jó 3:1-7:21",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.3.ARA",
+        "oracao": "Pai, obrigado porque não preciso fingir força diante de Ti. Recebe minhas dúvidas, meu cansaço e minhas lágrimas, e sustenta a minha fé enquanto atravesso o vale.",
+        "introducao": "Depois de sete dias em silêncio no pó, Jó abre a boca e lamenta profundamente o dia em que nasceu. Ele não amaldiçoa a Deus — como sua esposa havia sugerido —, mas derrama uma dor crua, honesta e sem máscaras diante do Criador.",
+        "comentario": {
+          "soberania": "A Bíblia tem espaço para o lamento. Fé reformada não é estoicismo frio nem positividade tóxica que finge que a dor não dói. Jó sabe que Deus é soberano — e é exatamente por isso que ele leva suas perguntas difíceis diretamente ao trono, em vez de dar as costas para Deus.",
+          "coracao": "Muitos homens cristãos reprimem a dor por acharem que vulnerabilidade é fraqueza, e acabam ficando secos por dentro ou buscando válvulas de escape pecaminosas. A diferença entre murmuração e lamento bíblico é a direção: a murmuração fala *sobre* Deus com revolta; o lamento fala *com* Deus em dependência.",
+          "cristo": "No Getsêmani, Jesus disse com total honestidade: 'A minha alma está profundamente triste até à morte'. Ele conhece o peso da angústia humana por dentro. Você tem um Sumo Sacerdote que se compadece das suas fraquezas.",
+          "pratica": "Não esconda suas batalhas emocionais atrás de um sorriso automático. Seja honesto com Deus na oração e cultive ao menos uma amizade masculina cristã madura com quem você possa abrir o coração sem máscaras."
+        },
+        "perguntas": [
+          "Quando estou sobrecarregado, costumo levar minha dor a Deus em oração sincera ou me isolo e busco distrações?",
+          "Qual peso emocional tenho carregado em silêncio nos últimos dias que precisa ser colocado diante de Deus hoje?",
+          "Como saber que Jesus também chorou e se angustiou muda minha visão sobre força masculina?"
+        ],
+        "acaoPratica": "Escreva no seu caderno uma oração totalmente honesta sobre a batalha que mais tem pesado em você hoje — sem frases prontas, falando com Deus como filho."
+      },
+      {
+        "dia": 13,
+        "semana": 3,
+        "parte": "Jó",
+        "titulo": "Contra a teologia rasa: quando o sofrimento não é castigo",
+        "referencia": "Jó 8:1-14:22",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.8.ARA",
+        "oracao": "Senhor, livra-me de julgamentos apressados sobre a vida dos outros e sobre a minha própria dor. Dá-me uma teologia bíblica profunda que resista aos dias maus.",
+        "introducao": "Os amigos de Jó (Elifaz, Bildade e Zofar) começam a falar com uma lógica rígida: 'Se você está sofrendo, é porque existe algum pecado secreto na sua vida'. Jó rejeita essa fórmula rasa e clama por um árbitro que possa colocar a mão entre ele e Deus (Jó 9:33).",
+        "comentario": {
+          "soberania": "A 'teologia da retribuição mecânica' — a ideia de que quem obedece sempre prospera e quem sofre sempre está em pecado — é desmascarada no livro de Jó. Deus governa o mundo com sabedoria infinitamente mais profunda do que uma máquina de causa e efeito imediata.",
+          "coracao": "Quando enfrentamos provações, o inimigo ama sussurrar a mesma mentira dos amigos de Jó: 'Deus está contra você'. Sem uma boa teologia, o sofrimento destrói nossa paz com falsa culpa. Precisamos saber distinguir entre a convicção amorosa do Espírito Santo (que aponta um pecado específico para arrependimento) e a acusação vaga que só traz desespero.",
+          "cristo": "Em Jó 9:33, Jó suspira: 'Não há entre nós árbitro que ponha a mão sobre nós ambos'. O Novo Testamento responde a esse grito com clareza gloriosa: há um só Mediador entre Deus e os homens, Cristo Jesus, plenamente Deus e plenamente homem.",
+          "pratica": "Cuidado ao aconselhar quem está sofrendo: às vezes, presença fiel e escuta valem mais do que discursos cheios de respostas prontas. E, nas suas próprias lutas, firme-se nas Escrituras e não na opinião rasa de quem olha de fora."
+        },
+        "perguntas": [
+          "Já caí na armadilha de achar que Deus me abandonou ou está me punindo apenas porque uma fase difícil se prolongou?",
+          "Como tenho tratado pessoas próximas que estão passando por crises — com empatia ou com soluções rápidas demais?",
+          "Que consolo me traz saber que Cristo é o Mediador que Jó tanto desejava ter?"
+        ],
+        "acaoPratica": "Revise um pensamento de falsa culpa ou acusação que tem rondado sua mente esta semana e confronte-o escrevendo uma promessa clara do Evangelho (como Romanos 8:1)."
+      },
+      {
+        "dia": 14,
+        "semana": 3,
+        "parte": "Jó",
+        "titulo": "Esperança no Redentor: certeza no meio do silêncio",
+        "referencia": "Jó 15:1-19:29",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.19.ARA",
+        "oracao": "Senhor, mesmo quando meus olhos não veem saída imediata, firma minha alma na certeza viva de que o meu Redentor vive e tem a última palavra sobre a minha história.",
+        "introducao": "Os amigos endurecem ainda mais as acusações, e Jó sente o abandono dos parentes e conhecidos. No fundo desse isolamento, porém, rompe uma das confissões de fé mais luminosas da Bíblia: 'Porque eu sei que o meu Redentor vive' (Jó 19:25).",
+        "comentario": {
+          "soberania": "A fé bíblica não exige entender todos os 'porquês' para confiar no 'Quem'. Jó ainda não tinha explicação para a sua dor, mas se agarrou à certeza inabalável de que a morte e a injustiça não teriam a palavra final.",
+          "coracao": "Quando perdemos o apoio das pessoas ao nosso redor, descobrimos onde nossa âncora está realmente presa. Se nossa esperança depende de circunstâncias favoráveis, qualquer vento forte nos arrasta; se está ancorada no Redentor vivo, continuamos de pé mesmo sob tempestade.",
+          "cristo": "A palavra 'Redentor' (Goel) no Antigo Testamento descrevia o parente próximo que pagava o preço para resgatar alguém da ruína. Jó profetizou sem saber todos os detalhes aquilo que contemplamos hoje com clareza: Jesus ressuscitou, está vivo e um dia O veremos face a face.",
+          "pratica": "Nos dias de desânimo, pregue o Evangelho para si mesmo em vez de apenas ouvir os seus sentimentos. Lembre sua alma de que sua vida atual é apenas o prólogo; a eternidade com Cristo já está garantida."
+        },
+        "perguntas": [
+          "Onde tenho colocado minha principal fonte de segurança quando os planos não saem como eu esperava?",
+          "De que forma a certeza da ressurreição de Cristo pode mudar o meu ânimo diante das lutas de hoje?",
+          "Qual verdade sobre Jesus eu preciso lembrar conscientemente nos meus momentos de maior silêncio?"
+        ],
+        "acaoPratica": "Memorize Jó 19:25 hoje e repita esse versículo conscientemente sempre que bater ansiedade ou desânimo ao longo do dia."
+      },
+      {
+        "dia": 15,
+        "semana": 3,
+        "parte": "Jó",
+        "titulo": "Integridade sob pressão: consciência limpa quando o céu silencia",
+        "referencia": "Jó 20:1-27:23",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.23.ARA",
+        "oracao": "Deus santo, mantém firme a minha integridade mesmo quando parecer que fazer o certo não compensa. Refina-me como ouro e guarda a minha consciência limpa diante de Ti.",
+        "introducao": "Pressionado a confessar pecados que não cometeu só para encerrar o debate, Jó se recusa a mentir. Em meio à escuridão, ele declara com firmeza: 'Mas Ele sabe o meu caminho; se Ele me provasse, sairia eu como o ouro' (Jó 23:10) e 'À minha justiça me apegarei e não a largarei' (Jó 27:6).",
+        "comentario": {
+          "soberania": "Jó olha para frente, para trás, para a esquerda e para a direita e não consegue enxergar Deus (Jó 23:8-9) — mas não conclui que Deus o abandonou. Ele se consola dizendo: 'Ele sabe o meu caminho'. Você não precisa enxergar o mapa inteiro quando o Guia conhece cada passo.",
+          "coracao": "O fogo da provação não cria impurezas no ouro; ele apenas faz subir à superfície o que já estava escondido para ser removido. A integridade masculina é testada quando ninguém está olhando e quando atalhos desonestos parecem a saída mais rápida.",
+          "cristo": "Jó defendeu sua integridade relativa diante dos homens, mas só Cristo possui justiça absoluta diante de Deus. É a justiça perfeita de Jesus creditada a nós pela fé que nos dá paz de consciência e força para viver com retidão.",
+          "pratica": "No mercado de trabalho, na criação de conteúdo ou nos negócios, a pressão para exagerar resultados ou cortar caminhos é constante. Decida hoje manter a consciência limpa — ela vale mais do que qualquer contrato rápido."
+        },
+        "perguntas": [
+          "Em qual área do meu trabalho ou vida pessoal já senti pressão para flexibilizar meus valores em busca de um resultado mais rápido?",
+          "Como reajo quando oro e sinto que o céu está em silêncio: continuo firme na obediência ou esfrio na disciplina?",
+          "O que Deus está removendo de mim nesta 'fornalha' para que eu saia mais parecido com Cristo?"
+        ],
+        "acaoPratica": "Revise sua comunicação e entregas profissionais de hoje garantindo 100% de transparência, honestidade e zero exageros para impressionar ninguém."
+      },
+      {
+        "dia": 16,
+        "semana": 4,
+        "parte": "Jó",
+        "titulo": "Onde está a verdadeira sabedoria: dons submetidos ao temor do Senhor",
+        "referencia": "Jó 28:1-28",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.28.ARA",
+        "oracao": "Senhor, obrigado por cada talento, criatividade e capacidade técnica que me deste. Ensina-me a submeter minha inteligência ao temor do Teu nome, pois só em Ti está a verdadeira sabedoria.",
+        "introducao": "Em uma pausa poética brilhante no meio do livro, Jó descreve a genialidade humana: o homem escava montanhas, domina tecnologias e encontra tesouros escondidos — mas com toda a sua técnica não consegue fabricar a verdadeira sabedoria. O capítulo termina com a resposta: 'Eis que o temor do Senhor é a sabedoria'.",
+        "comentario": {
+          "soberania": "Toda criatividade, música, arte, design e tecnologia existem porque o ser humano reflete a imagem de um Deus Criador. Porém, a soberania sobre o sentido da vida pertence exclusivamente a Ele. Sem Deus, o conhecimento multiplica ferramentas, mas não dá direção à alma.",
+          "coracao": "Para um homem multifacetado e cheio de habilidades, o perigo silencioso é a autossuficiência — achar que inteligência, técnica e ferramentas modernas bastam para resolver tudo. Temer ao Senhor é viver diante da face de Deus (*Coram Deo*), reconhecendo que técnica sem caráter é vazia.",
+          "cristo": "O apóstolo Paulo declara que em Cristo estão escondidos todos os tesouros da sabedoria e do conhecimento (Colossenses 2:3). A sabedoria que Jó procurava nas profundezas da terra veio habitar entre nós na pessoa de Jesus.",
+          "pratica": "Continue estudando, aperfeiçoando seus instrumentos, sua fotografia, seus vídeos e seu domínio de novas tecnologias — mas use tudo isso de joelhos dobrados diante de Deus, com humildade e propósito claro."
+        },
+        "perguntas": [
+          "Tenho confiado mais na minha capacidade técnica e criativa do que na direção de Deus ao tomar decisões?",
+          "Como posso usar meus talentos hoje não apenas para crescer profissionalmente, mas para refletir beleza, verdade e serviço ao próximo?",
+          "O que significa na prática 'temer ao Senhor' dentro da minha rotina de trabalho?"
+        ],
+        "acaoPratica": "Antes de abrir o computador, pegar um instrumento ou iniciar seu principal projeto hoje, faça uma oração de 1 minuto dedicando explicitamente aquele dom ao serviço de Deus e das pessoas."
+      },
+      {
+        "dia": 17,
+        "semana": 4,
+        "parte": "Jó",
+        "titulo": "O retrato do homem íntegro: aliança com os olhos e justiça no trabalho",
+        "referencia": "Jó 29:1-31:40",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.31.ARA",
+        "oracao": "Pai, forma em mim a estatura moral de um verdadeiro homem de Deus: puro nos olhos, justo no trabalho, generoso com quem precisa e livre da idolatria do dinheiro.",
+        "introducao": "No capítulo 31, Jó apresenta o código moral que guiava sua vida privada e pública: ele fez aliança com os próprios olhos para guardar a pureza, tratava com justiça quem trabalhava com ele, cuidava dos vulneráveis e não colocava sua confiança no ouro.",
+        "comentario": {
+          "soberania": "Jó vivia assim por uma razão clara: 'Não vê Ele os meus caminhos e não conta todos os meus passos?' (Jó 31:4). A consciência da onisciência de Deus não gera paranoia no cristão, mas integridade — você é o mesmo homem no quarto fechado e em público.",
+          "coracao": "Jó 31 é um raio-X completo dos três grandes testes da masculinidade: sexo (aliança com os olhos), dinheiro (não chamar o ouro de 'minha confiança') e poder (tratar com dignidade quem depende de você). Se você vence nessas três áreas pela graça, constrói uma vida sólida sobre a rocha.",
+          "cristo": "Quando olhamos para o padrão altíssimo de Jó 31, percebemos onde falhamos — e isso nos leva direto aos braços de Jesus. Ele cumpriu perfeitamente cada linha desse padrão por nós e derramou o Seu Espírito para transformar os nossos desejos de dentro para fora.",
+          "pratica": "Homens que se preparam para um casamento saudável e sucesso ético precisam treinar esses três pilares agora: guardar os olhos com seriedade, tratar clientes e parceiros com justiça absoluta e manter o dinheiro como servo, nunca como senhor."
+        },
+        "perguntas": [
+          "Dos três testes de Jó 31 (pureza dos olhos, relação com o dinheiro e justiça no trato com as pessoas), qual exige mais vigilância minha hoje?",
+          "Como a 'aliança com os olhos' de Jó 31:1 se aplica ao meu uso diário de redes sociais e telas?",
+          "O que precisa mudar no meu caráter hoje para que eu seja um homem digno de confiança para uma futura esposa?"
+        ],
+        "acaoPratica": "Leia Jó 31:1-6 em voz alta e escolha um compromisso concreto de vigilância para os seus olhos e mente durante os próximos 7 dias."
+      },
+      {
+        "dia": 18,
+        "semana": 4,
+        "parte": "Jó",
+        "titulo": "A disciplina do Pai: quando a aflição protege do orgulho",
+        "referencia": "Jó 32:1-37:24",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.33.ARA",
+        "oracao": "Senhor, dá-me ouvidos ensináveis para receber correção sem me defender por orgulho. Usa tanto a Tua Palavra quanto as provações para me guardar do erro e me aproximar de Ti.",
+        "introducao": "Um jovem chamado Eliú, que havia permanecido em silêncio por respeito aos mais velhos, entra na conversa. Diferente dos outros amigos, ele traz uma perspectiva mais madura: Deus nem sempre usa a dor para punir um pecado passado — muitas vezes Ele usa a aflição para proteger o homem do orgulho e abrir seus ouvidos.",
+        "comentario": {
+          "soberania": "Eliú prepara o terreno para a fala de Deus, lembrando que o Criador é grande demais para ser colocado no banco dos réus. Como resumiu C. S. Lewis ecoando essa verdade bíblica: 'Deus sussurra em nossos prazeres, fala em nossa consciência, mas grita em nossas dores'.",
+          "coracao": "Mesmo homens íntegros podem escorregar para a justiça própria quando sofrem — começando a achar que Deus lhes deve explicações ou recompensas. Um coração humilde aceita ser corrigido, inclusive por pessoas mais novas ou inesperadas.",
+          "cristo": "Em Jó 33:23-24, Eliú fala de um anjo mediador que intercede pelo homem e diz: 'Livra-o de descer à cova; achei resgate'. Mais uma vez, o livro de Jó aponta para o resgate pago por Cristo na cruz em nosso favor.",
+          "pratica": "Um dos maiores sinais de maturidade de um líder é ser ensinável. Cultive o hábito de ouvir críticas construtivas no trabalho e exortações espirituais na igreja sem ficar na defensiva."
+        },
+        "perguntas": [
+          "Como costumo reagir quando alguém aponta uma falha no meu comportamento ou no meu trabalho?",
+          "Existe algum orgulho sutil em mim que as provações atuais estão ajudando a quebrar?",
+          "Tenho pessoas maduras na fé com liberdade para me corrigir quando eu estiver errando?"
+        ],
+        "acaoPratica": "Hoje, diante de qualquer crítica, correção ou imprevisto, escolha ouvir até o fim sem interromper nem se justificar imediatamente, avaliando com humildade o que pode aprender."
+      },
+      {
+        "dia": 19,
+        "semana": 4,
+        "parte": "Jó",
+        "titulo": "Deus responde do redemoinho: descansando na grandeza do Criador",
+        "referencia": "Jó 38:1-41:34",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.38.ARA",
+        "oracao": "Criador de todas as coisas, quando minha mente estiver pequena e ansiosa, amplia minha visão da Tua grandeza. Ajuda-me a descansar no fato de que Tu governas o universo inteiro com sabedoria perfeita.",
+        "introducao": "Finalmente o silêncio é quebrado: Deus fala a Jó do meio de um redemoinho. E faz algo surpreendente — Ele não entrega uma planilha explicando a aposta celestial dos capítulos 1 e 2. Em vez disso, Ele leva Jó a um passeio pela criação: oceanos, estrelas, tempestades e animais selvagens.",
+        "comentario": {
+          "soberania": "A resposta de Deus para o nosso sofrimento raramente é uma explicação detalhada; a resposta de Deus é Ele mesmo. Se Deus sustenta galáxias, controla o limite dos mares e alimenta cada criatura sem precisar da nossa consultoria, podemos confiar que Ele também sabe exatamente o que está fazendo com a nossa vida.",
+          "coracao": "Nossa ansiedade cresce na proporção em que Deus fica pequeno na nossa mente e os nossos problemas ficam gigantes. Contemplar a majestade de Deus coloca nosso ego no tamanho certo — e, paradoxalmente, nos traz um descanso profundo: o universo não depende dos nossos ombros.",
+          "cristo": "O mesmo Deus que perguntou a Jó 'Onde estavas tu quando eu lançava os fundamentos da terra?' é o Cristo que acalmou o mar com uma palavra e se humilhou até a morte de cruz. Poder infinito unido a amor infinito — é nisso que você pode descansar.",
+          "pratica": "Quando a pressão do trabalho, do futuro ou das provações apertar, tire os olhos das telas por alguns minutos e contemple a criação e a grandeza de Deus nas Escrituras. Você é criatura amada, não o sustentador do mundo."
+        },
+        "perguntas": [
+          "Qual problema hoje tem parecido maior do que Deus na minha mente?",
+          "Consigo aceitar que existem mistérios que Deus não precisa me explicar agora para que eu continue confiando nEle?",
+          "O que muda no meu nível de ansiedade quando lembro que o governo da minha vida está nas mãos do Criador?"
+        ],
+        "acaoPratica": "Separe 10 minutos hoje longe de telas (se possível ao ar livre olhando o céu) para ler Jó 38:1-18 devagar e descansar conscientemente na grandeza de Deus."
+      },
+      {
+        "dia": 20,
+        "semana": 4,
+        "parte": "Jó",
+        "titulo": "De ouvir falar a conhecer: perdão, humildade e restauração",
+        "referencia": "Jó 42:1-17",
+        "linkBiblia": "https://www.bible.com/pt/bible/1608/JOB.42.ARA",
+        "oracao": "Senhor, que minha caminhada contigo nunca fique apenas na teoria. Leva-me de ouvir falar de Ti a Te conhecer de verdade, com coração humilde, pronto a perdoar e confiante na Tua restauração.",
+        "introducao": "Jó se humilha diante da majestade de Deus e declara: 'Eu te conhecia só de ouvir, mas agora os meus olhos te veem'. E repare no momento exato em que a virada acontece: 'Mudou o Senhor a sorte de Jó, quando este orava pelos seus amigos'.",
+        "comentario": {
+          "soberania": "O maior presente que Jó recebeu no final do livro não foi o dobro de ovelhas e camelos — foi um conhecimento muito mais profundo e vivo do próprio Deus. A restauração material foi um acréscimo da graça soberana; o verdadeiro tesouro foi a intimidade forjada no fogo.",
+          "coracao": "Estudar teologia, ler bons livros e conhecer doutrina reformada é maravilhoso, mas a cabeça cheia não substitui o coração quebrantado. O objetivo de todo estudo bíblico é sair do 'ouvir falar' para um relacionamento real de temor, obediência e alegria em Deus.",
+          "cristo": "Assim como Jó intercedeu pelos amigos que haviam falado injustamente contra ele para que fossem perdoados, Jesus intercedeu na cruz pelos seus algozes e hoje vive para interceder por nós. A restauração definitiva do povo de Deus está garantida nEle.",
+          "pratica": "Você concluiu um mês inteiro caminhando com José e Jó. Agora o desafio é manter o ritmo: um homem cristão não vive de picos emocionais, mas de constância diária na Palavra, no domínio próprio, no trabalho íntegro e na confiança paciente em Deus."
+        },
+        "perguntas": [
+          "O que mudou na minha visão sobre Deus e sobre as minhas próprias provações ao longo destes 20 dias?",
+          "Em qual área da minha vida Deus está me chamando para sair apenas da teoria e viver uma obediência prática?",
+          "Qual será o próximo livro bíblico ou passo prático para manter essa constância no próximo mês?"
+        ],
+        "acaoPratica": "Faça uma oração de gratidão por esses 20 dias, ore por alguém que tenha te criticado ou magoado recentemente e já defina hoje qual livro da Bíblia você vai estudar no próximo mês (como Tiago, Provérbios ou a Carta a Tito)."
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO E PERSISTÊNCIA (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = "jornada_biblica_jose_jo_v1";
+
+    const DEFAULT_STATE = {
+      theme: "dark",
+      fontSize: "md",
+      filter: "all",
+      days: {}
+    };
+
+    let appState = loadState();
+    let currentDayId = null;
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredCloneSafe(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          theme: parsed.theme === "light" ? "light" : "dark",
+          fontSize: ["sm", "md", "lg"].includes(parsed.fontSize) ? parsed.fontSize : "md",
+          filter: ["all", "José", "Jó"].includes(parsed.filter) ? parsed.filter : "all",
+          days: parsed.days && typeof parsed.days === "object" ? parsed.days : {}
+        };
+      } catch (err) {
+        console.warn("Não foi possível carregar dados salvos:", err);
+        return structuredCloneSafe(DEFAULT_STATE);
+      }
+    }
+
+    function structuredCloneSafe(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn("Erro ao salvar no localStorage:", err);
+      }
+    }
+
+    function getDayProgress(dia) {
+      const entry = appState.days[String(dia)];
+      const checks = Array.isArray(entry?.checks) && entry.checks.length === 5
+        ? entry.checks.map(Boolean)
+        : [false, false, false, false, false];
+      const notes = Array.isArray(entry?.notes) && entry.notes.length === 3
+        ? entry.notes.map((n) => (typeof n === "string" ? n : ""))
+        : ["", "", ""];
+      return { checks, notes, updatedAt: entry?.updatedAt || null };
+    }
+
+    function setDayCheck(dia, index, checked) {
+      const current = getDayProgress(dia);
+      current.checks[index] = Boolean(checked);
+      current.updatedAt = new Date().toISOString();
+      appState.days[String(dia)] = current;
+      saveState();
+    }
+
+    function setDayNote(dia, index, value) {
+      const current = getDayProgress(dia);
+      current.notes[index] = value;
+      current.updatedAt = new Date().toISOString();
+      appState.days[String(dia)] = current;
+      saveState();
+    }
+
+    function getDayStatus(dia) {
+      const { checks, notes } = getDayProgress(dia);
+      const checkedCount = checks.filter(Boolean).length;
+      const hasNotes = notes.some((n) => n.trim().length > 0);
+      if (checkedCount === 5) return { code: "done", label: "Concluído", checkedCount, hasNotes };
+      if (checkedCount > 0 || hasNotes) return { code: "progress", label: "Em andamento", checkedCount, hasNotes };
+      return { code: "pending", label: "Pendente", checkedCount, hasNotes };
+    }
+
+    function getGlobalStats() {
+      let completedDays = 0;
+      let totalNotesWritten = 0;
+      let nextPendingDay = null;
+
+      for (const item of STUDY_PLAN) {
+        const status = getDayStatus(item.dia);
+        const { notes } = getDayProgress(item.dia);
+        if (status.code === "done") {
+          completedDays += 1;
+        } else if (nextPendingDay === null) {
+          nextPendingDay = item.dia;
+        }
+        totalNotesWritten += notes.filter((n) => n.trim().length > 0).length;
+      }
+
+      const totalDays = STUDY_PLAN.length;
+      const percent = totalDays > 0 ? Math.round((completedDays / totalDays) * 100) : 0;
+      return { completedDays, totalDays, percent, totalNotesWritten, nextPendingDay };
+    }
+
+    // =========================================================================
+    // UTILITÁRIOS DE FORMATAÇÃO E UI
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatProse(text) {
+      return escapeHtml(text).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    }
+
+    function padDay(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", appState.theme);
+      const icon = document.getElementById("themeIcon");
+      if (appState.theme === "dark") {
+        icon.innerHTML = `
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        `;
+      } else {
+        icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+      }
+    }
+
+    function applyFontSize() {
+      const sizes = { sm: "0.98rem", md: "1.08rem", lg: "1.2rem" };
+      document.documentElement.style.setProperty("--reading-size", sizes[appState.fontSize] || sizes.md);
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO: PAINEL MENSAL (DASHBOARD)
+    // =========================================================================
+    function renderDashboard() {
+      currentDayId = null;
+      const dashboardEl = document.getElementById("dashboardView");
+      const studyEl = document.getElementById("studyView");
+
+      studyEl.classList.add("hidden");
+      dashboardEl.classList.remove("hidden");
+
+      const stats = getGlobalStats();
+      const continueDay = stats.nextPendingDay || 1;
+      const ctaLabel = stats.completedDays === 0
+        ? "Iniciar pelo Dia 01"
+        : stats.completedDays === stats.totalDays
+          ? "Revisar Dia 20"
+          : `Continuar — Dia ${padDay(continueDay)}`;
+
+      const filteredWeeks = WEEKS_META.filter((w) => {
+        if (appState.filter === "all") return true;
+        return w.parte === appState.filter;
+      });
+
+      const weeksHtml = filteredWeeks.map((week) => {
+        const weekDays = STUDY_PLAN.filter((d) => d.semana === week.semana);
+        const weekDone = weekDays.filter((d) => getDayStatus(d.dia).code === "done").length;
+
+        const cardsHtml = weekDays.map((day) => {
+          const st = getDayStatus(day.dia);
+          const badgeText = st.code === "progress"
+            ? `${st.label} (${st.checkedCount}/5)`
+            : st.label;
+
+          const dotsHtml = [0, 1, 2, 3, 4].map((idx) => {
+            const filled = getDayProgress(day.dia).checks[idx] ? "filled" : "";
+            return `<span class="day-dot ${filled}"></span>`;
+          }).join("");
+
+          const statusIcon = st.code === "done"
+            ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+            : st.code === "progress"
+              ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`
+              : ``;
+
+          return `
+            <button type="button" class="day-card status-${st.code} anim-fade-up" style="animation-delay:${Math.min(day.dia * 22, 260)}ms" data-open-day="${day.dia}">
+              <div>
+                <div class="day-card-top">
+                  <span class="day-number">Dia ${padDay(day.dia)}</span>
+                  <span class="status-badge ${st.code}">${statusIcon}${badgeText}</span>
+                </div>
+                <h3 class="day-card-title">${escapeHtml(day.titulo)}</h3>
+              </div>
+              <div class="day-card-footer">
+                <span class="day-ref" title="${escapeHtml(day.referencia)}">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.75">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  </svg>
+                  <span>${escapeHtml(day.referencia)}</span>
+                </span>
+                <span class="day-dots" aria-label="${st.checkedCount} de 5 etapas marcadas">${dotsHtml}</span>
+              </div>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <section class="week-section">
+            <div class="week-header">
+              <div class="week-title-wrap">
+                <div class="week-sticker-badge" aria-hidden="true">
+                  <img src="${week.sticker}" alt="" class="${week.ink ? "ink-art" : ""}" />
+                </div>
+                <div>
+                  <div class="week-kicker">Semana ${week.semana} &middot; ${escapeHtml(week.referencia)}</div>
+                  <h2 class="week-title">${escapeHtml(week.titulo)}</h2>
+                </div>
+              </div>
+              <div class="week-meta">${weekDone} de ${weekDays.length} concluídos</div>
+            </div>
+            <div class="days-grid">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      dashboardEl.innerHTML = `
+        <div class="hero">
+          <img src="./assets/coroa-arco.png" alt="" class="hero-crown-decor" aria-hidden="true" />
+          <img src="./assets/sticker-goodnews.png" alt="" class="hero-floating-sticker ink-art" aria-hidden="true" />
+
+          <div class="hero-eyebrow">Plano Mensal &middot; 20 Dias de Estudo</div>
+          <h1>Jornada de Estudo Bíblico:<br/>José &amp; Jó</h1>
+          <p class="hero-desc">
+            Um caderno pessoal para caminhar pelas Escrituras com sobriedade teológica, coração examinado e obediência prática na rotina diária.
+          </p>
+
+          <div class="hero-vignette-wrap">
+            <img src="./assets/biblia-cafe.png" alt="Bíblia aberta, café e óculos de leitura" class="hero-biblia-cafe" />
+          </div>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn-primary" id="continueStudyBtn">
+              <span>${ctaLabel}</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="stats-trio">
+            <div class="stat-card">
+              <div>
+                <div class="stat-value">${stats.completedDays}<span style="font-size:1.25rem;color:var(--text-muted)">/${stats.totalDays}</span></div>
+                <div class="stat-label">Dias concluídos na jornada mensal</div>
+              </div>
+            </div>
+
+            <div class="stat-card featured">
+              <div>
+                <div class="stat-value">${stats.percent}%</div>
+                <div class="stat-label">${stats.completedDays} de ${stats.totalDays} dias concluídos — ${stats.percent}%</div>
+              </div>
+              <div class="progress-track" aria-label="Progresso geral do plano">
+                <div class="progress-fill" style="width: ${stats.percent}%"></div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div>
+                <div class="stat-value">${stats.totalNotesWritten}</div>
+                <div class="stat-label">Reflexões registradas no seu caderno pessoal</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" role="tablist" aria-label="Filtrar por livro">
+            <button type="button" class="filter-pill ${appState.filter === "all" ? "active" : ""}" data-filter="all">Todos (20)</button>
+            <button type="button" class="filter-pill ${appState.filter === "José" ? "active" : ""}" data-filter="José">José (10)</button>
+            <button type="button" class="filter-pill ${appState.filter === "Jó" ? "active" : ""}" data-filter="Jó">Jó (10)</button>
+          </div>
+          <div class="progress-summary-text">
+            ${stats.completedDays} de ${stats.totalDays} dias concluídos &mdash; ${stats.percent}%
+          </div>
+        </div>
+
+        ${weeksHtml}
+
+        <footer class="goodnews-banner">
+          <div class="goodnews-copy">
+            <h3>Boas Novas em cada passo da jornada</h3>
+            <p>
+              Constância diária na Palavra transforma o caráter no secreto e reflete a graça de Cristo no trabalho, nos talentos e nos relacionamentos.
+            </p>
+            <div class="goodnews-stickers-row">
+              <img src="./assets/sticker-christ-tiles.png" alt="Christ" style="height:30px;border-radius:5px" />
+              <img src="./assets/sticker-dscpls.png" alt="Disciples of all nations" class="ink-art" />
+              <img src="./assets/sticker-fingerprint-dark.png" alt="Identidade na cruz" class="ink-art" />
+            </div>
+          </div>
+          <div class="bike-stage">
+            <img src="./assets/jesus-bike.png" alt="Boas Novas em movimento" class="jesus-bike-img ink-art" id="bikeMotivationImg" title="Clique para continuar seu estudo" />
+            <div class="bike-road" aria-hidden="true"></div>
+          </div>
+        </footer>
+      `;
+
+      // Bind dashboard events
+      document.getElementById("continueStudyBtn").addEventListener("click", () => {
+        openDay(continueDay);
+      });
+
+      const bikeImg = document.getElementById("bikeMotivationImg");
+      if (bikeImg) {
+        bikeImg.addEventListener("click", () => openDay(continueDay));
+      }
+
+      dashboardEl.querySelectorAll("[data-open-day]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openDay(Number(btn.getAttribute("data-open-day")));
+        });
+      });
+
+      dashboardEl.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.filter = btn.getAttribute("data-filter");
+          saveState();
+          renderDashboard();
+        });
+      });
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO: TELA DE ESTUDO DIÁRIO
+    // =========================================================================
+    function renderStudyDay(dia) {
+      const day = STUDY_PLAN.find((d) => d.dia === dia);
+      if (!day) {
+        renderDashboard();
+        return;
+      }
+
+      currentDayId = dia;
+      const dashboardEl = document.getElementById("dashboardView");
+      const studyEl = document.getElementById("studyView");
+
+      dashboardEl.classList.add("hidden");
+      studyEl.classList.remove("hidden");
+
+      const weekMeta = WEEKS_META.find((w) => w.semana === day.semana);
+      const progress = getDayProgress(day.dia);
+      const status = getDayStatus(day.dia);
+      const dayPercent = Math.round((status.checkedCount / 5) * 100);
+
+      const prevDay = day.dia > 1 ? day.dia - 1 : null;
+      const nextDay = day.dia < STUDY_PLAN.length ? day.dia + 1 : null;
+
+      const completionBannerHtml = status.code === "done"
+        ? `
+          <div class="completion-banner" id="completionBanner">
+            <div class="completion-banner-left">
+              <img src="./assets/jesus-bike.png" alt="" class="completion-bike-mini ink-art" aria-hidden="true" />
+              <div>
+                <strong>Dia ${padDay(day.dia)} concluído!</strong>
+                <span>Todas as 5 etapas foram marcadas e este dia já consta como concluído no Painel Mensal.</span>
+              </div>
+            </div>
+            ${nextDay
+              ? `<button type="button" class="btn-primary" id="bannerNextBtn">Avançar para o Dia ${padDay(nextDay)} &rarr;</button>`
+              : `<button type="button" class="btn-primary" id="bannerFinishBtn">Ver Painel Mensal</button>`
+            }
+          </div>
+        `
+        : "";
+
+      const questionsHtml = day.perguntas.map((pergunta, idx) => `
+        <div class="question-item">
+          <label class="question-label" for="note-${day.dia}-${idx}">
+            <span class="question-num">0${idx + 1}.</span>${escapeHtml(pergunta)}
+          </label>
+          <textarea
+            id="note-${day.dia}-${idx}"
+            class="reflection-textarea"
+            data-note-idx="${idx}"
+            placeholder="Escreva sua reflexão com sinceridade diante de Deus..."
+          >${escapeHtml(progress.notes[idx] || "")}</textarea>
+        </div>
+      `).join("");
+
+      studyEl.innerHTML = `
+        <div class="study-nav">
+          <button type="button" class="btn-subtle" id="backDashboardBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+            <span>Painel Mensal</span>
+          </button>
+
+          <div class="study-nav-right">
+            <div class="reading-controls" aria-label="Tamanho da fonte de leitura">
+              <button type="button" class="font-btn ${appState.fontSize === "sm" ? "active" : ""}" data-font="sm" title="Fonte menor">A-</button>
+              <button type="button" class="font-btn ${appState.fontSize === "md" ? "active" : ""}" data-font="md" title="Fonte padrão">A</button>
+              <button type="button" class="font-btn ${appState.fontSize === "lg" ? "active" : ""}" data-font="lg" title="Fonte maior">A+</button>
+            </div>
+            <button type="button" class="btn-subtle" id="topPrevBtn" ${prevDay ? "" : "disabled style='opacity:0.4;cursor:not-allowed'"}>&larr; Anterior</button>
+            <button type="button" class="btn-subtle" id="topNextBtn" ${nextDay ? "" : "disabled style='opacity:0.4;cursor:not-allowed'"}>Próximo &rarr;</button>
+          </div>
+        </div>
+
+        <header class="study-header anim-fade-up">
+          <img src="./assets/coroa-arco.png" alt="" class="study-header-crown" aria-hidden="true" />
+          <div class="study-meta-row">
+            <span class="study-kicker">Dia ${padDay(day.dia)} &middot; Semana ${day.semana} &middot; ${escapeHtml(day.parte)}</span>
+            <span class="status-badge ${status.code}" id="dayStatusBadge">
+              ${status.code === "progress" ? `${status.label} (${status.checkedCount}/5)` : status.label}
+            </span>
+          </div>
+          <h1 class="study-title">${escapeHtml(day.titulo)}</h1>
+          <div class="study-ref-line">
+            <span>${escapeHtml(day.referencia)}</span>
+            <span style="color:var(--text-muted);font-size:0.82rem">${weekMeta ? escapeHtml(weekMeta.titulo) : ""}</span>
+          </div>
+
+          <div class="day-progress-bar-wrap">
+            <div class="day-progress-labels">
+              <span id="dayStepCountLabel">${status.checkedCount} de 5 etapas concluídas</span>
+              <span id="dayPercentLabel">${dayPercent}%</span>
+            </div>
+            <div class="progress-track" style="margin-top:0">
+              <div class="progress-fill" id="dayProgressFill" style="width:${dayPercent}%"></div>
+            </div>
+          </div>
+        </header>
+
+        <div id="completionSlot">${completionBannerHtml}</div>
+
+        <div class="steps-list">
+          <!-- ETAPA 1: ORAÇÃO INICIAL -->
+          <article class="step-card anim-fade-up ${progress.checks[0] ? "checked" : ""}" style="animation-delay:40ms" data-step-card="0">
+            <label class="step-head">
+              <input type="checkbox" class="step-checkbox" data-check-idx="0" ${progress.checks[0] ? "checked" : ""} />
+              <div class="step-title-group">
+                <span class="step-num">Etapa 01</span>
+                <h2 class="step-heading">Oração Inicial</h2>
+              </div>
+              <img src="./assets/sticker-chalice.png" alt="" class="step-sticker-mini ink-art" aria-hidden="true" />
+            </label>
+            <div class="step-body">
+              <div class="prayer-quote">${formatProse(day.oracao)}</div>
+            </div>
+          </article>
+
+          <!-- ETAPA 2: INTRODUÇÃO E CONTEXTO -->
+          <article class="step-card anim-fade-up ${progress.checks[1] ? "checked" : ""}" style="animation-delay:80ms" data-step-card="1">
+            <label class="step-head">
+              <input type="checkbox" class="step-checkbox" data-check-idx="1" ${progress.checks[1] ? "checked" : ""} />
+              <div class="step-title-group">
+                <span class="step-num">Etapa 02</span>
+                <h2 class="step-heading">Introdução e Contexto</h2>
+              </div>
+            </label>
+            <div class="step-body">
+              <p>${formatProse(day.introducao)}</p>
+            </div>
+          </article>
+
+          <!-- ETAPA 3: LEITURA BÍBLICA -->
+          <article class="step-card anim-fade-up ${progress.checks[2] ? "checked" : ""}" style="animation-delay:120ms" data-step-card="2">
+            <label class="step-head">
+              <input type="checkbox" class="step-checkbox" data-check-idx="2" ${progress.checks[2] ? "checked" : ""} />
+              <div class="step-title-group">
+                <span class="step-num">Etapa 03</span>
+                <h2 class="step-heading">Leitura Bíblica</h2>
+              </div>
+            </label>
+            <div class="step-body">
+              <div class="bible-action-box">
+                <div class="bible-left-group">
+                  <img src="./assets/sticker-goodnews.png" alt="Boas Novas" class="bible-news-sticker ink-art" />
+                  <div>
+                    <div class="bible-ref-main">${escapeHtml(day.referencia)}</div>
+                    <div class="bible-ref-sub">Almeida Revista e Atualizada (ARA) &middot; Bible.com</div>
+                  </div>
+                </div>
+                <a class="btn-primary" href="${escapeHtml(day.linkBiblia)}" target="_blank" rel="noopener noreferrer">
+                  <span>Ler capítulo no Bible.com</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ETAPA 4: COMENTÁRIO APLICADO -->
+          <article class="step-card anim-fade-up ${progress.checks[3] ? "checked" : ""}" style="animation-delay:160ms" data-step-card="3">
+            <label class="step-head">
+              <input type="checkbox" class="step-checkbox" data-check-idx="3" ${progress.checks[3] ? "checked" : ""} />
+              <div class="step-title-group">
+                <span class="step-num">Etapa 04</span>
+                <h2 class="step-heading">Comentário Aplicado ao Homem Cristão</h2>
+              </div>
+              <img src="./assets/sticker-crosses.png" alt="" class="step-sticker-mini ink-art" aria-hidden="true" />
+            </label>
+            <div class="step-body">
+              <div class="commentary-grid">
+                <div class="commentary-block">
+                  <div class="commentary-head-row">
+                    <div>
+                      <h3 class="commentary-label">Soberania na dor</h3>
+                      <p class="commentary-sub" style="margin-bottom:0">A lente da providência</p>
+                    </div>
+                    <img src="./assets/sticker-crown.png" alt="" class="commentary-sticker ink-art" aria-hidden="true" />
+                  </div>
+                  <p class="commentary-text">${formatProse(day.comentario.soberania)}</p>
+                </div>
+
+                <div class="commentary-block">
+                  <div class="commentary-head-row">
+                    <div>
+                      <h3 class="commentary-label">O coração exposto</h3>
+                      <p class="commentary-sub" style="margin-bottom:0">Ídolos e maturidade</p>
+                    </div>
+                    <img src="./assets/sticker-fingerprint-red.png" alt="" class="commentary-sticker" style="height:42px" aria-hidden="true" />
+                  </div>
+                  <p class="commentary-text">${formatProse(day.comentario.coracao)}</p>
+                </div>
+
+                <div class="commentary-block christ-block">
+                  <div class="commentary-head-row">
+                    <div>
+                      <h3 class="commentary-label">Apontando para Cristo</h3>
+                      <p class="commentary-sub" style="margin-bottom:0">Visão cristocêntrica</p>
+                    </div>
+                    <img src="./assets/sticker-christ-tiles.png" alt="Christ" class="christ-tiles-sticker" />
+                  </div>
+                  <p class="commentary-text">${formatProse(day.comentario.cristo)}</p>
+                </div>
+
+                <div class="commentary-block">
+                  <div class="commentary-head-row">
+                    <div>
+                      <h3 class="commentary-label">Na prática do homem cristão</h3>
+                      <p class="commentary-sub" style="margin-bottom:0">Domínio próprio, trabalho, talentos e relacionamentos</p>
+                    </div>
+                    <img src="./assets/sticker-dscpls.png" alt="" class="commentary-sticker ink-art" aria-hidden="true" />
+                  </div>
+                  <p class="commentary-text">${formatProse(day.comentario.pratica)}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ETAPA 5: AÇÃO PRÁTICA DO DIA -->
+          <article class="step-card anim-fade-up ${progress.checks[4] ? "checked" : ""}" style="animation-delay:200ms" data-step-card="4">
+            <label class="step-head">
+              <input type="checkbox" class="step-checkbox" data-check-idx="4" ${progress.checks[4] ? "checked" : ""} />
+              <div class="step-title-group">
+                <span class="step-num">Etapa 05</span>
+                <h2 class="step-heading">Ação Prática do Dia</h2>
+              </div>
+            </label>
+            <div class="step-body">
+              <div class="practice-callout">
+                <div class="practice-callout-inner">
+                  <img src="./assets/sticker-hands.png" alt="" class="practice-hands-img ink-art" aria-hidden="true" />
+                  <p>${formatProse(day.acaoPratica)}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- CADERNO DE REFLEXÃO -->
+        <section class="notebook-section anim-fade-up" style="animation-delay:230ms" aria-label="Meu Caderno de Reflexão">
+          <div class="notebook-header">
+            <div class="notebook-head-left">
+              <img src="./assets/biblia-cafe.png" alt="Bíblia e café" class="notebook-vignette" />
+              <div>
+                <h2 class="notebook-title">Meu Caderno de Reflexão</h2>
+                <p class="notebook-sub">Suas respostas ficam salvas automaticamente neste navegador.</p>
+              </div>
+            </div>
+            <span class="autosave-indicator" id="autosaveIndicator">Salvo automaticamente</span>
+          </div>
+          ${questionsHtml}
+        </section>
+
+        <nav class="study-bottom-nav" aria-label="Navegação entre dias">
+          <button type="button" class="btn-subtle" id="bottomPrevBtn" ${prevDay ? "" : "disabled style='opacity:0.4;cursor:not-allowed'"}>
+            &larr; ${prevDay ? `Dia ${padDay(prevDay)}` : "Início"}
+          </button>
+          <button type="button" class="btn-subtle" id="bottomHomeBtn">Painel Mensal</button>
+          <button type="button" class="btn-subtle" id="bottomNextBtn" ${nextDay ? "" : "disabled style='opacity:0.4;cursor:not-allowed'"}>
+            ${nextDay ? `Dia ${padDay(nextDay)}` : "Fim"} &rarr;
+          </button>
+        </nav>
+      `;
+
+      // Bind navigation buttons
+      document.getElementById("backDashboardBtn").addEventListener("click", goDashboard);
+      document.getElementById("bottomHomeBtn").addEventListener("click", goDashboard);
+      if (prevDay) {
+        document.getElementById("topPrevBtn").addEventListener("click", () => openDay(prevDay));
+        document.getElementById("bottomPrevBtn").addEventListener("click", () => openDay(prevDay));
+      }
+      if (nextDay) {
+        document.getElementById("topNextBtn").addEventListener("click", () => openDay(nextDay));
+        document.getElementById("bottomNextBtn").addEventListener("click", () => openDay(nextDay));
+      }
+
+      bindBannerButtons(nextDay);
+
+      // Font size buttons
+      studyEl.querySelectorAll("[data-font]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.fontSize = btn.getAttribute("data-font");
+          saveState();
+          applyFontSize();
+          studyEl.querySelectorAll("[data-font]").forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      // Checklist checkboxes
+      studyEl.querySelectorAll("[data-check-idx]").forEach((checkbox) => {
+        checkbox.addEventListener("change", (e) => {
+          const idx = Number(e.target.getAttribute("data-check-idx"));
+          const checked = e.target.checked;
+          const prevStatus = getDayStatus(day.dia).code;
+          setDayCheck(day.dia, idx, checked);
+
+          const card = studyEl.querySelector(`[data-step-card="${idx}"]`);
+          if (card) card.classList.toggle("checked", checked);
+
+          updateDayHeaderProgress(day.dia, prevStatus, nextDay);
+        });
+      });
+
+      // Textareas auto-save
+      const indicator = document.getElementById("autosaveIndicator");
+      let saveFeedbackTimer = null;
+      studyEl.querySelectorAll("[data-note-idx]").forEach((ta) => {
+        ta.addEventListener("input", (e) => {
+          const idx = Number(e.target.getAttribute("data-note-idx"));
+          setDayNote(day.dia, idx, e.target.value);
+          updateDayHeaderProgress(day.dia, getDayStatus(day.dia).code, nextDay, true);
+
+          indicator.textContent = "Salvando...";
+          indicator.classList.remove("saved");
+          clearTimeout(saveFeedbackTimer);
+          saveFeedbackTimer = setTimeout(() => {
+            indicator.textContent = "Salvo no caderno ✓";
+            indicator.classList.add("saved");
+          }, 320);
+        });
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function bindBannerButtons(nextDay) {
+      const nextBtn = document.getElementById("bannerNextBtn");
+      const finBtn = document.getElementById("bannerFinishBtn");
+      if (nextBtn && nextDay) nextBtn.addEventListener("click", () => openDay(nextDay));
+      if (finBtn) finBtn.addEventListener("click", goDashboard);
+    }
+
+    function updateDayHeaderProgress(dia, prevStatusCode, nextDay, silent = false) {
+      const st = getDayStatus(dia);
+      const pct = Math.round((st.checkedCount / 5) * 100);
+
+      const badge = document.getElementById("dayStatusBadge");
+      const countLbl = document.getElementById("dayStepCountLabel");
+      const pctLbl = document.getElementById("dayPercentLabel");
+      const fill = document.getElementById("dayProgressFill");
+      const slot = document.getElementById("completionSlot");
+
+      if (badge) {
+        badge.className = `status-badge ${st.code}`;
+        badge.textContent = st.code === "progress" ? `${st.label} (${st.checkedCount}/5)` : st.label;
+      }
+      if (countLbl) countLbl.textContent = `${st.checkedCount} de 5 etapas concluídas`;
+      if (pctLbl) pctLbl.textContent = `${pct}%`;
+      if (fill) fill.style.width = `${pct}%`;
+
+      if (slot) {
+        if (st.code === "done") {
+          slot.innerHTML = `
+            <div class="completion-banner" id="completionBanner">
+              <div class="completion-banner-left">
+                <img src="./assets/jesus-bike.png" alt="" class="completion-bike-mini ink-art" aria-hidden="true" />
+                <div>
+                  <strong>Dia ${padDay(dia)} concluído!</strong>
+                  <span>Todas as 5 etapas foram marcadas e este dia já consta como concluído no Painel Mensal.</span>
+                </div>
+              </div>
+              ${nextDay
+                ? `<button type="button" class="btn-primary" id="bannerNextBtn">Avançar para o Dia ${padDay(nextDay)} &rarr;</button>`
+                : `<button type="button" class="btn-primary" id="bannerFinishBtn">Ver Painel Mensal</button>`
+              }
+            </div>
+          `;
+          bindBannerButtons(nextDay);
+          if (!silent && prevStatusCode !== "done") {
+            showToast(`Dia ${padDay(dia)} marcado como concluído!`);
+          }
+        } else {
+          slot.innerHTML = "";
+        }
+      }
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO POR HASH
+    // =========================================================================
+    function openDay(dia) {
+      window.location.hash = `dia-${dia}`;
+    }
+
+    function goDashboard() {
+      if (window.location.hash && window.location.hash !== "#painel") {
+        window.location.hash = "painel";
+      } else {
+        renderDashboard();
+      }
+    }
+
+    function handleRoute() {
+      const hash = window.location.hash || "";
+      const match = hash.match(/^#dia-(\d+)$/);
+      if (match) {
+        const dia = Number(match[1]);
+        if (STUDY_PLAN.some((d) => d.dia === dia)) {
+          renderStudyDay(dia);
+          return;
+        }
+      }
+      renderDashboard();
+    }
+
+    // =========================================================================
+    // EXPORTAÇÃO DE BACKUP (.md / .txt)
+    // =========================================================================
+    function exportNotes(format) {
+      const stats = getGlobalStats();
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("pt-BR");
+      const fileDate = now.toISOString().slice(0, 10);
+
+      const daysWithContent = STUDY_PLAN.filter((d) => {
+        const { checks, notes } = getDayProgress(d.dia);
+        return notes.some((n) => n.trim().length > 0) || checks.some(Boolean);
+      });
+
+      let content = "";
+
+      if (format === "md") {
+        content += `# Jornada de Estudo Bíblico: José & Jó\n\n`;
+        content += `> Backup exportado em ${dateStr} — Progresso: **${stats.completedDays} de ${stats.totalDays} dias concluídos (${stats.percent}%)**\n\n---\n\n`;
+
+        if (daysWithContent.length === 0) {
+          content += `Nenhuma anotação ou etapa foi registrada ainda.\n`;
+        } else {
+          for (const day of daysWithContent) {
+            const st = getDayStatus(day.dia);
+            const { notes } = getDayProgress(day.dia);
+            content += `## Dia ${padDay(day.dia)} — ${day.titulo}\n`;
+            content += `- **Semana:** ${day.semana} (${day.parte})\n`;
+            content += `- **Referência:** ${day.referencia}\n`;
+            content += `- **Status:** ${st.label} (${st.checkedCount}/5 etapas)\n\n`;
+
+            const filledQuestions = day.perguntas
+              .map((q, i) => ({ q, a: (notes[i] || "").trim(), num: i + 1 }))
+              .filter((item) => item.a.length > 0);
+
+            if (filledQuestions.length > 0) {
+              content += `### Reflexões\n\n`;
+              for (const item of filledQuestions) {
+                content += `**${item.num}. ${item.q}**\n\n${item.a}\n\n`;
+              }
+            }
+            content += `---\n\n`;
+          }
+        }
+      } else {
+        content += `JORNADA DE ESTUDO BÍBLICO: JOSÉ & JÓ\n`;
+        content += `================================================\n`;
+        content += `Backup exportado em: ${dateStr}\n`;
+        content += `Progresso geral: ${stats.completedDays} de ${stats.totalDays} dias concluídos (${stats.percent}%)\n\n`;
+
+        if (daysWithContent.length === 0) {
+          content += `Nenhuma anotação ou etapa foi registrada ainda.\n`;
+        } else {
+          for (const day of daysWithContent) {
+            const st = getDayStatus(day.dia);
+            const { notes } = getDayProgress(day.dia);
+            content += `------------------------------------------------\n`;
+            content += `DIA ${padDay(day.dia)}: ${day.titulo}\n`;
+            content += `Semana ${day.semana} (${day.parte}) | ${day.referencia}\n`;
+            content += `Status: ${st.label} (${st.checkedCount}/5 etapas)\n\n`;
+
+            const filledQuestions = day.perguntas
+              .map((q, i) => ({ q, a: (notes[i] || "").trim(), num: i + 1 }))
+              .filter((item) => item.a.length > 0);
+
+            if (filledQuestions.length > 0) {
+              for (const item of filledQuestions) {
+                content += `${item.num}. ${item.q}\n`;
+                content += `Resposta: ${item.a}\n\n`;
+              }
+            }
+          }
+        }
+      }
+
+      const mime = format === "md" ? "text/markdown;charset=utf-8" : "text/plain;charset=utf-8";
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `caderno-jose-e-jo-${fileDate}.${format}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`Backup exportado em .${format}`);
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    function init() {
+      applyTheme();
+      applyFontSize();
+
+      document.getElementById("brandHomeBtn").addEventListener("click", goDashboard);
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        appState.theme = appState.theme === "dark" ? "light" : "dark";
+        saveState();
+        applyTheme();
+      });
+
+      const exportToggleBtn = document.getElementById("exportToggleBtn");
+      const exportMenu = document.getElementById("exportMenu");
+
+      exportToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        exportMenu.classList.toggle("open");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!exportMenu.contains(e.target) && e.target !== exportToggleBtn) {
+          exportMenu.classList.remove("open");
+        }
+      });
+
+      document.getElementById("exportMdBtn").addEventListener("click", () => {
+        exportMenu.classList.remove("open");
+        exportNotes("md");
+      });
+
+      document.getElementById("exportTxtBtn").addEventListener("click", () => {
+        exportMenu.classList.remove("open");
+        exportNotes("txt");
+      });
+
+      window.addEventListener("hashchange", handleRoute);
+      initPeekCompanion();
+      handleRoute();
+    }
+
+    function initPeekCompanion() {
+      const companion = document.getElementById("peekCompanion");
+      const toggleBtn = document.getElementById("peekToggleBtn");
+      const hideBtn = document.getElementById("peekHideBtn");
+      const restoreBtn = document.getElementById("peekRestoreBtn");
+      const nextBtn = document.getElementById("peekNextVerseBtn");
+      const verseText = document.getElementById("peekVerseText");
+      const verseRef = document.getElementById("peekVerseRef");
+
+      let verseIdx = new Date().getDate() % ENCOURAGEMENT_VERSES.length;
+
+      function renderVerse() {
+        const v = ENCOURAGEMENT_VERSES[verseIdx];
+        verseText.textContent = v.text;
+        verseRef.textContent = v.ref;
+      }
+
+      renderVerse();
+
+      toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        companion.classList.toggle("open");
+      });
+
+      nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        verseIdx = (verseIdx + 1) % ENCOURAGEMENT_VERSES.length;
+        renderVerse();
+      });
+
+      hideBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        companion.classList.remove("open");
+        companion.classList.add("minimized");
+      });
+
+      restoreBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        companion.classList.remove("minimized");
+        companion.classList.add("open");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!companion.contains(e.target)) {
+          companion.classList.remove("open");
+        }
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
